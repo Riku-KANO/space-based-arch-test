@@ -1,0 +1,43 @@
+{
+ "k6": {
+  "reqs": 69813,
+  "rps": 3172.4631052417744,
+  "p50": 0.646089,
+  "p95": 1341.4863987999997,
+  "p99": 1474.3075842400003,
+  "avg": 315.29528797366316,
+  "max": 1974.839114,
+  "ok": 11964,
+  "sold_out": 57849,
+  "failed": 0,
+  "client_ok_qty": 30000,
+  "ok_rps": 543.6716455547331,
+  "err_rate": 0.0
+ },
+ "db_sold_qty": 30000,
+ "db_rows": 11964,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "dup_ids": 0,
+ "db_remaining_mismatch": 0,
+ "negative_remaining": 0,
+ "grid_sold_qty": null,
+ "lost_qty": 0,
+ "sold_out_exact": true,
+ "group": "s2",
+ "rid": "A-r2-spike4000-rep3",
+ "system": "A",
+ "replicas": 2,
+ "profile": "spike",
+ "k6env": {
+  "MODE": "spike",
+  "RATE": "4000",
+  "RAMP": "2s",
+  "DURATION": "20s",
+  "SHOWS": "10"
+ },
+ "t0": 1797320627.504846,
+ "load_seconds": 23.06811785697937,
+ "drain_after_load_s": 0.0,
+ "events": []
+}

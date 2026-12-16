@@ -1,0 +1,28 @@
+# Progress notes (for interruptions)
+- v1 sweep (results/<group>/): done 17:28. Found: HAProxy health-check flapping at 1 replica (A-r1 / B-r1 errors) and ~2x box speed drift.
+- v3 job (results/.v3_job): router fix, showcase screenshots (results/charts/slides/raw), s1scale r1 + s5 rep1 reruns -> results/v2
+- v4 job (results/.v4_job): full rerun of all groups into results/v2 (overrides v1 by run id in analyze.py)
+- TODO after v4: bench/analyze.py, bench/slides.py, termshot PNGs, REPORT_JA.md, README.md final
+- 18:16 v4 at s3 (hot key) B reps; remaining: s2 s5 s4 s1lat. analyze.py/slides.py tested OK on mixed data (v2 overrides v1).
+- Findings so far: A dbstop 'lost' negative = ghost sales (requests queued behind dead DB commit after client timeout 5s; dbrows.csv shows 4-6k commits/s at t=55-58s). NOT a bug. HAProxy flapping: 'fall 1' + 500ms check timeout marked saturated single server DOWN -> 503; fixed (fall 2, timeout check 2s), r1 reruns 0% errors.
+- Showcase (results/charts/slides/raw) from 17:28 was polluted: scale 4->2 lost grid data w/o reload (NPE/503). Re-run bench/showcase.sh AFTER v4 finishes (it now reloads), then termshot.
+- 18:20 showcase.sh now also writes raw/npe_stack_diag.txt (investigate NPE at kill/scale-down)
+- 18:23 monitoring request received: build manifests in /workspace/sba-ticket/monitoring (apply only AFTER v4 done), then 6 showcase runs w/ K6 prom rw, grafana screenshots via google-chrome headless
+- 18:3x monitoring files written (monitoring/{00-monitoring.yaml,enable.sh,make_dashboard.py,showcase_mon.sh,grafana_shots.py}); run.py K6_PROM option; router yaml has :8405 prom frontend. Apply after v4: enable.sh -> verify targets -> showcase_mon.sh -> grafana_shots.py
+- 18:53 README.md final written. Waiting v4 s1lat (30 runs, ends ~19:20). Then: analyze, slides, enable.sh monitoring, showcase_mon, grafana_shots, showcase.sh+render_text_shots, index.md, REPORT_JA.md
+- 19:10 v4 DONE (0 failed). Next: analyze -> slides -> showcase.sh -> render_text_shots -> enable.sh -> showcase_mon -> grafana_shots -> index.md -> REPORT
+- 19:12 analyze.py done (v1 moved to results/v1; analyze reads results/v2 only now)
+- 19:16 analyze+slides ran on v2 data (charts/, results/charts/slides/*.png). Next: showcase.sh
+- 19:19 showcase.sh + render_text_shots running as /workspace/jobs/sba-showcase-20261215-1911
+- 19:26 showcase + term PNGs done
+- 19:30 scaledown_demo done (62/100 shows left after 4->2; NPE Pu.kt:36 -> 503); term/scaledown_data_loss.png. Next: monitoring enable.sh
+- 19:36 monitoring enable.sh OK (prom :30090, grafana :30300). Next: verify targets, showcase_mon, grafana_shots
+- 19:41 showcase_mon job /workspace/jobs/sba-showmon-20261215-1916 (6 runs, ~25 min). postgres-exporter arg fixed
+- dashboard error-rate expr patched (or 0*...)
+- dashboard v2 (units s, cpu[30s], locks regex); shot.mjs (CDP) replaces chrome --screenshot (virtual time broke queries)
+- report_parts/00_head.md,01_design.md written; next 02_results.md, 03_findings.md then cat -> REPORT_JA.md
+- 19:5x term PNGs fixed (pods_scaling_clean); report parts 02/03 written; waiting showmon s5 then grafana_shots, index.md, assemble REPORT
+- 19:5x index.md written; writer_stats png fixed (haproxy csv col idx wrong, removed). Waiting showmon s5 -> grafana_shots -> assemble REPORT
+- 19:31 showmon done; running grafana_shots
+- 19:4x dashboard fixed (lag expr via max_offset-committed since lag_sum stays 0; latency unit s; locks->active queries), re-applied, reshooting
+- 19:5x REPORT_JA.md assembled, grafana shots done, sba-bench scaled to 0; final report next

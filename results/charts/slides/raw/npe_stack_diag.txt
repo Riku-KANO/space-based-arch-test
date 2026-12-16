@@ -1,0 +1,30 @@
+}
+10:14:15.206 ERROR c.h.m.i.o.EntryOperation - [10.42.0.69]:5701 [sba-ticket] [5.7.0] Cannot invoke "java.lang.Number.longValue()" because the return value of "java.util.Map$Entry.getValue()" is null
+java.lang.NullPointerException: Cannot invoke "java.lang.Number.longValue()" because the return value of "java.util.Map$Entry.getValue()" is null
+	at sba.Reserve.process(Pu.kt:36)
+	at sba.Reserve.process(Pu.kt:32)
+	at com.hazelcast.map.impl.operation.EntryOperator.process(EntryOperator.java:435)
+	at com.hazelcast.map.impl.operation.EntryOperator.operateOnKeyValueInternal(EntryOperator.java:267)
+	at com.hazelcast.map.impl.operation.EntryOperator.operateOnKey(EntryOperator.java:201)
+	at com.hazelcast.map.impl.operation.EntryOperation.call(EntryOperation.java:244)
+	at com.hazelcast.spi.impl.operationservice.impl.OperationRunnerImpl.call(OperationRunnerImpl.java:295)
+	at com.hazelcast.spi.impl.operationservice.impl.OperationRunnerImpl.run(OperationRunnerImpl.java:263)
+	at com.hazelcast.spi.impl.operationservice.impl.OperationRunnerImpl.run(OperationRunnerImpl.java:501)
+	at com.hazelcast.spi.impl.operationexecutor.impl.OperationThread.process(OperationThread.java:183)
+	at com.hazelcast.spi.impl.operationexecutor.impl.OperationThread.process(OperationThread.java:141)
+	at com.hazelcast.spi.impl.operationexecutor.impl.OperationThread.loop(OperationThread.java:134)
+10:13:55.458 INFO  c.h.i.p.i.MigrationManagerImpl - [10.42.0.64]:5701 [sba-ticket] [5.7.0] All migration tasks have been completed. (repartitionTime=Tue Dec 15 10:13:55 UTC 2026, plannedMigrations=154, completedMigrations=154, remainingMigrations=0, totalCompletedMigrations=1916)
+10:14:15.185 ERROR c.h.m.i.o.EntryOperation - [10.42.0.64]:5701 [sba-ticket] [5.7.0] Cannot invoke "java.lang.Number.longValue()" because the return value of "java.util.Map$Entry.getValue()" is null
+java.lang.NullPointerException: Cannot invoke "java.lang.Number.longValue()" because the return value of "java.util.Map$Entry.getValue()" is null
+	at sba.Reserve.process(Pu.kt:36)
+	at sba.Reserve.process(Pu.kt:32)
+	at com.hazelcast.map.impl.operation.EntryOperator.process(EntryOperator.java:435)
+	at com.hazelcast.map.impl.operation.EntryOperator.operateOnKeyValueInternal(EntryOperator.java:267)
+	at com.hazelcast.map.impl.operation.EntryOperator.operateOnKey(EntryOperator.java:201)
+	at com.hazelcast.map.impl.operation.EntryOperation.call(EntryOperation.java:244)
+	at com.hazelcast.spi.impl.operationservice.impl.OperationRunnerImpl.call(OperationRunnerImpl.java:295)
+	at com.hazelcast.spi.impl.operationservice.impl.OperationRunnerImpl.run(OperationRunnerImpl.java:263)
+	at com.hazelcast.spi.impl.operationservice.impl.OperationRunnerImpl.run(OperationRunnerImpl.java:217)
+	at com.hazelcast.spi.impl.operationexecutor.impl.OperationThread.process(OperationThread.java:171)
+	at com.hazelcast.spi.impl.operationexecutor.impl.OperationThread.process(OperationThread.java:143)
+	at com.hazelcast.spi.impl.operationexecutor.impl.OperationThread.loop(OperationThread.java:134)

@@ -1,0 +1,145 @@
+[NOTICE]   (1) : Initializing new worker (8)
+[NOTICE]   (8) : 8 usable CPUs detected but 'nbthread' forced to 4 (50%). Remove 'nbthread' for optimal tuning.
+[NOTICE]   (1) : Loading success.
+[WARNING]  (8) : be_b/pu1: IP changed from '(none)' to '10.40.0.67' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : be_b/pu2: IP changed from '(none)' to '10.40.0.99' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu1 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu1 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu2 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu2 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : be_b/pu3: IP changed from '(none)' to '10.40.0.131' by 'DNS cache'.
+[WARNING]  (8) : be_b/pu4: IP changed from '(none)' to '10.40.0.227' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu3 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu3 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu4 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu4 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu2 is DOWN, reason: Layer4 timeout, check duration: 500ms. 3 active and 0 backup servers left. 77 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu2 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : be_b/pu2: IP changed from '(none)' to '10.40.0.101' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu2 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu2 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu1 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 3 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu4 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu3 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu2 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 0 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[ALERT]    (8) : backend 'be_b' has no server available!
+[WARNING]  (8) : be_b/pu1: IP changed from '10.40.0.67' to '10.40.0.195' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : be_b/pu2: IP changed from '10.40.0.101' to '10.40.0.163' by 'DNS cache'.
+[WARNING]  (8) : be_b/pu3: IP changed from '10.40.0.131' to '10.40.0.68' by 'DNS cache'.
+[WARNING]  (8) : be_b/pu4: IP changed from '10.40.0.227' to '10.40.0.132' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu4 is UP, reason: Layer7 check passed, code: 200, check duration: 3ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_b/pu3 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_b/pu2 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 3 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_b/pu1 is UP, reason: Layer7 check passed, code: 200, check duration: 3ms. 4 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_b/pu4 is DOWN, reason: Layer4 timeout, check duration: 501ms. 3 active and 0 backup servers left. 87 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu4 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : be_b/pu4: IP changed from '(none)' to '10.40.0.134' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu4 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu4 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu2 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 3 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu4 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu3 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu1 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 0 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[ALERT]    (8) : backend 'be_b' has no server available!
+[WARNING]  (8) : be_a/a1: IP changed from '(none)' to '10.40.0.104' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : be_a/a2: IP changed from '(none)' to '10.40.0.229' by 'DNS cache'.
+[WARNING]  (8) : be_a/a3: IP changed from '(none)' to '10.40.0.70' by 'DNS cache'.
+[WARNING]  (8) : be_a/a4: IP changed from '(none)' to '10.40.0.136' by 'DNS cache'.
+[WARNING]  (8) : Server be_a/a1 ('api-a-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_a/a1 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_a/a2 ('api-a-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_a/a2 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_a/a3 ('api-a-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_a/a3 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_a/a4 ('api-a-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_a/a4 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu1 was DOWN and now enters maintenance (DNS NX status).
+[WARNING]  (8) : Server be_b/pu2 was DOWN and now enters maintenance (DNS NX status).
+[WARNING]  (8) : Server be_b/pu3 was DOWN and now enters maintenance (DNS NX status).
+[WARNING]  (8) : Server be_b/pu4 was DOWN and now enters maintenance (DNS NX status).
+[WARNING]  (8) : Server be_a/a1 is DOWN, reason: Layer4 timeout, check duration: 501ms. 3 active and 0 backup servers left. 121 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_a/a1 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : be_a/a1: IP changed from '(none)' to '10.40.0.106' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : Server be_a/a1 ('api-a-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_a/a1 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_a/a4 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 3 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_a/a2 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_a/a1 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_a/a3 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 0 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[ALERT]    (8) : backend 'be_a' has no server available!
+[WARNING]  (8) : be_a/a1: IP changed from '10.40.0.106' to '10.40.0.230' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : be_a/a2: IP changed from '10.40.0.229' to '10.40.0.137' by 'DNS cache'.
+[WARNING]  (8) : be_a/a3: IP changed from '10.40.0.70' to '10.40.0.196' by 'DNS cache'.
+[WARNING]  (8) : be_a/a4: IP changed from '10.40.0.136' to '10.40.0.165' by 'DNS cache'.
+[WARNING]  (8) : Server be_a/a4 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_a/a3 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_a/a1 is UP, reason: Layer7 check passed, code: 200, check duration: 3ms. 3 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_a/a2 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 4 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_a/a4 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 3 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_a/a1 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_a/a3 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_a/a2 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 0 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[ALERT]    (8) : backend 'be_a' has no server available!
+[WARNING]  (8) : be_b/pu1: IP changed from '(none)' to '10.40.0.71' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : be_b/pu2: IP changed from '(none)' to '10.40.0.108' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu1 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu1 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu2 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu2 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : be_b/pu3: IP changed from '(none)' to '10.40.0.231' by 'DNS cache'.
+[WARNING]  (8) : be_b/pu4: IP changed from '(none)' to '10.40.0.138' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu3 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu3 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu4 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu4 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_a/a1 was DOWN and now enters maintenance (DNS NX status).
+[WARNING]  (8) : Server be_a/a2 was DOWN and now enters maintenance (DNS NX status).
+[WARNING]  (8) : Server be_a/a3 was DOWN and now enters maintenance (DNS NX status).
+[WARNING]  (8) : Server be_a/a4 was DOWN and now enters maintenance (DNS NX status).
+[WARNING]  (8) : Server be_b/pu4 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 3 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu2 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu1 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu3 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 0 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[ALERT]    (8) : backend 'be_b' has no server available!
+[WARNING]  (8) : be_b/pu1: IP changed from '10.40.0.71' to '10.40.0.197' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : be_b/pu2: IP changed from '10.40.0.108' to '10.40.0.166' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu3 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : Server be_b/pu4 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : Server be_b/pu1 is UP, reason: Layer7 check passed, code: 200, check duration: 3ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : Server be_b/pu2 is UP, reason: Layer7 check passed, code: 200, check duration: 3ms. 2 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : be_b/pu3: IP changed from '(none)' to '10.40.0.139' by 'DNS cache'.
+[WARNING]  (8) : be_b/pu4: IP changed from '(none)' to '10.40.0.109' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu3 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu3 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu4 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu4 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu4 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 3 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu2 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu1 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu3 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 0 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[ALERT]    (8) : backend 'be_b' has no server available!
+[WARNING]  (8) : be_b/pu1: IP changed from '10.40.0.197' to '10.40.0.232' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : Server be_b/pu2 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : Server be_b/pu3 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : Server be_b/pu4 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : be_b/pu1: IP changed from '10.40.0.232' to '10.40.0.73' by 'kdns/34.118.224.10'.
+[WARNING]  (8) : Server be_b/pu1 is UP, reason: Layer7 check passed, code: 200, check duration: 2ms. 1 active and 0 backup servers online. 0 sessions requeued, 0 total in queue.
+[WARNING]  (8) : be_b/pu2: IP changed from '(none)' to '10.40.0.111' by 'DNS cache'.
+[WARNING]  (8) : be_b/pu3: IP changed from '(none)' to '10.40.0.233' by 'DNS cache'.
+[WARNING]  (8) : be_b/pu4: IP changed from '(none)' to '10.40.0.140' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu2 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu2 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu3 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu3 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu4 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu4 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu4 is DOWN, reason: Layer4 timeout, check duration: 501ms. 3 active and 0 backup servers left. 76 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu4 was DOWN and now enters maintenance (No IP for server ).
+[WARNING]  (8) : be_b/pu4: IP changed from '(none)' to '10.40.0.142' by 'DNS cache'.
+[WARNING]  (8) : Server be_b/pu4 ('pu-web.sba-bench.svc.cluster.local') is UP/READY (resolves again).
+[WARNING]  (8) : Server be_b/pu4 administratively READY thanks to valid DNS answer.
+[WARNING]  (8) : Server be_b/pu2 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 3 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu1 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu3 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 1 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[WARNING]  (8) : Server be_b/pu4 is DOWN, reason: Layer4 connection problem, info: "ECONNREFUSED returned by OS (Connection refused)", check duration: 0ms. 0 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+[ALERT]    (8) : backend 'be_b' has no server available!

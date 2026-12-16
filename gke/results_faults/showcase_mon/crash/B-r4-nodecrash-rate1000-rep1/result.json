@@ -1,0 +1,167 @@
+{
+ "k6": {
+  "instances": 1,
+  "reqs": 146136,
+  "rps": 974.2095757661801,
+  "p50": 0.96663,
+  "p95": 5000.6278425,
+  "p99": 5000.920623,
+  "avg": 1100.3307376360365,
+  "max": 5018.430749,
+  "ok": 117440,
+  "sold_out": 0,
+  "failed": 28696,
+  "client_ok_qty": 292442,
+  "ok_rps": 782.9088833550952,
+  "per_instance_rps": [
+   974.2
+  ],
+  "err_rate": 0.19636502983522197
+ },
+ "db_sold_qty": 739026,
+ "db_rows": 296128,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "capacity_total": 1000000000,
+ "dup_ids": 0,
+ "grid_members": 4,
+ "grid_sold_qty": 748018,
+ "grid_missing_keys": 0,
+ "grid_negative": 0,
+ "grid_vs_db_qty": 8992,
+ "duplicates": 0,
+ "writer_db_errors": 0,
+ "pump": {
+  "sent": 258338,
+  "acked": 258338,
+  "failed": 0
+ },
+ "lost_qty": -446584,
+ "ghost_qty": 446584,
+ "lost_qty_pos": 0,
+ "group": "crash",
+ "rid": "B-r4-nodecrash-rate1000-rep1",
+ "system": "B",
+ "replicas": 4,
+ "profile": "uniform",
+ "k6env": {
+  "MODE": "rate",
+  "RATE": "1000",
+  "DURATION": "150s"
+ },
+ "t0": 1797369496.901987,
+ "load_seconds": 429.589332818985,
+ "drain_after_load_s": 864.8,
+ "drained": true,
+ "events": [
+  {
+   "t": 197.0540735721588,
+   "event": "node hard reboot (sysrq b) gke-sba-gke-pu-1da943cc-sd3g hosting pu-69ffd44dc8-z5lrl"
+  }
+ ],
+ "cpu": {
+  "crash": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "router": {
+   "pods": 2,
+   "avg_per_pod": 0.034,
+   "max_pod": 0.035,
+   "sum": 0.068
+  },
+  "k6": {
+   "pods": 1,
+   "avg_per_pod": 0.219,
+   "max_pod": 0.219,
+   "sum": 0.219
+  },
+  "artifact": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "pg": {
+   "pods": 1,
+   "avg_per_pod": 0.101,
+   "max_pod": 0.101,
+   "sum": 0.101
+  },
+  "pu": {
+   "pods": 4,
+   "avg_per_pod": 0.229,
+   "max_pod": 0.392,
+   "sum": 0.914
+  },
+  "redpanda": {
+   "pods": 1,
+   "avg_per_pod": 0.094,
+   "max_pod": 0.094,
+   "sum": 0.094
+  },
+  "writer": {
+   "pods": 1,
+   "avg_per_pod": 0.056,
+   "max_pod": 0.056,
+   "sum": 0.056
+  }
+ },
+ "throttle": {
+  "router": {
+   "pods": 2,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "k6": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "pg": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "pu": {
+   "pods": 4,
+   "avg_per_pod": 0.026,
+   "max_pod": 0.053,
+   "sum": 0.105
+  },
+  "redpanda": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "writer": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  }
+ },
+ "fault_info": {
+  "victim": "pu-69ffd44dc8-z5lrl",
+  "node": "gke-sba-gke-pu-1da943cc-sd3g",
+  "crash_pod": "crash-c-sd3g",
+  "ks_pods_before": [],
+  "ks_pods_after": [],
+  "k6_nodes": [
+   "gke-sba-gke-load-0e2b59b3-541x"
+  ],
+  "victim_is_k6_node": false
+ },
+ "monitoring_rw": true,
+ "lag": {
+  "max_ms": 141.0,
+  "p50_ms": 6.0,
+  "p99_ms": 10.0
+ }
+}

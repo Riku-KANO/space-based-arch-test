@@ -1,0 +1,38 @@
++ export PATH=/home/box/google-cloud-sdk/bin:/home/box/google-cloud-sdk/bin:/home/box/google-cloud-sdk/bin:/home/box/google-cloud-sdk/bin:/home/box/google-cloud-sdk/bin:/home/box/.local/bin:/home/box/.cargo/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
++ PATH=/home/box/google-cloud-sdk/bin:/home/box/google-cloud-sdk/bin:/home/box/google-cloud-sdk/bin:/home/box/google-cloud-sdk/bin:/home/box/google-cloud-sdk/bin:/home/box/.local/bin:/home/box/.cargo/bin:/usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games
++ Z=asia-northeast1-b
++ date '+%F %T %Z create start'
+2026-12-15 23:59:07 JST create start
++ gcloud container clusters create sba-gke --zone asia-northeast1-b --machine-type c2d-standard-8 --num-nodes 1 --spot --disk-type pd-balanced --disk-size 30 --enable-ip-alias --create-subnetwork name=sba-gke-subnet,range=10.10.0.0/20 --enable-private-nodes --no-enable-master-authorized-networks --default-max-pods-per-node 32 --logging=NONE --monitoring=NONE --no-enable-managed-prometheus --release-channel regular --node-labels role=data --quiet
+Warning: If you disable Logging or apply exclusion filters to System logs, GKE customer support is offered on a best-effort basis and might require additional effort from your engineering team.
+Warning: If you disable Monitoring, GKE customer support is offered on a best-effort basis and might require additional effort from your engineering team.
+Creating cluster sba-gke in asia-northeast1-b...
+....................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................done.
+Created [https://container.googleapis.com/v1/projects/space-based-arch-test/zones/asia-northeast1-b/clusters/sba-gke].
+To inspect the contents of your cluster, go to: https://console.cloud.google.com/kubernetes/workload_/gcloud/asia-northeast1-b/sba-gke?project=space-based-arch-test
+kubeconfig entry generated for sba-gke.
+NAME     LOCATION           MASTER_VERSION      MASTER_IP       MACHINE_TYPE    NODE_VERSION        NUM_NODES  STATUS   STACK_TYPE
+sba-gke  asia-northeast1-b  1.36.6-gke.1146000  136.110.74.218  c2d-standard-8  1.36.6-gke.1146000  1          RUNNING  IPV4
++ date '+%F %T %Z cluster created'
+2026-12-16 00:04:34 JST cluster created
++ gcloud container node-pools create pu --cluster sba-gke --zone asia-northeast1-b --machine-type c2d-highcpu-2 --num-nodes 16 --spot --disk-type pd-standard --disk-size 30 --max-pods-per-node 16 --node-labels role=pu --quiet
+ERROR: (gcloud.container.node-pools.create) ResponseError: code=429, message=Insufficient project quota to satisfy request: resource "CPUS_ALL_REGIONS": request requires '32.0' and is short '8.0'. project has a quota of '32.0' with '24.0' available. View and manage quotas at https://console.cloud.google.com/iam-admin/quotas?usage=USED&project=space-based-arch-test.
++ date '+%F %T %Z pu pool'
+2026-12-16 00:05:11 JST pu pool
++ gcloud container node-pools create load --cluster sba-gke --zone asia-northeast1-b --machine-type c2d-highcpu-8 --num-nodes 4 --spot --disk-type pd-balanced --disk-size 30 --max-pods-per-node 16 --node-labels role=load --quiet
+ERROR: (gcloud.container.node-pools.create) ResponseError: code=429, message=Insufficient project quota to satisfy request: resource "CPUS_ALL_REGIONS": request requires '32.0' and is short '8.0'. project has a quota of '32.0' with '24.0' available. View and manage quotas at https://console.cloud.google.com/iam-admin/quotas?usage=USED&project=space-based-arch-test.
++ date '+%F %T %Z load pool'
+2026-12-16 00:05:50 JST load pool
++ gcloud container node-pools create mon --cluster sba-gke --zone asia-northeast1-b --machine-type c2d-standard-4 --num-nodes 1 --spot --disk-type pd-balanced --disk-size 30 --max-pods-per-node 16 --node-labels role=mon --quiet
+Creating node pool mon...
+.....................................................................................................................................................................................................................done.
+Created [https://container.googleapis.com/v1/projects/space-based-arch-test/zones/asia-northeast1-b/clusters/sba-gke/nodePools/mon].
+NAME  MACHINE_TYPE    DISK_SIZE_GB  NODE_VERSION
+mon   c2d-standard-4  30            1.36.6-gke.1146000
++ date '+%F %T %Z mon pool'
+2026-12-16 00:06:37 JST mon pool
++ gcloud container clusters get-credentials sba-gke --zone asia-northeast1-b
+Fetching cluster endpoint and auth data.
+kubeconfig entry generated for sba-gke.
++ date '+%F %T %Z done'
+2026-12-16 00:06:39 JST done

@@ -1,0 +1,37 @@
+# Build output
+app/build/
+app/.gradle/
+app/.kotlin/
+.gradle/
+**/build/
+*.jar
+# (no gradle wrapper jar present; add !gradle/wrapper/gradle-wrapper.jar if one is added later)
+
+# Profiling / archives / big binaries
+*.jfr
+*.tgz
+gke/results/pricing/*.html
+
+# Runtime state
+runtime/
+gke/timer/
+gke/jobs/*.pid
+
+# Python caches / envs
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Credentials and cluster access
+*kubeconfig*
+*.kubeconfig
+kubeconfig
+*.pem
+*.key
+.env*
+**/.grafana-admin-password
+
+# Logs that may contain Grafana credentials / sessions
+gke/results/cluster_dump/log_monitoring_grafana-*.txt
+gke/results_faults/cluster_dump/log_monitoring_grafana-*.txt

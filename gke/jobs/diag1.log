@@ -1,0 +1,8 @@
+api-a-64bd64699-7n56j                    cpu= 0.00 throttled_periods=0/191 throttled_s_per_s=0.00
+api-a-64bd64699-rbkgn                    cpu= 0.00 throttled_periods=0/192 throttled_s_per_s=0.00
+k6-86f44b5f49-gbqjk                      cpu= 1.97 throttled_periods=24/311 throttled_s_per_s=0.00
+pg-74f4c9c7fd-ptfnv                      cpu= 0.06 throttled_periods=0/158 throttled_s_per_s=0.00
+redpanda-797686b755-xwnxn                cpu= 0.00 throttled_periods=0/221 throttled_s_per_s=0.00
+router-54d969df5b-mshf8                  cpu= 0.41 throttled_periods=0/384 throttled_s_per_s=0.00
+writer-54bdfd85db-b9z7h                  cpu= 0.00 throttled_periods=0/162 throttled_s_per_s=0.00
+rps 26440 p50 5.8 p99 30.4

@@ -1,0 +1,15 @@
+time=2026-12-15T20:26:27.812Z level=WARN source=main.go:232 msg="Error loading config" err="error opening config file \"postgres_exporter.yml\": open postgres_exporter.yml: no such file or directory"
+time=2026-12-15T20:26:27.813Z level=INFO source=main.go:253 msg="Excluded databases" databases=[]
+time=2026-12-15T20:26:27.813Z level=WARN source=main.go:260 msg="Scraping additional databases via auto discovery is DEPRECATED"
+time=2026-12-15T20:26:27.813Z level=INFO source=bootstrap.go:278 msg="Starting postgres_exporter" version="(version=0.21.1, branch=HEAD, revision=05ec47a115a2c5d813e64c664213a88682fc8dc7)"
+time=2026-12-15T20:26:27.813Z level=INFO source=bootstrap.go:279 msg="Build context" build_context="(go=go1.27.4, platform=linux/amd64, user=root@51f149a703cd, date=20261118-16:54:02, tags=unknown)"
+time=2026-12-15T20:26:27.816Z level=INFO source=tls_config.go:395 msg="Listening on" address=[::]:9187
+time=2026-12-15T20:26:27.816Z level=INFO source=tls_config.go:398 msg="TLS is disabled." http2=false address=[::]:9187
+time=2026-12-15T20:26:35.046Z level=INFO source=server.go:106 msg="Established new database connection" fingerprint=pg.sba-bench.svc.cluster.local:5432
+time=2026-12-15T20:26:35.056Z level=INFO source=server.go:106 msg="Established new database connection" fingerprint=pg.sba-bench.svc.cluster.local:5432
+time=2026-12-15T20:26:35.061Z level=INFO source=postgres_exporter.go:564 msg="Semantic version changed" server=pg.sba-bench.svc.cluster.local:5432 from=0.0.0 to=17.12.0
+time=2026-12-15T20:26:35.061Z level=INFO source=server.go:106 msg="Established new database connection" fingerprint=pg.sba-bench.svc.cluster.local:5432
+time=2026-12-15T20:26:35.067Z level=INFO source=postgres_exporter.go:564 msg="Semantic version changed" server=pg.sba-bench.svc.cluster.local:5432 from=0.0.0 to=17.12.0
+time=2026-12-15T20:26:35.067Z level=INFO source=postgres_exporter.go:564 msg="Semantic version changed" server=pg.sba-bench.svc.cluster.local:5432 from=0.0.0 to=17.12.0
+time=2026-12-15T20:26:35.068Z level=INFO source=server.go:106 msg="Established new database connection" fingerprint=pg.sba-bench.svc.cluster.local:5432
+time=2026-12-15T20:26:35.073Z level=INFO source=postgres_exporter.go:564 msg="Semantic version changed" server=pg.sba-bench.svc.cluster.local:5432 from=0.0.0 to=17.12.0

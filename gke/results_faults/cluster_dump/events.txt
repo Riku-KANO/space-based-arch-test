@@ -1,0 +1,674 @@
+NAMESPACE     LAST SEEN   TYPE      REASON                                   OBJECT                                        MESSAGE
+default       18m         Normal    Starting                                 node/gke-sba-gke-pu-1da943cc-sd3g             
+default       56m         Normal    Starting                                 node/gke-sba-gke-pu-1da943cc-q2px             
+default       60m         Warning   NodeRegistrationCheckerDidNotRunChecks   node/gke-sba-gke-pu-1da943cc-q2px             Tue Dec 15 20:40:04 UTC 2026 - **     Node ready and registered. **
+sba-bench     59m         Normal    Killing                                  pod/pu-69ffd44dc8-w97hv                       Stopping container pu
+sba-bench     59m         Normal    Killing                                  pod/pu-69ffd44dc8-w597j                       Stopping container pu
+sba-bench     59m         Normal    NotTriggerScaleUp                        pod/pu-69ffd44dc8-kk7tr                       Pod didn't trigger scale-up:
+sba-bench     59m         Normal    Pulled                                   pod/pu-69ffd44dc8-ncn94                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-ncn94
+sba-bench     59m         Normal    Scheduled                                pod/pu-69ffd44dc8-kqczv                       Successfully assigned sba-bench/pu-69ffd44dc8-kqczv to gke-sba-gke-pu-1da943cc-m5tz
+sba-bench     59m         Normal    Created                                  pod/pu-69ffd44dc8-ncn94                       Container created
+sba-bench     59m         Warning   FailedScheduling                         pod/pu-69ffd44dc8-kk7tr                       0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     59m         Warning   Unhealthy                                pod/pu-69ffd44dc8-w597j                       Readiness probe failed: Get "http://10.40.0.134:8080/health": dial tcp 10.40.0.134:8080: connect: connection refused
+sba-bench     59m         Normal    Killing                                  pod/pu-69ffd44dc8-v4bxl                       Stopping container pu
+sba-bench     59m         Warning   Unhealthy                                pod/pu-69ffd44dc8-v4bxl                       Readiness probe failed: Get "http://10.40.0.68:8080/health": dial tcp 10.40.0.68:8080: connect: connection refused
+sba-bench     59m         Normal    Started                                  pod/pu-69ffd44dc8-ncn94                       Container started
+sba-bench     59m         Normal    Killing                                  pod/pu-69ffd44dc8-hl646                       Stopping container pu
+sba-bench     59m         Normal    Scheduled                                pod/pu-69ffd44dc8-ncn94                       Successfully assigned sba-bench/pu-69ffd44dc8-ncn94 to gke-sba-gke-pu-1da943cc-q2px
+sba-bench     59m         Warning   Unhealthy                                pod/pu-69ffd44dc8-hl646                       Readiness probe failed: Get "http://10.40.0.163:8080/health": dial tcp 10.40.0.163:8080: connect: connection refused
+sba-bench     59m         Normal    Created                                  pod/pu-69ffd44dc8-kqczv                       Container created
+sba-bench     59m         Normal    Started                                  pod/pu-69ffd44dc8-kqczv                       Container started
+sba-bench     59m         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      (combined from similar events): Created pod: pu-69ffd44dc8-qj7wn
+sba-bench     59m         Warning   Unhealthy                                pod/pu-69ffd44dc8-w97hv                       Readiness probe failed: Get "http://10.40.0.195:8080/health": dial tcp 10.40.0.195:8080: connect: connection refused
+sba-bench     59m         Normal    Scheduled                                pod/pu-69ffd44dc8-kk7tr                       Successfully assigned sba-bench/pu-69ffd44dc8-kk7tr to gke-sba-gke-pu-1da943cc-qn8j
+sba-bench     59m         Normal    Scheduled                                pod/pu-69ffd44dc8-qj7wn                       Successfully assigned sba-bench/pu-69ffd44dc8-qj7wn to gke-sba-gke-pu-1da943cc-g2n2
+sba-bench     59m         Normal    NotTriggerScaleUp                        pod/pu-69ffd44dc8-qj7wn                       Pod didn't trigger scale-up:
+sba-bench     59m         Normal    Pulled                                   pod/pu-69ffd44dc8-kqczv                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     59m         Warning   FailedScheduling                         pod/pu-69ffd44dc8-qj7wn                       0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     59m         Normal    Created                                  pod/pu-69ffd44dc8-kk7tr                       Container created
+sba-bench     59m         Normal    Started                                  pod/pu-69ffd44dc8-kk7tr                       Container started
+sba-bench     59m         Normal    Started                                  pod/pu-69ffd44dc8-ncn94                       Container started
+sba-bench     59m         Normal    Created                                  pod/pu-69ffd44dc8-ncn94                       Container created
+sba-bench     59m         Normal    Pulled                                   pod/pu-69ffd44dc8-kk7tr                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Pulled                                   pod/pu-69ffd44dc8-ncn94                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Pulled                                   pod/pu-69ffd44dc8-qj7wn                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Created                                  pod/pu-69ffd44dc8-qj7wn                       Container created
+sba-bench     59m         Normal    Started                                  pod/pu-69ffd44dc8-qj7wn                       Container started
+sba-bench     59m         Normal    Started                                  pod/pu-69ffd44dc8-qj7wn                       Container started
+sba-bench     59m         Normal    Pulled                                   pod/pu-69ffd44dc8-qj7wn                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Created                                  pod/pu-69ffd44dc8-qj7wn                       Container created
+sba-bench     59m         Normal    Started                                  pod/pu-69ffd44dc8-kqczv                       Container started
+sba-bench     59m         Normal    Created                                  pod/pu-69ffd44dc8-kqczv                       Container created
+sba-bench     59m         Normal    Pulled                                   pod/pu-69ffd44dc8-kqczv                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Pulled                                   pod/pu-69ffd44dc8-kk7tr                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Created                                  pod/pu-69ffd44dc8-kk7tr                       Container created
+sba-bench     59m         Normal    Started                                  pod/pu-69ffd44dc8-kk7tr                       Container started
+kube-system   59m         Normal    Scheduled                                pod/konnectivity-agent-64c95646bd-f4tp7       Successfully assigned kube-system/konnectivity-agent-64c95646bd-f4tp7 to gke-sba-gke-pu-1da943cc-sd3g
+kube-system   59m         Normal    Scheduled                                pod/konnectivity-agent-64c95646bd-5jplv       Successfully assigned kube-system/konnectivity-agent-64c95646bd-5jplv to gke-sba-gke-load-0e2b59b3-2p4j
+kube-system   59m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-f4tp7       Container started
+kube-system   59m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-5jplv       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20260410.00_p0@sha256:48b18ce5260a479f47611fdff76075e816422c28dce0cab772ba627c508159b4" already present on machine and can be accessed by the pod
+kube-system   59m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-5jplv       Container created
+kube-system   59m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-5jplv       Container started
+kube-system   59m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-f4tp7       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20260410.00_p0@sha256:48b18ce5260a479f47611fdff76075e816422c28dce0cab772ba627c508159b4" already present on machine and can be accessed by the pod
+kube-system   59m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-f4tp7       Container created
+kube-system   59m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-5jplv       Container started
+kube-system   59m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-f4tp7       Container created
+kube-system   59m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-f4tp7       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/proxy-agent:v0.36.0-gke.2@sha256:ae10b6c194fc0e07934f4b9fa978d4608071029166eb84a696fdef5ab4ebe020" already present on machine and can be accessed by the pod
+kube-system   59m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-f4tp7       Container started
+kube-system   59m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-f4tp7       Container started
+kube-system   59m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-5jplv       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20260812_2300_RC0@sha256:ce9d6a1f370bac57b039d55e17ed566bca054ba8a526b38a56629d8c143429de" already present on machine and can be accessed by the pod
+kube-system   59m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-5jplv       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/proxy-agent:v0.36.0-gke.2@sha256:ae10b6c194fc0e07934f4b9fa978d4608071029166eb84a696fdef5ab4ebe020" already present on machine and can be accessed by the pod
+kube-system   59m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-5jplv       Container started
+kube-system   59m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-f4tp7       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20260812_2300_RC0@sha256:ce9d6a1f370bac57b039d55e17ed566bca054ba8a526b38a56629d8c143429de" already present on machine and can be accessed by the pod
+kube-system   59m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-5jplv       Container created
+kube-system   59m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-5jplv       Container created
+kube-system   59m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-f4tp7       Container created
+sba-bench     59m         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled down replica set pu-69ffd44dc8 from 4 to 0
+sba-bench     59m         Normal    SuccessfulCreate                         replicaset/api-a-64bd64699                    Created pod: api-a-64bd64699-tl2hf
+sba-bench     59m         Normal    SuccessfulDelete                         replicaset/pu-69ffd44dc8                      Deleted pod: pu-69ffd44dc8-ncn94
+sba-bench     59m         Normal    SuccessfulDelete                         replicaset/pu-69ffd44dc8                      Deleted pod: pu-69ffd44dc8-qj7wn
+sba-bench     59m         Normal    Scheduled                                pod/api-a-64bd64699-tl2hf                     Successfully assigned sba-bench/api-a-64bd64699-tl2hf to gke-sba-gke-pu-1da943cc-q2px
+sba-bench     59m         Normal    SuccessfulDelete                         replicaset/pu-69ffd44dc8                      Deleted pod: pu-69ffd44dc8-kqczv
+sba-bench     59m         Normal    SuccessfulDelete                         replicaset/pu-69ffd44dc8                      Deleted pod: pu-69ffd44dc8-kk7tr
+sba-bench     59m         Normal    Killing                                  pod/pu-69ffd44dc8-qj7wn                       Stopping container pu
+sba-bench     59m         Warning   Unhealthy                                pod/pu-69ffd44dc8-qj7wn                       Readiness probe failed: Get "http://10.40.0.69:8080/health": dial tcp 10.40.0.69:8080: connect: connection refused
+sba-bench     59m         Normal    Killing                                  pod/pu-69ffd44dc8-ncn94                       Stopping container pu
+sba-bench     59m         Warning   Unhealthy                                pod/pu-69ffd44dc8-ncn94                       Readiness probe failed: Get "http://10.40.0.103:8080/health": dial tcp 10.40.0.103:8080: connect: connection refused
+sba-bench     59m         Normal    Killing                                  pod/pu-69ffd44dc8-kqczv                       Stopping container pu
+sba-bench     59m         Warning   Unhealthy                                pod/pu-69ffd44dc8-kqczv                       Readiness probe failed: Get "http://10.40.0.228:8080/health": dial tcp 10.40.0.228:8080: connect: connection refused
+sba-bench     59m         Normal    Killing                                  pod/pu-69ffd44dc8-kk7tr                       Stopping container pu
+sba-bench     59m         Warning   Unhealthy                                pod/pu-69ffd44dc8-kk7tr                       Readiness probe failed: Get "http://10.40.0.164:8080/health": dial tcp 10.40.0.164:8080: connect: connection refused
+sba-bench     59m         Normal    ScalingReplicaSet                        deployment/api-a                              Scaled up replica set api-a-64bd64699 from 0 to 4
+sba-bench     59m         Normal    SuccessfulCreate                         replicaset/api-a-64bd64699                    Created pod: api-a-64bd64699-njh8z
+sba-bench     59m         Normal    SuccessfulCreate                         replicaset/api-a-64bd64699                    Created pod: api-a-64bd64699-jbdxl
+sba-bench     59m         Normal    Pulled                                   pod/api-a-64bd64699-njh8z                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    SuccessfulCreate                         replicaset/api-a-64bd64699                    Created pod: api-a-64bd64699-4zstk
+sba-bench     59m         Normal    Created                                  pod/api-a-64bd64699-tl2hf                     Container created
+sba-bench     59m         Normal    Pulled                                   pod/api-a-64bd64699-tl2hf                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Pulled                                   pod/api-a-64bd64699-4zstk                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Created                                  pod/api-a-64bd64699-4zstk                     Container created
+sba-bench     59m         Normal    Started                                  pod/api-a-64bd64699-4zstk                     Container started
+sba-bench     59m         Normal    Created                                  pod/api-a-64bd64699-njh8z                     Container created
+sba-bench     59m         Normal    Scheduled                                pod/api-a-64bd64699-jbdxl                     Successfully assigned sba-bench/api-a-64bd64699-jbdxl to gke-sba-gke-pu-1da943cc-sd3g
+sba-bench     59m         Normal    Pulled                                   pod/api-a-64bd64699-jbdxl                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Started                                  pod/api-a-64bd64699-njh8z                     Container started
+sba-bench     59m         Normal    Scheduled                                pod/api-a-64bd64699-4zstk                     Successfully assigned sba-bench/api-a-64bd64699-4zstk to gke-sba-gke-pu-1da943cc-m5tz
+sba-bench     59m         Normal    Scheduled                                pod/api-a-64bd64699-njh8z                     Successfully assigned sba-bench/api-a-64bd64699-njh8z to gke-sba-gke-pu-1da943cc-g2n2
+sba-bench     59m         Normal    Started                                  pod/api-a-64bd64699-tl2hf                     Container started
+sba-bench     59m         Normal    Started                                  pod/api-a-64bd64699-jbdxl                     Container started
+sba-bench     59m         Normal    Created                                  pod/api-a-64bd64699-jbdxl                     Container created
+sba-bench     59m         Normal    Pulled                                   pod/api-a-64bd64699-njh8z                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Created                                  pod/api-a-64bd64699-njh8z                     Container created
+sba-bench     59m         Normal    Started                                  pod/api-a-64bd64699-njh8z                     Container started
+sba-bench     59m         Normal    Created                                  pod/api-a-64bd64699-tl2hf                     Container created
+sba-bench     59m         Normal    Pulled                                   pod/api-a-64bd64699-tl2hf                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Pulled                                   pod/api-a-64bd64699-jbdxl                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Started                                  pod/api-a-64bd64699-jbdxl                     Container started
+sba-bench     59m         Normal    Started                                  pod/api-a-64bd64699-tl2hf                     Container started
+sba-bench     59m         Normal    Pulled                                   pod/api-a-64bd64699-4zstk                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     59m         Normal    Created                                  pod/api-a-64bd64699-4zstk                     Container created
+sba-bench     59m         Normal    Started                                  pod/api-a-64bd64699-4zstk                     Container started
+sba-bench     59m         Normal    Created                                  pod/api-a-64bd64699-jbdxl                     Container created
+sba-bench     59m         Warning   Unhealthy                                pod/api-a-64bd64699-tl2hf                     Readiness probe failed: Get "http://10.40.0.104:8080/health": dial tcp 10.40.0.104:8080: connect: connection refused
+kube-system   58m         Normal    SuccessfulDelete                         replicaset/konnectivity-agent-64c95646bd      Deleted pod: konnectivity-agent-64c95646bd-f4tp7
+kube-system   58m         Normal    Killing                                  pod/konnectivity-agent-64c95646bd-5jplv       Stopping container konnectivity-agent-metrics-collector
+kube-system   58m         Normal    Killing                                  pod/konnectivity-agent-64c95646bd-5jplv       Stopping container konnectivity-agent
+kube-system   58m         Normal    Killing                                  pod/konnectivity-agent-64c95646bd-f4tp7       Stopping container konnectivity-agent-metrics-collector
+kube-system   58m         Normal    Killing                                  pod/konnectivity-agent-64c95646bd-f4tp7       Stopping container konnectivity-agent
+kube-system   58m         Normal    SuccessfulDelete                         replicaset/konnectivity-agent-64c95646bd      Deleted pod: konnectivity-agent-64c95646bd-5jplv
+sba-bench     58m         Normal    Pulled                                   pod/crash-c-q2px                              Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+default       58m         Normal    NodeNotSchedulable                       node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px status is now: NodeNotSchedulable
+sba-bench     58m         Normal    Created                                  pod/crash-c-q2px                              Container created
+sba-bench     58m         Normal    Started                                  pod/crash-c-q2px                              Container started
+default       56m         Normal    NodeAllocatableEnforced                  node/gke-sba-gke-pu-1da943cc-q2px             Updated Node Allocatable limit across pods
+default       56m         Normal    NodeHasSufficientPID                     node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px status is now: NodeHasSufficientPID
+default       56m         Normal    Starting                                 node/gke-sba-gke-pu-1da943cc-q2px             Starting kubelet.
+default       56m         Warning   Rebooted                                 node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px has been rebooted, boot id: 6421094d-3c6e-4ba3-b0ac-811bbb0607a1
+default       56m         Normal    NodeNotSchedulable                       node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px status is now: NodeNotSchedulable
+default       56m         Normal    NodeHasNoDiskPressure                    node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px status is now: NodeHasNoDiskPressure
+default       56m         Warning   InvalidDiskCapacity                      node/gke-sba-gke-pu-1da943cc-q2px             invalid capacity 0 on image filesystem
+default       56m         Normal    NodeHasSufficientMemory                  node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px status is now: NodeHasSufficientMemory
+default       56m         Normal    NodeNotReady                             node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px status is now: NodeNotReady
+kube-system   56m         Normal    SandboxChanged                           pod/gke-metrics-agent-mm4zt                   Pod sandbox changed, it will be killed and re-created.
+default       56m         Warning   DockerStart                              node/gke-sba-gke-pu-1da943cc-q2px             Starting docker.service...
+kube-system   56m         Normal    SandboxChanged                           pod/pdcsi-node-skz8j                          Pod sandbox changed, it will be killed and re-created.
+kube-system   56m         Normal    SandboxChanged                           pod/node-local-dns-g2vkq                      Pod sandbox changed, it will be killed and re-created.
+default       56m         Warning   KubeletStart                             node/gke-sba-gke-pu-1da943cc-q2px             Started kubelet.service.
+kube-system   56m         Normal    SandboxChanged                           pod/kube-proxy-gke-sba-gke-pu-1da943cc-q2px   Pod sandbox changed, it will be killed and re-created.
+kube-system   56m         Normal    SandboxChanged                           pod/filestore-node-dqfjv                      Pod sandbox changed, it will be killed and re-created.
+default       56m         Warning   NodeRegistrationCheckerStart             node/gke-sba-gke-pu-1da943cc-q2px             Tue Dec 15 20:43:35 UTC 2026 - ** Starting Node Registration Checker **
+default       56m         Warning   ContainerdStart                          node/gke-sba-gke-pu-1da943cc-q2px             Starting containerd.service...
+kube-system   56m         Normal    Pulled                                   pod/kube-proxy-gke-sba-gke-pu-1da943cc-q2px   Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/kube-proxy:v1.36.6-gke.1146000" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Pulled                                   pod/pdcsi-node-skz8j                          Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gcp-compute-persistent-disk-csi-driver:v1.26.10-gke.1@sha256:7d384dcc7a87523b8634fd1cfeaf4754e6617d45a71bbbaffe4204c537030fd8" already present on machine and can be accessed by the pod
+sba-bench     56m         Warning   FailedMount                              pod/crash-c-q2px                              MountVolume.SetUp failed for volume "kube-api-access-w4pqp" : object "sba-bench"/"kube-root-ca.crt" not registered
+default       56m         Warning   KubeletConfigDriftDetected               node/gke-sba-gke-pu-1da943cc-q2px             {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+kube-system   56m         Normal    Created                                  pod/filestore-node-dqfjv                      Container created
+kube-system   56m         Normal    Started                                  pod/node-local-dns-g2vkq                      Container started
+kube-system   56m         Normal    Pulled                                   pod/node-local-dns-g2vkq                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20261031.00_p0@sha256:3bc51c75e40938ec982ab97de2c9a9edf6d715f708b77b279c9068e070b8a203" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Created                                  pod/node-local-dns-g2vkq                      Container created
+kube-system   56m         Normal    Started                                  pod/filestore-node-dqfjv                      Container started
+kube-system   56m         Normal    Created                                  pod/pdcsi-node-skz8j                          Container created
+kube-system   56m         Normal    Pulled                                   pod/gke-metrics-agent-mm4zt                   Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20260410.00_p0@sha256:48b18ce5260a479f47611fdff76075e816422c28dce0cab772ba627c508159b4" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Created                                  pod/gke-metrics-agent-mm4zt                   Container created
+kube-system   56m         Normal    Created                                  pod/kube-proxy-gke-sba-gke-pu-1da943cc-q2px   Container created
+kube-system   56m         Normal    Pulled                                   pod/filestore-node-dqfjv                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20261031.00_p0@sha256:3bc51c75e40938ec982ab97de2c9a9edf6d715f708b77b279c9068e070b8a203" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Created                                  pod/pdcsi-node-skz8j                          Container created
+sba-bench     56m         Warning   FailedMount                              pod/api-a-64bd64699-tl2hf                     MountVolume.SetUp failed for volume "kube-api-access-jrhb6" : object "sba-bench"/"kube-root-ca.crt" not registered
+kube-system   56m         Normal    Started                                  pod/gke-metrics-agent-mm4zt                   Container started
+sba-bench     56m         Warning   NetworkNotReady                          pod/api-a-64bd64699-tl2hf                     network is not ready: container runtime network not ready: NetworkReady=false reason:NetworkPluginNotReady message:Network plugin returns error: cni plugin not initialized
+kube-system   56m         Normal    Pulled                                   pod/pdcsi-node-skz8j                          Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20261019_2300_RC0@sha256:41bb9b856d84668469f5db64911d57b3c01b7d6c4960cbc6972e788c5ab602c8" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Started                                  pod/pdcsi-node-skz8j                          Container started
+kube-system   56m         Normal    Started                                  pod/kube-proxy-gke-sba-gke-pu-1da943cc-q2px   Container started
+kube-system   56m         Normal    Pulled                                   pod/gke-metrics-agent-mm4zt                   Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/autoscaling-metrics-exporter:autoscaling-1.36.1-gke.0@sha256:7defacdbf96d2c7a1c2424a60451039ade6cf9ee5beb82d9f1ae36f42ac94f27" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Pulled                                   pod/filestore-node-dqfjv                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gcp-filestore-csi-driver:v1.13.1-gke.14@sha256:7765efe71740fd23c2727c104a2ed12bd318c6b4179153da781a5bdf6081e929" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Started                                  pod/pdcsi-node-skz8j                          Container started
+kube-system   56m         Normal    Pulled                                   pod/pdcsi-node-skz8j                          Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/csi-node-driver-registrar:v2.15.0-gke.52@sha256:bc7a2213e2ca380b0123a8f6c49d7a4940227f8554d063edb8f037544a6228c2" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Created                                  pod/pdcsi-node-skz8j                          Container created
+kube-system   56m         Normal    Pulled                                   pod/node-local-dns-g2vkq                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/k8s-dns-node-cache:1.26.8-gke.36@sha256:30709847172bc1bb42b54e1cf77279a24b535ac56f3bf66f803e8e85d1d1cf76" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Created                                  pod/node-local-dns-g2vkq                      Container created
+kube-system   56m         Normal    Started                                  pod/node-local-dns-g2vkq                      Container started
+kube-system   56m         Normal    Created                                  pod/gke-metrics-agent-mm4zt                   Container created
+kube-system   56m         Normal    Started                                  pod/gke-metrics-agent-mm4zt                   Container started
+kube-system   56m         Normal    Created                                  pod/filestore-node-dqfjv                      Container created
+kube-system   56m         Normal    Started                                  pod/pdcsi-node-skz8j                          Container started
+kube-system   56m         Normal    Started                                  pod/filestore-node-dqfjv                      Container started
+kube-system   56m         Normal    Pulled                                   pod/filestore-node-dqfjv                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/csi-node-driver-registrar:v2.15.0-gke.55@sha256:a1b5f32ef2ff8fb7b59e49a8fe4037ff5d4560e71d19634820ab99833df8b7b8" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Pulled                                   pod/node-local-dns-g2vkq                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20261108_2300_RC0@sha256:b77e92b061ed56a0cc22d7253a3bcc40e8cc140f08236a4b9903ef34c45a2741" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Created                                  pod/filestore-node-dqfjv                      Container created
+kube-system   56m         Normal    Pulled                                   pod/filestore-node-dqfjv                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gcp-filestore-csi-driver:v1.13.1-gke.14@sha256:7765efe71740fd23c2727c104a2ed12bd318c6b4179153da781a5bdf6081e929" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Started                                  pod/filestore-node-dqfjv                      Container started
+kube-system   56m         Normal    Created                                  pod/filestore-node-dqfjv                      Container created
+kube-system   56m         Normal    Started                                  pod/node-local-dns-g2vkq                      Container started
+kube-system   56m         Normal    Created                                  pod/node-local-dns-g2vkq                      Container created
+sba-bench     56m         Normal    SandboxChanged                           pod/api-a-64bd64699-tl2hf                     Pod sandbox changed, it will be killed and re-created.
+kube-system   56m         Normal    Started                                  pod/filestore-node-dqfjv                      Container started
+kube-system   56m         Normal    Pulled                                   pod/filestore-node-dqfjv                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20261108_2300_RC0@sha256:b77e92b061ed56a0cc22d7253a3bcc40e8cc140f08236a4b9903ef34c45a2741" already present on machine and can be accessed by the pod
+kube-system   56m         Normal    Created                                  pod/filestore-node-dqfjv                      Container created
+sba-bench     56m         Normal    Created                                  pod/api-a-64bd64699-tl2hf                     Container created
+kube-system   56m         Normal    Started                                  pod/filestore-node-dqfjv                      Container started
+default       56m         Normal    NodeReady                                node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px status is now: NodeReady
+sba-bench     56m         Normal    Pulled                                   pod/api-a-64bd64699-tl2hf                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     56m         Normal    Started                                  pod/api-a-64bd64699-tl2hf                     Container started
+sba-bench     56m         Normal    TaintManagerEviction                     pod/api-a-64bd64699-tl2hf                     Cancelling deletion of Pod sba-bench/api-a-64bd64699-tl2hf
+sba-bench     56m         Normal    Pulled                                   pod/api-a-64bd64699-tl2hf                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     56m         Normal    Created                                  pod/api-a-64bd64699-tl2hf                     Container created
+sba-bench     56m         Normal    Started                                  pod/api-a-64bd64699-tl2hf                     Container started
+default       55m         Warning   NodeRegistrationCheckerDidNotRunChecks   node/gke-sba-gke-pu-1da943cc-sd3g             Tue Dec 15 20:45:34 UTC 2026 - **     Node ready and registered. **
+sba-bench     54m         Normal    Created                                  pod/api-a-64bd64699-h824v                     Container created
+sba-bench     54m         Normal    Scheduled                                pod/api-a-64bd64699-qhbnc                     Successfully assigned sba-bench/api-a-64bd64699-qhbnc to gke-sba-gke-pu-1da943cc-qn8j
+sba-bench     54m         Normal    Killing                                  pod/api-a-64bd64699-jbdxl                     Stopping container api
+sba-bench     54m         Normal    SuccessfulCreate                         replicaset/api-a-64bd64699                    Created pod: api-a-64bd64699-ml8q5
+sba-bench     54m         Normal    SuccessfulCreate                         replicaset/api-a-64bd64699                    Created pod: api-a-64bd64699-44pfp
+sba-bench     54m         Normal    SuccessfulCreate                         replicaset/api-a-64bd64699                    Created pod: api-a-64bd64699-qhbnc
+sba-bench     54m         Normal    SuccessfulCreate                         replicaset/api-a-64bd64699                    Created pod: api-a-64bd64699-h824v
+sba-bench     54m         Normal    Started                                  pod/api-a-64bd64699-h824v                     Container started
+sba-bench     54m         Normal    Killing                                  pod/api-a-64bd64699-tl2hf                     Stopping container api
+sba-bench     54m         Normal    Pulled                                   pod/api-a-64bd64699-h824v                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Scheduled                                pod/api-a-64bd64699-h824v                     Successfully assigned sba-bench/api-a-64bd64699-h824v to gke-sba-gke-pu-1da943cc-m6cf
+sba-bench     54m         Normal    Killing                                  pod/api-a-64bd64699-4zstk                     Stopping container api
+sba-bench     54m         Warning   Unhealthy                                pod/api-a-64bd64699-njh8z                     Readiness probe failed: Get "http://10.40.0.70:8080/health": dial tcp 10.40.0.70:8080: connect: connection refused
+sba-bench     54m         Normal    NotTriggerScaleUp                        pod/api-a-64bd64699-44pfp                     Pod didn't trigger scale-up:
+sba-bench     54m         Warning   FailedScheduling                         pod/api-a-64bd64699-44pfp                     0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     54m         Normal    Killing                                  pod/api-a-64bd64699-njh8z                     Stopping container api
+sba-bench     54m         Normal    Pulled                                   pod/api-a-64bd64699-ml8q5                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     54m         Warning   Unhealthy                                pod/api-a-64bd64699-tl2hf                     Readiness probe failed: Get "http://10.40.0.106:8080/health": dial tcp 10.40.0.106:8080: connect: connection refused
+sba-bench     54m         Normal    Created                                  pod/api-a-64bd64699-qhbnc                     Container created
+sba-bench     54m         Normal    Started                                  pod/api-a-64bd64699-qhbnc                     Container started
+sba-bench     54m         Warning   Unhealthy                                pod/api-a-64bd64699-jbdxl                     Readiness probe failed: Get "http://10.40.0.136:8080/health": dial tcp 10.40.0.136:8080: connect: connection refused
+sba-bench     54m         Normal    Scheduled                                pod/api-a-64bd64699-44pfp                     Successfully assigned sba-bench/api-a-64bd64699-44pfp to gke-sba-gke-pu-1da943cc-m5tz
+sba-bench     54m         Normal    Pulled                                   pod/api-a-64bd64699-44pfp                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Created                                  pod/api-a-64bd64699-44pfp                     Container created
+sba-bench     54m         Normal    Started                                  pod/api-a-64bd64699-44pfp                     Container started
+sba-bench     54m         Normal    NotTriggerScaleUp                        pod/api-a-64bd64699-ml8q5                     Pod didn't trigger scale-up:
+sba-bench     54m         Warning   Unhealthy                                pod/api-a-64bd64699-4zstk                     Readiness probe failed: Get "http://10.40.0.229:8080/health": dial tcp 10.40.0.229:8080: connect: connection refused
+sba-bench     54m         Normal    Pulled                                   pod/api-a-64bd64699-qhbnc                     Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     54m         Warning   FailedScheduling                         pod/api-a-64bd64699-ml8q5                     0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     54m         Normal    Scheduled                                pod/api-a-64bd64699-ml8q5                     Successfully assigned sba-bench/api-a-64bd64699-ml8q5 to gke-sba-gke-pu-1da943cc-sd3g
+sba-bench     54m         Normal    Pulled                                   pod/api-a-64bd64699-h824v                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Created                                  pod/api-a-64bd64699-h824v                     Container created
+sba-bench     54m         Normal    Started                                  pod/api-a-64bd64699-ml8q5                     Container started
+sba-bench     54m         Normal    Created                                  pod/api-a-64bd64699-ml8q5                     Container created
+sba-bench     54m         Normal    Started                                  pod/api-a-64bd64699-h824v                     Container started
+sba-bench     54m         Normal    Started                                  pod/api-a-64bd64699-qhbnc                     Container started
+sba-bench     54m         Normal    Created                                  pod/api-a-64bd64699-qhbnc                     Container created
+sba-bench     54m         Normal    Pulled                                   pod/api-a-64bd64699-qhbnc                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Pulled                                   pod/api-a-64bd64699-ml8q5                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Created                                  pod/api-a-64bd64699-ml8q5                     Container created
+sba-bench     54m         Normal    Started                                  pod/api-a-64bd64699-ml8q5                     Container started
+sba-bench     54m         Normal    Started                                  pod/api-a-64bd64699-44pfp                     Container started
+sba-bench     54m         Normal    Created                                  pod/api-a-64bd64699-44pfp                     Container created
+sba-bench     54m         Normal    Pulled                                   pod/api-a-64bd64699-44pfp                     Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+default       54m         Normal    NodeSchedulable                          node/gke-sba-gke-pu-1da943cc-q2px             Node gke-sba-gke-pu-1da943cc-q2px status is now: NodeSchedulable
+kube-system   54m         Normal    SuccessfulCreate                         replicaset/konnectivity-agent-64c95646bd      (combined from similar events): Created pod: konnectivity-agent-64c95646bd-v8g2c
+kube-system   54m         Normal    Scheduled                                pod/konnectivity-agent-64c95646bd-whtnf       Successfully assigned kube-system/konnectivity-agent-64c95646bd-whtnf to gke-sba-gke-load-0e2b59b3-2p4j
+kube-system   54m         Normal    Scheduled                                pod/konnectivity-agent-64c95646bd-v8g2c       Successfully assigned kube-system/konnectivity-agent-64c95646bd-v8g2c to gke-sba-gke-pu-1da943cc-q2px
+kube-system   54m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-whtnf       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/proxy-agent:v0.36.0-gke.2@sha256:ae10b6c194fc0e07934f4b9fa978d4608071029166eb84a696fdef5ab4ebe020" already present on machine and can be accessed by the pod
+kube-system   54m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-v8g2c       Container started
+kube-system   54m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-whtnf       Container created
+kube-system   54m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-whtnf       Container started
+kube-system   54m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-whtnf       Container started
+kube-system   54m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-whtnf       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20260812_2300_RC0@sha256:ce9d6a1f370bac57b039d55e17ed566bca054ba8a526b38a56629d8c143429de" already present on machine and can be accessed by the pod
+kube-system   54m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-v8g2c       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20260410.00_p0@sha256:48b18ce5260a479f47611fdff76075e816422c28dce0cab772ba627c508159b4" already present on machine and can be accessed by the pod
+kube-system   54m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-whtnf       Container created
+kube-system   54m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-v8g2c       Container created
+kube-system   54m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-whtnf       Container created
+kube-system   54m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-whtnf       Container started
+kube-system   54m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-whtnf       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20260410.00_p0@sha256:48b18ce5260a479f47611fdff76075e816422c28dce0cab772ba627c508159b4" already present on machine and can be accessed by the pod
+kube-system   54m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-v8g2c       Container started
+kube-system   54m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-v8g2c       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20260812_2300_RC0@sha256:ce9d6a1f370bac57b039d55e17ed566bca054ba8a526b38a56629d8c143429de" already present on machine and can be accessed by the pod
+kube-system   54m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-v8g2c       Container created
+kube-system   54m         Normal    Started                                  pod/konnectivity-agent-64c95646bd-v8g2c       Container started
+kube-system   54m         Normal    Created                                  pod/konnectivity-agent-64c95646bd-v8g2c       Container created
+kube-system   54m         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-v8g2c       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/proxy-agent:v0.36.0-gke.2@sha256:ae10b6c194fc0e07934f4b9fa978d4608071029166eb84a696fdef5ab4ebe020" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Killing                                  pod/api-a-64bd64699-h824v                     Stopping container api
+sba-bench     54m         Normal    Killing                                  pod/api-a-64bd64699-ml8q5                     Stopping container api
+sba-bench     54m         Normal    SuccessfulDelete                         replicaset/api-a-64bd64699                    Deleted pod: api-a-64bd64699-ml8q5
+sba-bench     54m         Normal    Killing                                  pod/api-a-64bd64699-44pfp                     Stopping container api
+sba-bench     54m         Normal    Killing                                  pod/api-a-64bd64699-qhbnc                     Stopping container api
+sba-bench     54m         Normal    ScalingReplicaSet                        deployment/api-a                              Scaled down replica set api-a-64bd64699 from 4 to 0
+sba-bench     54m         Normal    SuccessfulDelete                         replicaset/api-a-64bd64699                    Deleted pod: api-a-64bd64699-qhbnc
+sba-bench     54m         Normal    SuccessfulDelete                         replicaset/api-a-64bd64699                    Deleted pod: api-a-64bd64699-44pfp
+sba-bench     54m         Normal    SuccessfulDelete                         replicaset/api-a-64bd64699                    Deleted pod: api-a-64bd64699-h824v
+sba-bench     54m         Warning   Unhealthy                                pod/api-a-64bd64699-ml8q5                     Readiness probe failed: Get "http://10.40.0.137:8080/health": dial tcp 10.40.0.137:8080: connect: connection refused
+sba-bench     54m         Warning   Unhealthy                                pod/api-a-64bd64699-qhbnc                     Readiness probe failed: Get "http://10.40.0.165:8080/health": dial tcp 10.40.0.165:8080: connect: connection refused
+sba-bench     54m         Warning   Unhealthy                                pod/api-a-64bd64699-h824v                     Readiness probe failed: Get "http://10.40.0.196:8080/health": dial tcp 10.40.0.196:8080: connect: connection refused
+sba-bench     54m         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled up replica set pu-74f48b758 from 0 to 4
+sba-bench     54m         Warning   Unhealthy                                pod/api-a-64bd64699-44pfp                     Readiness probe failed: Get "http://10.40.0.230:8080/health": dial tcp 10.40.0.230:8080: connect: connection refused
+sba-bench     54m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-grqpd
+sba-bench     54m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-6rzkg
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-6rzkg                        Container started
+sba-bench     54m         Normal    Scheduled                                pod/pu-74f48b758-n2sdb                        Successfully assigned sba-bench/pu-74f48b758-n2sdb to gke-sba-gke-pu-1da943cc-m5tz
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-6rzkg                        Container created
+sba-bench     54m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-5tn78
+sba-bench     54m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-n2sdb
+sba-bench     54m         Normal    Scheduled                                pod/pu-74f48b758-5tn78                        Successfully assigned sba-bench/pu-74f48b758-5tn78 to gke-sba-gke-pu-1da943cc-sd3g
+sba-bench     54m         Normal    Scheduled                                pod/pu-74f48b758-6rzkg                        Successfully assigned sba-bench/pu-74f48b758-6rzkg to gke-sba-gke-pu-1da943cc-q2px
+sba-bench     54m         Normal    Scheduled                                pod/pu-74f48b758-grqpd                        Successfully assigned sba-bench/pu-74f48b758-grqpd to gke-sba-gke-pu-1da943cc-g2n2
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-6rzkg                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-n2sdb                        Container started
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-grqpd                        Container started
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-n2sdb                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-n2sdb                        Container created
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-grqpd                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-5tn78                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-5tn78                        Container started
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-5tn78                        Container created
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-grqpd                        Container created
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-n2sdb                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-5tn78                        Container started
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-6rzkg                        Container created
+sba-bench     54m         Normal    Pulling                                  pod/pu-74f48b758-6rzkg                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-5tn78                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-grqpd                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Pulling                                  pod/pu-74f48b758-grqpd                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-6rzkg                        Container started
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-grqpd                        Container created
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-5tn78                        Container created
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-grqpd                        Container started
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-n2sdb                        Container created
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-6rzkg                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-n2sdb                        Container started
+sba-bench     54m         Normal    Pulling                                  pod/pu-74f48b758-n2sdb                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     54m         Normal    Pulling                                  pod/pu-74f48b758-5tn78                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-n2sdb                        Container created
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-n2sdb                        Container started
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-n2sdb                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 8.133s (8.133s including waiting). Image size: 165856402 bytes.
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-grqpd                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 7.961s (7.961s including waiting). Image size: 165856402 bytes.
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-grqpd                        Container created
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-grqpd                        Container started
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-6rzkg                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 9.55s (9.55s including waiting). Image size: 165856402 bytes.
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-6rzkg                        Container created
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-5tn78                        Container started
+sba-bench     54m         Normal    Created                                  pod/pu-74f48b758-5tn78                        Container created
+sba-bench     54m         Normal    Pulled                                   pod/pu-74f48b758-5tn78                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 8.023s (8.023s including waiting). Image size: 165856402 bytes.
+sba-bench     54m         Normal    Started                                  pod/pu-74f48b758-6rzkg                        Container started
+default       50m         Warning   NodeRegistrationCheckerDidNotRunChecks   node/gke-sba-gke-pu-1da943cc-q2px             Tue Dec 15 20:50:36 UTC 2026 - **     Node ready and registered. **
+sba-bench     47m         Normal    Pulled                                   pod/pu-74f48b758-qdt7n                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     47m         Normal    Scheduled                                pod/pu-74f48b758-qdt7n                        Successfully assigned sba-bench/pu-74f48b758-qdt7n to gke-sba-gke-pu-1da943cc-m6cf
+sba-bench     47m         Warning   FailedScheduling                         pod/pu-74f48b758-xvpnc                        0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     47m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-xvpnc
+sba-bench     47m         Normal    Killing                                  pod/pu-74f48b758-5tn78                        Stopping container net
+sba-bench     47m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-jmhfd
+sba-bench     47m         Normal    Scheduled                                pod/pu-74f48b758-jmhfd                        Successfully assigned sba-bench/pu-74f48b758-jmhfd to gke-sba-gke-pu-1da943cc-qn8j
+sba-bench     47m         Normal    Killing                                  pod/pu-74f48b758-grqpd                        Stopping container net
+sba-bench     47m         Normal    Killing                                  pod/pu-74f48b758-grqpd                        Stopping container pu
+sba-bench     47m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-qdt7n
+sba-bench     47m         Normal    Killing                                  pod/pu-74f48b758-n2sdb                        Stopping container net
+sba-bench     47m         Normal    Killing                                  pod/pu-74f48b758-n2sdb                        Stopping container pu
+sba-bench     47m         Normal    Killing                                  pod/pu-74f48b758-5tn78                        Stopping container pu
+sba-bench     47m         Normal    Killing                                  pod/pu-74f48b758-6rzkg                        Stopping container net
+sba-bench     47m         Normal    Created                                  pod/pu-74f48b758-qdt7n                        Container created
+sba-bench     47m         Normal    Killing                                  pod/pu-74f48b758-6rzkg                        Stopping container pu
+sba-bench     47m         Normal    Started                                  pod/pu-74f48b758-qdt7n                        Container started
+sba-bench     47m         Normal    NotTriggerScaleUp                        pod/pu-74f48b758-xvpnc                        Pod didn't trigger scale-up:
+sba-bench     47m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-fcqs8
+sba-bench     47m         Normal    NotTriggerScaleUp                        pod/pu-74f48b758-fcqs8                        Pod didn't trigger scale-up:
+sba-bench     47m         Normal    Pulled                                   pod/pu-74f48b758-jmhfd                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     47m         Normal    Created                                  pod/pu-74f48b758-jmhfd                        Container created
+sba-bench     47m         Normal    Started                                  pod/pu-74f48b758-jmhfd                        Container started
+sba-bench     47m         Normal    Created                                  pod/pu-74f48b758-jmhfd                        Container created
+sba-bench     47m         Normal    Pulling                                  pod/pu-74f48b758-jmhfd                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     47m         Normal    Pulling                                  pod/pu-74f48b758-qdt7n                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     47m         Normal    Started                                  pod/pu-74f48b758-qdt7n                        Container started
+sba-bench     47m         Normal    Started                                  pod/pu-74f48b758-jmhfd                        Container started
+sba-bench     47m         Normal    Pulled                                   pod/pu-74f48b758-jmhfd                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     47m         Normal    Pulled                                   pod/pu-74f48b758-qdt7n                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     47m         Normal    Created                                  pod/pu-74f48b758-qdt7n                        Container created
+sba-bench     47m         Warning   Unhealthy                                pod/pu-74f48b758-5tn78                        Readiness probe failed: Get "http://10.40.0.138:8080/health": dial tcp 10.40.0.138:8080: connect: connection refused
+sba-bench     46m         Normal    Scheduled                                pod/pu-74f48b758-xvpnc                        Successfully assigned sba-bench/pu-74f48b758-xvpnc to gke-sba-gke-pu-1da943cc-sd3g
+sba-bench     46m         Warning   Unhealthy                                pod/pu-74f48b758-n2sdb                        Readiness probe failed: Get "http://10.40.0.231:8080/health": dial tcp 10.40.0.231:8080: connect: connection refused
+sba-bench     46m         Warning   FailedScheduling                         pod/pu-74f48b758-fcqs8                        0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     46m         Normal    Scheduled                                pod/pu-74f48b758-fcqs8                        Successfully assigned sba-bench/pu-74f48b758-fcqs8 to gke-sba-gke-pu-1da943cc-q2px
+sba-bench     46m         Warning   Unhealthy                                pod/pu-74f48b758-6rzkg                        Readiness probe failed: Get "http://10.40.0.108:8080/health": dial tcp 10.40.0.108:8080: connect: connection refused
+sba-bench     46m         Warning   Unhealthy                                pod/pu-74f48b758-grqpd                        Readiness probe failed: Get "http://10.40.0.71:8080/health": dial tcp 10.40.0.71:8080: connect: connection refused
+sba-bench     46m         Normal    Started                                  pod/pu-74f48b758-xvpnc                        Container started
+sba-bench     46m         Normal    Pulled                                   pod/pu-74f48b758-fcqs8                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     46m         Normal    Created                                  pod/pu-74f48b758-fcqs8                        Container created
+sba-bench     46m         Normal    Created                                  pod/pu-74f48b758-xvpnc                        Container created
+sba-bench     46m         Normal    Pulled                                   pod/pu-74f48b758-xvpnc                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     46m         Normal    Started                                  pod/pu-74f48b758-fcqs8                        Container started
+sba-bench     46m         Normal    Created                                  pod/pu-74f48b758-jmhfd                        Container created
+sba-bench     46m         Normal    Started                                  pod/pu-74f48b758-jmhfd                        Container started
+sba-bench     46m         Normal    Started                                  pod/pu-74f48b758-qdt7n                        Container started
+sba-bench     46m         Normal    Pulled                                   pod/pu-74f48b758-qdt7n                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 9.009s (9.009s including waiting). Image size: 165856402 bytes.
+sba-bench     46m         Normal    Pulled                                   pod/pu-74f48b758-jmhfd                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 8.991s (8.991s including waiting). Image size: 165856402 bytes.
+sba-bench     46m         Normal    Created                                  pod/pu-74f48b758-qdt7n                        Container created
+sba-bench     46m         Normal    Pulling                                  pod/pu-74f48b758-xvpnc                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     46m         Normal    Started                                  pod/pu-74f48b758-xvpnc                        Container started
+sba-bench     46m         Normal    Created                                  pod/pu-74f48b758-xvpnc                        Container created
+sba-bench     46m         Normal    Pulled                                   pod/pu-74f48b758-xvpnc                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     46m         Normal    Created                                  pod/pu-74f48b758-fcqs8                        Container created
+sba-bench     46m         Normal    Pulled                                   pod/pu-74f48b758-fcqs8                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     46m         Normal    Started                                  pod/pu-74f48b758-xvpnc                        Container started
+sba-bench     46m         Normal    Created                                  pod/pu-74f48b758-xvpnc                        Container created
+sba-bench     46m         Normal    Pulled                                   pod/pu-74f48b758-xvpnc                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 550ms (550ms including waiting). Image size: 165856402 bytes.
+sba-bench     46m         Normal    Started                                  pod/pu-74f48b758-fcqs8                        Container started
+sba-bench     46m         Normal    Pulling                                  pod/pu-74f48b758-fcqs8                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     46m         Normal    Pulled                                   pod/pu-74f48b758-fcqs8                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 235ms (235ms including waiting). Image size: 165856402 bytes.
+sba-bench     46m         Normal    Created                                  pod/pu-74f48b758-fcqs8                        Container created
+sba-bench     46m         Normal    Started                                  pod/pu-74f48b758-fcqs8                        Container started
+sba-bench     26m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-6jt52
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-jmhfd                        Stopping container pu
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-fcqs8                        Stopping container pu
+sba-bench     26m         Normal    Pulled                                   pod/pu-74f48b758-p5w2l                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-fcqs8                        Stopping container net
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-qdt7n                        Stopping container net
+sba-bench     26m         Warning   FailedScheduling                         pod/pu-74f48b758-8bcts                        0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     26m         Normal    Scheduled                                pod/pu-74f48b758-6jt52                        Successfully assigned sba-bench/pu-74f48b758-6jt52 to gke-sba-gke-pu-1da943cc-g2n2
+sba-bench     26m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-p5w2l
+sba-bench     26m         Normal    NotTriggerScaleUp                        pod/pu-74f48b758-8bcts                        Pod didn't trigger scale-up:
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-jmhfd                        Stopping container net
+sba-bench     26m         Normal    Scheduled                                pod/pu-74f48b758-p5w2l                        Successfully assigned sba-bench/pu-74f48b758-p5w2l to gke-sba-gke-pu-1da943cc-m5tz
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-qdt7n                        Stopping container pu
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-xvpnc                        Stopping container net
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-xvpnc                        Stopping container pu
+sba-bench     26m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-t4rd9
+sba-bench     26m         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-8bcts
+sba-bench     26m         Normal    Created                                  pod/pu-74f48b758-6jt52                        Container created
+sba-bench     26m         Normal    Pulled                                   pod/pu-74f48b758-6jt52                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     26m         Normal    Started                                  pod/pu-74f48b758-6jt52                        Container started
+sba-bench     26m         Normal    Created                                  pod/pu-74f48b758-p5w2l                        Container created
+sba-bench     26m         Normal    NotTriggerScaleUp                        pod/pu-74f48b758-t4rd9                        Pod didn't trigger scale-up:
+sba-bench     26m         Normal    Started                                  pod/pu-74f48b758-p5w2l                        Container started
+sba-bench     26m         Normal    Pulling                                  pod/pu-74f48b758-p5w2l                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     26m         Normal    Pulling                                  pod/pu-74f48b758-6jt52                        Pulling image "mirror.gcr.io/nicolaka/netshoot:latest"
+sba-bench     26m         Normal    Created                                  pod/pu-74f48b758-6jt52                        Container created
+sba-bench     26m         Normal    Started                                  pod/pu-74f48b758-p5w2l                        Container started
+sba-bench     26m         Normal    Created                                  pod/pu-74f48b758-p5w2l                        Container created
+sba-bench     26m         Normal    Started                                  pod/pu-74f48b758-6jt52                        Container started
+sba-bench     26m         Normal    Created                                  pod/pu-74f48b758-6jt52                        Container created
+sba-bench     26m         Normal    Pulled                                   pod/pu-74f48b758-6jt52                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     26m         Normal    Pulled                                   pod/pu-74f48b758-p5w2l                        Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     26m         Normal    Pulled                                   pod/pu-74f48b758-6jt52                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 323ms (323ms including waiting). Image size: 165856402 bytes.
+sba-bench     26m         Normal    Started                                  pod/pu-74f48b758-6jt52                        Container started
+sba-bench     26m         Normal    Started                                  pod/pu-74f48b758-p5w2l                        Container started
+sba-bench     26m         Normal    Created                                  pod/pu-74f48b758-p5w2l                        Container created
+sba-bench     26m         Normal    Pulled                                   pod/pu-74f48b758-p5w2l                        Successfully pulled image "mirror.gcr.io/nicolaka/netshoot:latest" in 276ms (276ms including waiting). Image size: 165856402 bytes.
+sba-bench     26m         Warning   Unhealthy                                pod/pu-74f48b758-fcqs8                        Readiness probe failed: Get "http://10.40.0.109:8080/health": dial tcp 10.40.0.109:8080: connect: connection refused
+sba-bench     26m         Warning   Unhealthy                                pod/pu-74f48b758-qdt7n                        Readiness probe failed: Get "http://10.40.0.197:8080/health": dial tcp 10.40.0.197:8080: connect: connection refused
+sba-bench     26m         Warning   Unhealthy                                pod/pu-74f48b758-xvpnc                        Readiness probe failed: Get "http://10.40.0.139:8080/health": dial tcp 10.40.0.139:8080: connect: connection refused
+sba-bench     26m         Normal    Scheduled                                pod/pu-74f48b758-8bcts                        Successfully assigned sba-bench/pu-74f48b758-8bcts to gke-sba-gke-pu-1da943cc-q2px
+sba-bench     26m         Warning   Unhealthy                                pod/pu-74f48b758-jmhfd                        Readiness probe failed: Get "http://10.40.0.166:8080/health": dial tcp 10.40.0.166:8080: connect: connection refused
+sba-bench     26m         Normal    Pulled                                   pod/pu-74f48b758-8bcts                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     26m         Normal    Created                                  pod/pu-74f48b758-8bcts                        Container created
+sba-bench     26m         Normal    Started                                  pod/pu-74f48b758-8bcts                        Container started
+sba-bench     26m         Warning   FailedScheduling                         pod/pu-74f48b758-t4rd9                        0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     26m         Normal    Scheduled                                pod/pu-74f48b758-t4rd9                        Successfully assigned sba-bench/pu-74f48b758-t4rd9 to gke-sba-gke-pu-1da943cc-qn8j
+sba-bench     26m         Normal    Started                                  pod/pu-74f48b758-t4rd9                        Container started
+sba-bench     26m         Normal    Created                                  pod/pu-74f48b758-t4rd9                        Container created
+sba-bench     26m         Normal    Pulled                                   pod/pu-74f48b758-t4rd9                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     26m         Normal    SuccessfulDelete                         replicaset/pu-74f48b758                       Deleted pod: pu-74f48b758-t4rd9
+sba-bench     26m         Normal    SuccessfulDelete                         replicaset/pu-74f48b758                       Deleted pod: pu-74f48b758-6jt52
+sba-bench     26m         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled down replica set pu-74f48b758 from 4 to 0
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-6jt52                        Stopping container pu
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-6jt52                        Stopping container net
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-p5w2l                        Stopping container pu
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-t4rd9                        Stopping container fetch-app
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-8bcts                        Stopping container fetch-app
+sba-bench     26m         Normal    SuccessfulDelete                         replicaset/pu-74f48b758                       Deleted pod: pu-74f48b758-p5w2l
+sba-bench     26m         Normal    SuccessfulDelete                         replicaset/pu-74f48b758                       Deleted pod: pu-74f48b758-8bcts
+sba-bench     26m         Normal    Killing                                  pod/pu-74f48b758-p5w2l                        Stopping container net
+sba-bench     26m         Warning   Unhealthy                                pod/pu-74f48b758-p5w2l                        Readiness probe failed: Get "http://10.40.0.232:8080/health": dial tcp 10.40.0.232:8080: connect: connection refused
+sba-bench     26m         Warning   Unhealthy                                pod/pu-74f48b758-6jt52                        Readiness probe failed: Get "http://10.40.0.72:8080/health": dial tcp 10.40.0.72:8080: connect: connection refused
+sba-bench     25m         Normal    Scheduled                                pod/pu-69ffd44dc8-z5lrl                       Successfully assigned sba-bench/pu-69ffd44dc8-z5lrl to gke-sba-gke-pu-1da943cc-sd3g
+sba-bench     25m         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-nxfhp
+sba-bench     25m         Normal    Scheduled                                pod/pu-69ffd44dc8-rjpcw                       Successfully assigned sba-bench/pu-69ffd44dc8-rjpcw to gke-sba-gke-pu-1da943cc-g2n2
+sba-bench     25m         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-rjpcw
+sba-bench     25m         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-wvwgh
+sba-bench     25m         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-z5lrl
+sba-bench     25m         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled up replica set pu-69ffd44dc8 from 0 to 4
+sba-bench     25m         Normal    Scheduled                                pod/pu-69ffd44dc8-nxfhp                       Successfully assigned sba-bench/pu-69ffd44dc8-nxfhp to gke-sba-gke-pu-1da943cc-q2px
+sba-bench     25m         Normal    Created                                  pod/pu-69ffd44dc8-wvwgh                       Container created
+sba-bench     25m         Normal    Pulled                                   pod/pu-69ffd44dc8-z5lrl                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     25m         Normal    Pulled                                   pod/pu-69ffd44dc8-nxfhp                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     25m         Normal    Created                                  pod/pu-69ffd44dc8-nxfhp                       Container created
+sba-bench     25m         Normal    Started                                  pod/pu-69ffd44dc8-nxfhp                       Container started
+sba-bench     25m         Normal    Pulled                                   pod/pu-69ffd44dc8-rjpcw                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     25m         Normal    Created                                  pod/pu-69ffd44dc8-rjpcw                       Container created
+sba-bench     25m         Normal    Started                                  pod/pu-69ffd44dc8-rjpcw                       Container started
+sba-bench     25m         Normal    Scheduled                                pod/pu-69ffd44dc8-wvwgh                       Successfully assigned sba-bench/pu-69ffd44dc8-wvwgh to gke-sba-gke-pu-1da943cc-m5tz
+sba-bench     25m         Normal    Pulled                                   pod/pu-69ffd44dc8-wvwgh                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     25m         Normal    Started                                  pod/pu-69ffd44dc8-wvwgh                       Container started
+sba-bench     25m         Normal    Started                                  pod/pu-69ffd44dc8-z5lrl                       Container started
+sba-bench     25m         Normal    Created                                  pod/pu-69ffd44dc8-z5lrl                       Container created
+sba-bench     25m         Normal    Pulled                                   pod/pu-69ffd44dc8-z5lrl                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     25m         Normal    Created                                  pod/pu-69ffd44dc8-wvwgh                       Container created
+sba-bench     25m         Normal    Pulled                                   pod/pu-69ffd44dc8-nxfhp                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     25m         Normal    Pulled                                   pod/pu-69ffd44dc8-wvwgh                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     25m         Normal    Created                                  pod/pu-69ffd44dc8-nxfhp                       Container created
+sba-bench     25m         Normal    Started                                  pod/pu-69ffd44dc8-wvwgh                       Container started
+sba-bench     25m         Normal    Started                                  pod/pu-69ffd44dc8-nxfhp                       Container started
+sba-bench     25m         Normal    Created                                  pod/pu-69ffd44dc8-z5lrl                       Container created
+sba-bench     25m         Normal    Started                                  pod/pu-69ffd44dc8-z5lrl                       Container started
+sba-bench     25m         Normal    Started                                  pod/pu-69ffd44dc8-rjpcw                       Container started
+sba-bench     25m         Normal    Created                                  pod/pu-69ffd44dc8-rjpcw                       Container created
+sba-bench     25m         Normal    Pulled                                   pod/pu-69ffd44dc8-rjpcw                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     25m         Warning   Unhealthy                                pod/pu-69ffd44dc8-z5lrl                       Readiness probe failed: Get "http://10.40.0.140:8080/health": dial tcp 10.40.0.140:8080: connect: connection refused
+kube-system   22m         Normal    Killing                                  pod/konnectivity-agent-64c95646bd-v8g2c       Stopping container konnectivity-agent-metrics-collector
+kube-system   22m         Normal    Killing                                  pod/konnectivity-agent-64c95646bd-whtnf       Stopping container konnectivity-agent
+kube-system   22m         Normal    SuccessfulDelete                         replicaset/konnectivity-agent-64c95646bd      Deleted pod: konnectivity-agent-64c95646bd-v8g2c
+kube-system   22m         Normal    Killing                                  pod/konnectivity-agent-64c95646bd-v8g2c       Stopping container konnectivity-agent
+kube-system   22m         Normal    ScalingReplicaSet                        deployment/konnectivity-agent                 Scaled down replica set konnectivity-agent-64c95646bd from 8 to 6
+kube-system   22m         Normal    Killing                                  pod/konnectivity-agent-64c95646bd-whtnf       Stopping container konnectivity-agent-metrics-collector
+kube-system   22m         Normal    SuccessfulDelete                         replicaset/konnectivity-agent-64c95646bd      Deleted pod: konnectivity-agent-64c95646bd-whtnf
+sba-bench     22m         Normal    Pulled                                   pod/crash-c-sd3g                              Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     22m         Normal    Created                                  pod/crash-c-sd3g                              Container created
+sba-bench     22m         Normal    Started                                  pod/crash-c-sd3g                              Container started
+default       22m         Normal    NodeNotSchedulable                       node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g status is now: NodeNotSchedulable
+kube-system   18m         Warning   NodeNotReady                             pod/kube-proxy-gke-sba-gke-pu-1da943cc-sd3g   Node is not ready
+default       18m         Normal    NodeNotReady                             node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g status is now: NodeNotReady
+kube-system   18m         Warning   NodeNotReady                             pod/node-local-dns-sdmdf                      Node is not ready
+kube-system   18m         Warning   NodeNotReady                             pod/pdcsi-node-g8hwd                          Node is not ready
+kube-system   18m         Warning   NodeNotReady                             pod/gke-metrics-agent-s8j9d                   Node is not ready
+default       18m         Normal    Starting                                 node/gke-sba-gke-pu-1da943cc-sd3g             Starting kubelet.
+default       18m         Normal    NodeAllocatableEnforced                  node/gke-sba-gke-pu-1da943cc-sd3g             Updated Node Allocatable limit across pods
+sba-bench     18m         Warning   NodeNotReady                             pod/pu-69ffd44dc8-z5lrl                       Node is not ready
+kube-system   18m         Warning   NodeNotReady                             pod/filestore-node-s6zpp                      Node is not ready
+sba-bench     18m         Warning   NodeNotReady                             pod/crash-c-sd3g                              Node is not ready
+kube-system   18m         Normal    Pulled                                   pod/kube-proxy-gke-sba-gke-pu-1da943cc-sd3g   Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/kube-proxy:v1.36.6-gke.1146000" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Created                                  pod/kube-proxy-gke-sba-gke-pu-1da943cc-sd3g   Container created
+kube-system   18m         Normal    SandboxChanged                           pod/kube-proxy-gke-sba-gke-pu-1da943cc-sd3g   Pod sandbox changed, it will be killed and re-created.
+default       18m         Warning   Rebooted                                 node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g has been rebooted, boot id: f544f275-10f9-4d83-8c1d-9dc8c8091401
+default       18m         Normal    NodeHasSufficientMemory                  node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g status is now: NodeHasSufficientMemory
+default       18m         Normal    NodeNotSchedulable                       node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g status is now: NodeNotSchedulable
+default       18m         Normal    NodeHasSufficientPID                     node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g status is now: NodeHasSufficientPID
+default       18m         Normal    NodeNotReady                             node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g status is now: NodeNotReady
+default       18m         Normal    NodeHasNoDiskPressure                    node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g status is now: NodeHasNoDiskPressure
+kube-system   18m         Normal    SandboxChanged                           pod/filestore-node-s6zpp                      Pod sandbox changed, it will be killed and re-created.
+kube-system   18m         Normal    SandboxChanged                           pod/gke-metrics-agent-s8j9d                   Pod sandbox changed, it will be killed and re-created.
+kube-system   18m         Normal    Started                                  pod/kube-proxy-gke-sba-gke-pu-1da943cc-sd3g   Container started
+sba-bench     18m         Normal    SandboxChanged                           pod/pu-69ffd44dc8-z5lrl                       Pod sandbox changed, it will be killed and re-created.
+kube-system   18m         Normal    SandboxChanged                           pod/pdcsi-node-g8hwd                          Pod sandbox changed, it will be killed and re-created.
+kube-system   18m         Normal    SandboxChanged                           pod/node-local-dns-sdmdf                      Pod sandbox changed, it will be killed and re-created.
+default       18m         Warning   NodeRegistrationCheckerStart             node/gke-sba-gke-pu-1da943cc-sd3g             Tue Dec 15 21:22:10 UTC 2026 - ** Starting Node Registration Checker **
+default       18m         Warning   ContainerdStart                          node/gke-sba-gke-pu-1da943cc-sd3g             Starting containerd.service...
+default       18m         Warning   KubeletConfigDriftDetected               node/gke-sba-gke-pu-1da943cc-sd3g             {"changes":[{"file":"/home/kubernetes/kubelet-config.yaml","status":"Modified","managed":{"containerRuntimeEndpoint":"unix:///run/containerd/containerd.sock","registryBurst":20,"registryPullQPS":10}}]}
+default       18m         Warning   KubeletStart                             node/gke-sba-gke-pu-1da943cc-sd3g             Started kubelet.service.
+default       18m         Warning   DockerStart                              node/gke-sba-gke-pu-1da943cc-sd3g             Starting docker.service...
+kube-system   18m         Normal    Pulled                                   pod/gke-metrics-agent-s8j9d                   Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20260410.00_p0@sha256:48b18ce5260a479f47611fdff76075e816422c28dce0cab772ba627c508159b4" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Pulled                                   pod/pdcsi-node-g8hwd                          Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gcp-compute-persistent-disk-csi-driver:v1.26.10-gke.1@sha256:7d384dcc7a87523b8634fd1cfeaf4754e6617d45a71bbbaffe4204c537030fd8" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Started                                  pod/filestore-node-s6zpp                      Container started
+sba-bench     18m         Normal    TaintManagerEviction                     pod/pu-69ffd44dc8-z5lrl                       Cancelling deletion of Pod sba-bench/pu-69ffd44dc8-z5lrl
+kube-system   18m         Normal    Pulled                                   pod/node-local-dns-sdmdf                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20261031.00_p0@sha256:3bc51c75e40938ec982ab97de2c9a9edf6d715f708b77b279c9068e070b8a203" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Created                                  pod/node-local-dns-sdmdf                      Container created
+kube-system   18m         Normal    Started                                  pod/node-local-dns-sdmdf                      Container started
+kube-system   18m         Normal    Created                                  pod/filestore-node-s6zpp                      Container created
+kube-system   18m         Normal    Pulled                                   pod/filestore-node-s6zpp                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20261031.00_p0@sha256:3bc51c75e40938ec982ab97de2c9a9edf6d715f708b77b279c9068e070b8a203" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Created                                  pod/gke-metrics-agent-s8j9d                   Container created
+sba-bench     18m         Normal    Pulled                                   pod/pu-69ffd44dc8-z5lrl                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Started                                  pod/gke-metrics-agent-s8j9d                   Container started
+kube-system   18m         Normal    Pulled                                   pod/node-local-dns-sdmdf                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/k8s-dns-node-cache:1.26.8-gke.36@sha256:30709847172bc1bb42b54e1cf77279a24b535ac56f3bf66f803e8e85d1d1cf76" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Pulled                                   pod/filestore-node-s6zpp                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gcp-filestore-csi-driver:v1.13.1-gke.14@sha256:7765efe71740fd23c2727c104a2ed12bd318c6b4179153da781a5bdf6081e929" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Pulled                                   pod/pdcsi-node-g8hwd                          Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/csi-node-driver-registrar:v2.15.0-gke.52@sha256:bc7a2213e2ca380b0123a8f6c49d7a4940227f8554d063edb8f037544a6228c2" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Created                                  pod/pdcsi-node-g8hwd                          Container created
+kube-system   18m         Normal    Started                                  pod/pdcsi-node-g8hwd                          Container started
+kube-system   18m         Normal    Pulled                                   pod/pdcsi-node-g8hwd                          Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20261019_2300_RC0@sha256:41bb9b856d84668469f5db64911d57b3c01b7d6c4960cbc6972e788c5ab602c8" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Created                                  pod/pdcsi-node-g8hwd                          Container created
+kube-system   18m         Normal    Started                                  pod/pdcsi-node-g8hwd                          Container started
+sba-bench     18m         Normal    Started                                  pod/pu-69ffd44dc8-z5lrl                       Container started
+sba-bench     18m         Normal    Created                                  pod/pu-69ffd44dc8-z5lrl                       Container created
+kube-system   18m         Normal    Pulled                                   pod/gke-metrics-agent-s8j9d                   Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/autoscaling-metrics-exporter:autoscaling-1.36.1-gke.0@sha256:7defacdbf96d2c7a1c2424a60451039ade6cf9ee5beb82d9f1ae36f42ac94f27" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Created                                  pod/filestore-node-s6zpp                      Container created
+kube-system   18m         Normal    Created                                  pod/node-local-dns-sdmdf                      Container created
+kube-system   18m         Normal    Created                                  pod/gke-metrics-agent-s8j9d                   Container created
+kube-system   18m         Normal    Created                                  pod/pdcsi-node-g8hwd                          Container created
+kube-system   18m         Normal    Started                                  pod/node-local-dns-sdmdf                      Container started
+kube-system   18m         Normal    Pulled                                   pod/node-local-dns-sdmdf                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20261108_2300_RC0@sha256:b77e92b061ed56a0cc22d7253a3bcc40e8cc140f08236a4b9903ef34c45a2741" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Started                                  pod/gke-metrics-agent-s8j9d                   Container started
+kube-system   18m         Normal    Started                                  pod/filestore-node-s6zpp                      Container started
+kube-system   18m         Normal    Pulled                                   pod/filestore-node-s6zpp                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/csi-node-driver-registrar:v2.15.0-gke.55@sha256:a1b5f32ef2ff8fb7b59e49a8fe4037ff5d4560e71d19634820ab99833df8b7b8" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Started                                  pod/pdcsi-node-g8hwd                          Container started
+kube-system   18m         Normal    Created                                  pod/node-local-dns-sdmdf                      Container created
+kube-system   18m         Normal    Started                                  pod/node-local-dns-sdmdf                      Container started
+kube-system   18m         Normal    Created                                  pod/filestore-node-s6zpp                      Container created
+kube-system   18m         Normal    Started                                  pod/filestore-node-s6zpp                      Container started
+kube-system   18m         Normal    Pulled                                   pod/filestore-node-s6zpp                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gcp-filestore-csi-driver:v1.13.1-gke.14@sha256:7765efe71740fd23c2727c104a2ed12bd318c6b4179153da781a5bdf6081e929" already present on machine and can be accessed by the pod
+kube-system   18m         Normal    Created                                  pod/filestore-node-s6zpp                      Container created
+kube-system   18m         Normal    Started                                  pod/filestore-node-s6zpp                      Container started
+kube-system   18m         Normal    Pulled                                   pod/filestore-node-s6zpp                      Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20261108_2300_RC0@sha256:b77e92b061ed56a0cc22d7253a3bcc40e8cc140f08236a4b9903ef34c45a2741" already present on machine and can be accessed by the pod
+kube-system   17m         Normal    Created                                  pod/filestore-node-s6zpp                      Container created
+kube-system   17m         Normal    Started                                  pod/filestore-node-s6zpp                      Container started
+sba-bench     17m         Normal    Pulled                                   pod/pu-69ffd44dc8-z5lrl                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     17m         Normal    Created                                  pod/pu-69ffd44dc8-z5lrl                       Container created
+sba-bench     17m         Normal    Started                                  pod/pu-69ffd44dc8-z5lrl                       Container started
+default       11m         Warning   NodeRegistrationCheckerDidNotRunChecks   node/gke-sba-gke-pu-1da943cc-sd3g             Tue Dec 15 21:29:11 UTC 2026 - **     Node ready and registered. **
+default       31s         Normal    NodeSchedulable                          node/gke-sba-gke-pu-1da943cc-sd3g             Node gke-sba-gke-pu-1da943cc-sd3g status is now: NodeSchedulable
+sba-bench     30s         Normal    Killing                                  pod/pu-69ffd44dc8-nxfhp                       Stopping container pu
+sba-bench     30s         Normal    Killing                                  pod/pu-69ffd44dc8-rjpcw                       Stopping container pu
+sba-bench     30s         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-w858t
+sba-bench     30s         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-j6nz7
+sba-bench     30s         Warning   Unhealthy                                pod/pu-69ffd44dc8-nxfhp                       Readiness probe failed: Get "http://10.40.0.111:8080/health": dial tcp 10.40.0.111:8080: connect: connection refused
+sba-bench     30s         Normal    Scheduled                                pod/pu-69ffd44dc8-j6nz7                       Successfully assigned sba-bench/pu-69ffd44dc8-j6nz7 to gke-sba-gke-pu-1da943cc-m6cf
+sba-bench     30s         Normal    Killing                                  pod/pu-69ffd44dc8-wvwgh                       Stopping container pu
+sba-bench     30s         Normal    Scheduled                                pod/pu-69ffd44dc8-w858t                       Successfully assigned sba-bench/pu-69ffd44dc8-w858t to gke-sba-gke-pu-1da943cc-qn8j
+sba-bench     29s         Warning   Unhealthy                                pod/pu-69ffd44dc8-rjpcw                       Readiness probe failed: Get "http://10.40.0.73:8080/health": dial tcp 10.40.0.73:8080: connect: connection refused
+sba-bench     29s         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-c8hfs
+sba-bench     29s         Normal    Started                                  pod/pu-69ffd44dc8-j6nz7                       Container started
+sba-bench     29s         Warning   FailedScheduling                         pod/pu-69ffd44dc8-c8hfs                       0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     29s         Warning   FailedScheduling                         pod/pu-69ffd44dc8-6s2nd                       0/10 nodes are available: 4 node(s) didn't match Pod's node affinity/selector, 6 node(s) didn't match pod anti-affinity rules. no new claims to deallocate, preemption: 0/10 nodes are available: 4 Preemption is not helpful for scheduling, 6 No preemption victims found for incoming pod.
+sba-bench     29s         Normal    Pulled                                   pod/pu-69ffd44dc8-w858t                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     29s         Normal    Created                                  pod/pu-69ffd44dc8-w858t                       Container created
+sba-bench     29s         Normal    Started                                  pod/pu-69ffd44dc8-w858t                       Container started
+sba-bench     29s         Warning   Unhealthy                                pod/pu-69ffd44dc8-wvwgh                       Readiness probe failed: Get "http://10.40.0.233:8080/health": dial tcp 10.40.0.233:8080: connect: connection refused
+sba-bench     29s         Warning   Unhealthy                                pod/pu-69ffd44dc8-z5lrl                       Readiness probe failed: Get "http://10.40.0.142:8080/health": dial tcp 10.40.0.142:8080: connect: connection refused
+sba-bench     29s         Normal    NotTriggerScaleUp                        pod/pu-69ffd44dc8-6s2nd                       Pod didn't trigger scale-up:
+sba-bench     29s         Normal    Scheduled                                pod/pu-69ffd44dc8-6s2nd                       Successfully assigned sba-bench/pu-69ffd44dc8-6s2nd to gke-sba-gke-pu-1da943cc-q2px
+kube-system   29s         Normal    ScalingReplicaSet                        deployment/konnectivity-agent                 Scaled up replica set konnectivity-agent-64c95646bd from 6 to 8
+sba-bench     29s         Normal    SuccessfulCreate                         replicaset/pu-69ffd44dc8                      Created pod: pu-69ffd44dc8-6s2nd
+sba-bench     29s         Normal    Created                                  pod/pu-69ffd44dc8-j6nz7                       Container created
+sba-bench     29s         Normal    NotTriggerScaleUp                        pod/pu-69ffd44dc8-c8hfs                       Pod didn't trigger scale-up:
+sba-bench     29s         Normal    Pulled                                   pod/pu-69ffd44dc8-j6nz7                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     29s         Normal    Killing                                  pod/pu-69ffd44dc8-z5lrl                       Stopping container pu
+sba-bench     28s         Normal    Pulled                                   pod/pu-69ffd44dc8-6s2nd                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     28s         Normal    Started                                  pod/pu-69ffd44dc8-6s2nd                       Container started
+sba-bench     28s         Normal    Created                                  pod/pu-69ffd44dc8-6s2nd                       Container created
+kube-system   28s         Normal    Started                                  pod/konnectivity-agent-64c95646bd-nwkbq       Container started
+kube-system   28s         Normal    Created                                  pod/konnectivity-agent-64c95646bd-nwkbq       Container created
+kube-system   28s         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-nwkbq       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20260410.00_p0@sha256:48b18ce5260a479f47611fdff76075e816422c28dce0cab772ba627c508159b4" already present on machine and can be accessed by the pod
+kube-system   28s         Normal    Scheduled                                pod/konnectivity-agent-64c95646bd-nwkbq       Successfully assigned kube-system/konnectivity-agent-64c95646bd-nwkbq to gke-sba-gke-load-0e2b59b3-2p4j
+kube-system   28s         Normal    SuccessfulCreate                         replicaset/konnectivity-agent-64c95646bd      Created pod: konnectivity-agent-64c95646bd-nwkbq
+kube-system   28s         Normal    SuccessfulCreate                         replicaset/konnectivity-agent-64c95646bd      Created pod: konnectivity-agent-64c95646bd-8tczt
+sba-bench     28s         Normal    Scheduled                                pod/pu-69ffd44dc8-c8hfs                       Successfully assigned sba-bench/pu-69ffd44dc8-c8hfs to gke-sba-gke-pu-1da943cc-g2n2
+kube-system   28s         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-8tczt       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/node_token_broker/init:gke_node_token_broker_init_20260410.00_p0@sha256:48b18ce5260a479f47611fdff76075e816422c28dce0cab772ba627c508159b4" already present on machine and can be accessed by the pod
+kube-system   28s         Normal    Scheduled                                pod/konnectivity-agent-64c95646bd-8tczt       Successfully assigned kube-system/konnectivity-agent-64c95646bd-8tczt to gke-sba-gke-load-0e2b59b3-541x
+sba-bench     27s         Normal    Created                                  pod/pu-69ffd44dc8-j6nz7                       Container created
+sba-bench     27s         Normal    Pulled                                   pod/pu-69ffd44dc8-c8hfs                       Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+kube-system   27s         Normal    Created                                  pod/konnectivity-agent-64c95646bd-8tczt       Container created
+kube-system   27s         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-8tczt       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/proxy-agent:v0.36.0-gke.2@sha256:ae10b6c194fc0e07934f4b9fa978d4608071029166eb84a696fdef5ab4ebe020" already present on machine and can be accessed by the pod
+kube-system   27s         Normal    Created                                  pod/konnectivity-agent-64c95646bd-8tczt       Container created
+kube-system   27s         Normal    Started                                  pod/konnectivity-agent-64c95646bd-8tczt       Container started
+kube-system   27s         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-8tczt       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20260812_2300_RC0@sha256:ce9d6a1f370bac57b039d55e17ed566bca054ba8a526b38a56629d8c143429de" already present on machine and can be accessed by the pod
+kube-system   27s         Normal    Created                                  pod/konnectivity-agent-64c95646bd-8tczt       Container created
+kube-system   27s         Normal    Started                                  pod/konnectivity-agent-64c95646bd-8tczt       Container started
+kube-system   27s         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-nwkbq       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/proxy-agent:v0.36.0-gke.2@sha256:ae10b6c194fc0e07934f4b9fa978d4608071029166eb84a696fdef5ab4ebe020" already present on machine and can be accessed by the pod
+kube-system   27s         Normal    Started                                  pod/konnectivity-agent-64c95646bd-8tczt       Container started
+sba-bench     27s         Normal    Started                                  pod/pu-69ffd44dc8-j6nz7                       Container started
+sba-bench     27s         Normal    Pulled                                   pod/pu-69ffd44dc8-j6nz7                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     27s         Normal    Started                                  pod/pu-69ffd44dc8-c8hfs                       Container started
+sba-bench     27s         Normal    Created                                  pod/pu-69ffd44dc8-c8hfs                       Container created
+kube-system   27s         Normal    Created                                  pod/konnectivity-agent-64c95646bd-nwkbq       Container created
+kube-system   27s         Normal    Started                                  pod/konnectivity-agent-64c95646bd-nwkbq       Container started
+kube-system   27s         Normal    Pulled                                   pod/konnectivity-agent-64c95646bd-nwkbq       Container image "asia-northeast1-artifactregistry.gcr.io/gke-release/gke-release/gke-metrics-collector:20260812_2300_RC0@sha256:ce9d6a1f370bac57b039d55e17ed566bca054ba8a526b38a56629d8c143429de" already present on machine and can be accessed by the pod
+kube-system   27s         Normal    Created                                  pod/konnectivity-agent-64c95646bd-nwkbq       Container created
+kube-system   27s         Normal    Started                                  pod/konnectivity-agent-64c95646bd-nwkbq       Container started
+sba-bench     26s         Normal    Created                                  pod/pu-69ffd44dc8-w858t                       Container created
+sba-bench     26s         Normal    Started                                  pod/pu-69ffd44dc8-w858t                       Container started
+sba-bench     26s         Normal    Pulled                                   pod/pu-69ffd44dc8-w858t                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     25s         Normal    Started                                  pod/pu-69ffd44dc8-6s2nd                       Container started
+sba-bench     25s         Normal    Created                                  pod/pu-69ffd44dc8-6s2nd                       Container created
+sba-bench     25s         Normal    Pulled                                   pod/pu-69ffd44dc8-6s2nd                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     24s         Normal    Created                                  pod/pu-69ffd44dc8-c8hfs                       Container created
+sba-bench     24s         Normal    Started                                  pod/pu-69ffd44dc8-c8hfs                       Container started
+sba-bench     24s         Normal    Pulled                                   pod/pu-69ffd44dc8-c8hfs                       Container image "mirror.gcr.io/library/eclipse-temurin:21-jre" already present on machine and can be accessed by the pod
+sba-bench     18s         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-c9l2r
+sba-bench     18s         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled up replica set pu-74f48b758 from 1 to 2
+sba-bench     18s         Warning   Unhealthy                                pod/pu-69ffd44dc8-c8hfs                       Readiness probe failed: Get "http://10.40.0.74:8080/health": dial tcp 10.40.0.74:8080: connect: connection refused
+sba-bench     18s         Normal    Killing                                  pod/pu-69ffd44dc8-c8hfs                       Stopping container pu
+sba-bench     18s         Normal    Created                                  pod/pu-74f48b758-vxwwh                        Container created
+sba-bench     18s         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled down replica set pu-74f48b758 from 2 to 0
+sba-bench     18s         Normal    Pulled                                   pod/pu-74f48b758-vxwwh                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     18s         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled down replica set pu-69ffd44dc8 from 3 to 0
+sba-bench     18s         Normal    Started                                  pod/pu-74f48b758-vxwwh                        Container started
+sba-bench     18s         Normal    SuccessfulDelete                         replicaset/pu-69ffd44dc8                      Deleted pod: pu-69ffd44dc8-c8hfs
+sba-bench     18s         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled down replica set pu-69ffd44dc8 from 4 to 3
+sba-bench     18s         Normal    Created                                  pod/pu-74f48b758-c9l2r                        Container created
+sba-bench     18s         Normal    Pulled                                   pod/pu-74f48b758-c9l2r                        Container image "mirror.gcr.io/library/busybox:1.37" already present on machine and can be accessed by the pod
+sba-bench     18s         Normal    Scheduled                                pod/pu-74f48b758-c9l2r                        Successfully assigned sba-bench/pu-74f48b758-c9l2r to gke-sba-gke-pu-1da943cc-m5tz
+sba-bench     18s         Normal    ScalingReplicaSet                        deployment/pu                                 Scaled up replica set pu-74f48b758 from 0 to 1
+sba-bench     18s         Normal    Scheduled                                pod/pu-74f48b758-vxwwh                        Successfully assigned sba-bench/pu-74f48b758-vxwwh to gke-sba-gke-pu-1da943cc-sd3g
+sba-bench     18s         Normal    SuccessfulDelete                         replicaset/pu-69ffd44dc8                      Deleted pod: pu-69ffd44dc8-w858t
+sba-bench     18s         Normal    SuccessfulDelete                         replicaset/pu-69ffd44dc8                      Deleted pod: pu-69ffd44dc8-j6nz7
+sba-bench     18s         Normal    SuccessfulCreate                         replicaset/pu-74f48b758                       Created pod: pu-74f48b758-vxwwh
+sba-bench     17s         Normal    Killing                                  pod/pu-69ffd44dc8-j6nz7                       Stopping container pu
+sba-bench     17s         Normal    SuccessfulDelete                         replicaset/pu-74f48b758                       Deleted pod: pu-74f48b758-c9l2r
+sba-bench     17s         Normal    SuccessfulDelete                         replicaset/pu-74f48b758                       Deleted pod: pu-74f48b758-vxwwh
+sba-bench     17s         Normal    Killing                                  pod/pu-69ffd44dc8-w858t                       Stopping container pu
+sba-bench     17s         Warning   Unhealthy                                pod/pu-69ffd44dc8-6s2nd                       Readiness probe failed: Get "http://10.40.0.112:8080/health": dial tcp 10.40.0.112:8080: connect: connection refused
+sba-bench     17s         Warning   Unhealthy                                pod/pu-69ffd44dc8-w858t                       Readiness probe failed: Get "http://10.40.0.168:8080/health": dial tcp 10.40.0.168:8080: connect: connection refused
+sba-bench     17s         Normal    Killing                                  pod/pu-69ffd44dc8-6s2nd                       Stopping container pu
+sba-bench     17s         Normal    Killing                                  pod/pu-74f48b758-vxwwh                        Stopping container fetch-app
+sba-bench     17s         Normal    Started                                  pod/pu-74f48b758-c9l2r                        Container started
+sba-bench     17s         Normal    Killing                                  pod/pu-74f48b758-c9l2r                        Stopping container fetch-app
+sba-bench     17s         Warning   Unhealthy                                pod/pu-69ffd44dc8-j6nz7                       Readiness probe failed: Get "http://10.40.0.198:8080/health": dial tcp 10.40.0.198:8080: connect: connection refused
+sba-bench     17s         Normal    SuccessfulDelete                         replicaset/pu-69ffd44dc8                      Deleted pod: pu-69ffd44dc8-6s2nd

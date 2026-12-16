@@ -1,0 +1,6 @@
+00:11:16 run smoke B-r2-vus256-smoke
+00:14:36   warm-up 2 new pods
+00:14:58 RUN FAILED B-r2-vus256-smoke RuntimeError("cmd failed: ['kubectl', '-n', 'sba-bench', 'exec', 'artifact-65c8d95694-mvzrc', '--', 'wget', '-q', '-O-', '-T', '10', 'http://writer.sba-bench.svc.cluster.local:8081/stats']\nerror: unable to upgrade connection: error dialing backend: No agent available\n")
+00:14:58 run smoke A-r2-vus256-smoke
+00:15:26   warm-up 2 new pods
+00:16:46   done A-r2-vus256-smoke: rps=4442 p50=56.9 p99=220.1 err=0.0000 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 1, "avg_per_pod": 0.851, "max_pod": 0.851, "sum": 0.851}}

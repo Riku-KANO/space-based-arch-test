@@ -1,0 +1,114 @@
+{
+ "cpu": {
+  "router-54d969df5b-b5wd4": {
+   "avg": 0.139,
+   "max": 0.139
+  },
+  "router-54d969df5b-mshf8": {
+   "avg": 0.135,
+   "max": 0.135
+  },
+  "k6-86f44b5f49-gbqjk": {
+   "avg": 0.422,
+   "max": 0.422
+  },
+  "k6-86f44b5f49-jlcjj": {
+   "avg": 0.415,
+   "max": 0.415
+  },
+  "artifact-65c8d95694-mvzrc": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pg-74f4c9c7fd-ptfnv": {
+   "avg": 0.133,
+   "max": 0.133
+  },
+  "pu-69ffd44dc8-xgmcx": {
+   "avg": 0.486,
+   "max": 0.486
+  },
+  "pu-69ffd44dc8-xfp66": {
+   "avg": 0.572,
+   "max": 0.572
+  },
+  "pu-69ffd44dc8-rf25d": {
+   "avg": 0.819,
+   "max": 0.819
+  },
+  "pu-69ffd44dc8-5mdh4": {
+   "avg": 0.613,
+   "max": 0.613
+  },
+  "pu-69ffd44dc8-8gxw7": {
+   "avg": 0.695,
+   "max": 0.695
+  },
+  "pu-69ffd44dc8-j2f2g": {
+   "avg": 0.556,
+   "max": 0.556
+  },
+  "redpanda-797686b755-xwnxn": {
+   "avg": 0.114,
+   "max": 0.114
+  },
+  "writer-54bdfd85db-b9z7h": {
+   "avg": 0.072,
+   "max": 0.072
+  }
+ },
+ "throttled_s_per_s": {
+  "router-54d969df5b-b5wd4": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "router-54d969df5b-mshf8": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "k6-86f44b5f49-gbqjk": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "k6-86f44b5f49-jlcjj": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pg-74f4c9c7fd-ptfnv": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pu-69ffd44dc8-xgmcx": {
+   "avg": 0.003,
+   "max": 0.003
+  },
+  "pu-69ffd44dc8-xfp66": {
+   "avg": 0.005,
+   "max": 0.005
+  },
+  "pu-69ffd44dc8-rf25d": {
+   "avg": 0.642,
+   "max": 0.642
+  },
+  "pu-69ffd44dc8-5mdh4": {
+   "avg": 0.01,
+   "max": 0.01
+  },
+  "pu-69ffd44dc8-8gxw7": {
+   "avg": 0.401,
+   "max": 0.401
+  },
+  "pu-69ffd44dc8-j2f2g": {
+   "avg": 0.018,
+   "max": 0.018
+  },
+  "redpanda-797686b755-xwnxn": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "writer-54bdfd85db-b9z7h": {
+   "avg": 0.0,
+   "max": 0.0
+  }
+ }
+}

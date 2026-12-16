@@ -1,0 +1,76 @@
+NAMESPACE     NAME                                                READY   STATUS    RESTARTS      AGE   IP            NODE                                     NOMINATED NODE   READINESS GATES
+kube-system   filestore-lock-release-controller-ffdfd5bc7-fcxmr   2/2     Running   0             78m   10.40.0.5     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   filestore-node-4vn5c                                4/4     Running   0             77m   10.10.0.3     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   filestore-node-7976d                                4/4     Running   0             75m   10.10.0.8     gke-sba-gke-pu-1da943cc-m6cf             <none>           <none>
+kube-system   filestore-node-9ph7d                                4/4     Running   0             75m   10.10.0.12    gke-sba-gke-load-0e2b59b3-6n81           <none>           <none>
+kube-system   filestore-node-b4kr6                                4/4     Running   0             75m   10.10.0.11    gke-sba-gke-load-0e2b59b3-541x           <none>           <none>
+kube-system   filestore-node-bnhfk                                4/4     Running   0             75m   10.10.0.9     gke-sba-gke-pu-1da943cc-m5tz             <none>           <none>
+kube-system   filestore-node-bsvxz                                4/4     Running   0             75m   10.10.0.5     gke-sba-gke-pu-1da943cc-qn8j             <none>           <none>
+kube-system   filestore-node-dqfjv                                4/4     Running   8 (57m ago)   75m   10.10.0.6     gke-sba-gke-pu-1da943cc-q2px             <none>           <none>
+kube-system   filestore-node-nkln5                                4/4     Running   0             75m   10.10.0.4     gke-sba-gke-pu-1da943cc-g2n2             <none>           <none>
+kube-system   filestore-node-s6zpp                                4/4     Running   8 (18m ago)   75m   10.10.0.7     gke-sba-gke-pu-1da943cc-sd3g             <none>           <none>
+kube-system   filestore-node-tmnfc                                4/4     Running   0             75m   10.10.0.10    gke-sba-gke-load-0e2b59b3-2p4j           <none>           <none>
+kube-system   gke-metrics-agent-55bvb                             1/1     Running   0             75m   10.10.0.12    gke-sba-gke-load-0e2b59b3-6n81           <none>           <none>
+kube-system   gke-metrics-agent-88rd5                             1/1     Running   0             75m   10.10.0.4     gke-sba-gke-pu-1da943cc-g2n2             <none>           <none>
+kube-system   gke-metrics-agent-8jm6z                             1/1     Running   0             75m   10.10.0.9     gke-sba-gke-pu-1da943cc-m5tz             <none>           <none>
+kube-system   gke-metrics-agent-gsj5g                             1/1     Running   0             77m   10.10.0.3     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   gke-metrics-agent-hnq59                             1/1     Running   0             75m   10.10.0.8     gke-sba-gke-pu-1da943cc-m6cf             <none>           <none>
+kube-system   gke-metrics-agent-hxzbq                             1/1     Running   0             75m   10.10.0.10    gke-sba-gke-load-0e2b59b3-2p4j           <none>           <none>
+kube-system   gke-metrics-agent-mm4zt                             1/1     Running   2 (57m ago)   75m   10.10.0.6     gke-sba-gke-pu-1da943cc-q2px             <none>           <none>
+kube-system   gke-metrics-agent-s8j9d                             1/1     Running   2 (18m ago)   75m   10.10.0.7     gke-sba-gke-pu-1da943cc-sd3g             <none>           <none>
+kube-system   gke-metrics-agent-vkgsq                             1/1     Running   0             75m   10.10.0.11    gke-sba-gke-load-0e2b59b3-541x           <none>           <none>
+kube-system   gke-metrics-agent-w78ss                             1/1     Running   0             75m   10.10.0.5     gke-sba-gke-pu-1da943cc-qn8j             <none>           <none>
+kube-system   konnectivity-agent-64c95646bd-767jx                 2/2     Running   0             75m   10.40.0.66    gke-sba-gke-pu-1da943cc-g2n2             <none>           <none>
+kube-system   konnectivity-agent-64c95646bd-8tczt                 2/2     Running   0             27s   10.40.1.36    gke-sba-gke-load-0e2b59b3-541x           <none>           <none>
+kube-system   konnectivity-agent-64c95646bd-m7pzr                 2/2     Running   0             74m   10.40.1.66    gke-sba-gke-load-0e2b59b3-6n81           <none>           <none>
+kube-system   konnectivity-agent-64c95646bd-mmnzx                 2/2     Running   0             75m   10.40.0.162   gke-sba-gke-pu-1da943cc-qn8j             <none>           <none>
+kube-system   konnectivity-agent-64c95646bd-nwkbq                 2/2     Running   0             28s   10.40.1.7     gke-sba-gke-load-0e2b59b3-2p4j           <none>           <none>
+kube-system   konnectivity-agent-64c95646bd-qbx8l                 2/2     Running   0             75m   10.40.0.226   gke-sba-gke-pu-1da943cc-m5tz             <none>           <none>
+kube-system   konnectivity-agent-64c95646bd-rjtjj                 2/2     Running   0             75m   10.40.0.194   gke-sba-gke-pu-1da943cc-m6cf             <none>           <none>
+kube-system   konnectivity-agent-64c95646bd-tsl29                 2/2     Running   0             77m   10.40.0.10    gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   konnectivity-agent-autoscaler-54569f99d6-vpz6l      1/1     Running   0             77m   10.40.0.6     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   kube-dns-559cbdb748-6zrzp                           2/2     Running   0             68m   10.40.1.68    gke-sba-gke-load-0e2b59b3-6n81           <none>           <none>
+kube-system   kube-dns-559cbdb748-gt6fk                           2/2     Running   0             78m   10.40.0.9     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   kube-dns-autoscaler-845fcb8ddf-fkj4w                1/1     Running   0             77m   10.40.0.4     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-default-pool-7f00197d-xrcf   1/1     Running   0             77m   10.10.0.3     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-load-0e2b59b3-2p4j           1/1     Running   0             75m   10.10.0.10    gke-sba-gke-load-0e2b59b3-2p4j           <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-load-0e2b59b3-541x           1/1     Running   0             75m   10.10.0.11    gke-sba-gke-load-0e2b59b3-541x           <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-load-0e2b59b3-6n81           1/1     Running   0             75m   10.10.0.12    gke-sba-gke-load-0e2b59b3-6n81           <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-pu-1da943cc-g2n2             1/1     Running   0             75m   10.10.0.4     gke-sba-gke-pu-1da943cc-g2n2             <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-pu-1da943cc-m5tz             1/1     Running   0             75m   10.10.0.9     gke-sba-gke-pu-1da943cc-m5tz             <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-pu-1da943cc-m6cf             1/1     Running   0             75m   10.10.0.8     gke-sba-gke-pu-1da943cc-m6cf             <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-pu-1da943cc-q2px             1/1     Running   2 (57m ago)   75m   10.10.0.6     gke-sba-gke-pu-1da943cc-q2px             <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-pu-1da943cc-qn8j             1/1     Running   0             75m   10.10.0.5     gke-sba-gke-pu-1da943cc-qn8j             <none>           <none>
+kube-system   kube-proxy-gke-sba-gke-pu-1da943cc-sd3g             1/1     Running   2 (18m ago)   75m   10.10.0.7     gke-sba-gke-pu-1da943cc-sd3g             <none>           <none>
+kube-system   l7-default-backend-b7cf9964d-dp6ml                  1/1     Running   0             77m   10.40.0.2     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   metrics-server-v1.36.0-8564479d-fsjt2               1/1     Running   0             73m   10.40.1.3     gke-sba-gke-load-0e2b59b3-2p4j           <none>           <none>
+kube-system   node-local-dns-bmpqv                                2/2     Running   0             75m   10.10.0.12    gke-sba-gke-load-0e2b59b3-6n81           <none>           <none>
+kube-system   node-local-dns-g2vkq                                2/2     Running   4 (57m ago)   75m   10.10.0.6     gke-sba-gke-pu-1da943cc-q2px             <none>           <none>
+kube-system   node-local-dns-j2kpv                                2/2     Running   0             75m   10.10.0.8     gke-sba-gke-pu-1da943cc-m6cf             <none>           <none>
+kube-system   node-local-dns-jqbpn                                2/2     Running   0             75m   10.10.0.11    gke-sba-gke-load-0e2b59b3-541x           <none>           <none>
+kube-system   node-local-dns-klf2s                                2/2     Running   0             75m   10.10.0.9     gke-sba-gke-pu-1da943cc-m5tz             <none>           <none>
+kube-system   node-local-dns-n6l45                                2/2     Running   0             75m   10.10.0.5     gke-sba-gke-pu-1da943cc-qn8j             <none>           <none>
+kube-system   node-local-dns-sdmdf                                2/2     Running   4 (18m ago)   75m   10.10.0.7     gke-sba-gke-pu-1da943cc-sd3g             <none>           <none>
+kube-system   node-local-dns-wp9xl                                2/2     Running   0             77m   10.10.0.3     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+kube-system   node-local-dns-wsxwr                                2/2     Running   0             75m   10.10.0.4     gke-sba-gke-pu-1da943cc-g2n2             <none>           <none>
+kube-system   node-local-dns-wtvb4                                2/2     Running   0             75m   10.10.0.10    gke-sba-gke-load-0e2b59b3-2p4j           <none>           <none>
+kube-system   pdcsi-node-9vz6w                                    3/3     Running   0             75m   10.10.0.4     gke-sba-gke-pu-1da943cc-g2n2             <none>           <none>
+kube-system   pdcsi-node-dvp8n                                    3/3     Running   0             75m   10.10.0.9     gke-sba-gke-pu-1da943cc-m5tz             <none>           <none>
+kube-system   pdcsi-node-g648x                                    3/3     Running   0             75m   10.10.0.11    gke-sba-gke-load-0e2b59b3-541x           <none>           <none>
+kube-system   pdcsi-node-g8hwd                                    3/3     Running   6 (18m ago)   75m   10.10.0.7     gke-sba-gke-pu-1da943cc-sd3g             <none>           <none>
+kube-system   pdcsi-node-kdrhp                                    3/3     Running   0             75m   10.10.0.5     gke-sba-gke-pu-1da943cc-qn8j             <none>           <none>
+kube-system   pdcsi-node-njj6l                                    3/3     Running   0             75m   10.10.0.12    gke-sba-gke-load-0e2b59b3-6n81           <none>           <none>
+kube-system   pdcsi-node-pb7tg                                    3/3     Running   0             75m   10.10.0.8     gke-sba-gke-pu-1da943cc-m6cf             <none>           <none>
+kube-system   pdcsi-node-skz8j                                    3/3     Running   6 (57m ago)   75m   10.10.0.6     gke-sba-gke-pu-1da943cc-q2px             <none>           <none>
+kube-system   pdcsi-node-vjxdx                                    3/3     Running   0             75m   10.10.0.10    gke-sba-gke-load-0e2b59b3-2p4j           <none>           <none>
+kube-system   pdcsi-node-z449f                                    3/3     Running   0             77m   10.10.0.3     gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+monitoring    grafana-644b8547fd-wzvh2                            1/1     Running   0             74m   10.40.0.17    gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+monitoring    postgres-exporter-9f6dcbd48-gjq5f                   1/1     Running   0             74m   10.40.0.16    gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+monitoring    prometheus-7cc55d59dd-ppvp7                         1/1     Running   0             74m   10.40.0.15    gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+sba-bench     artifact-65c8d95694-vfdxl                           1/1     Running   0             74m   10.40.0.11    gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+sba-bench     k6-86f44b5f49-xj46b                                 1/1     Running   0             74m   10.40.1.35    gke-sba-gke-load-0e2b59b3-541x           <none>           <none>
+sba-bench     pg-74f4c9c7fd-mnmwb                                 1/1     Running   0             74m   10.40.0.12    gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+sba-bench     redpanda-797686b755-mdm6d                           1/1     Running   0             74m   10.40.0.13    gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>
+sba-bench     router-54d969df5b-t2phg                             1/1     Running   0             74m   10.40.1.67    gke-sba-gke-load-0e2b59b3-6n81           <none>           <none>
+sba-bench     router-54d969df5b-ts9nj                             1/1     Running   0             74m   10.40.1.2     gke-sba-gke-load-0e2b59b3-2p4j           <none>           <none>
+sba-bench     writer-54bdfd85db-h9v7f                             1/1     Running   0             74m   10.40.0.14    gke-sba-gke-default-pool-7f00197d-xrcf   <none>           <none>

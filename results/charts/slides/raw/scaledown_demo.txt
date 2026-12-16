@@ -1,0 +1,41 @@
+# 19:13:54 JST
+$ kubectl -n sba-bench get pods -l app=pu
+NAME                  READY   STATUS    RESTARTS   AGE
+pu-857fc57796-cp85j   1/1     Running   0          15s
+pu-857fc57796-cz8zr   1/1     Running   0          40s
+pu-857fc57796-jzxlv   1/1     Running   0          15s
+pu-857fc57796-nmhxr   1/1     Running   0          16m
+
+# 19:13:54 JST
+$ bash /tmp/sba-gridcount.sh
+grid: members=4 shows_in_grid=100 (DB has 100)
+POST show 1 -> 201
+POST show 2 -> 201
+POST show 3 -> 201
+POST show 50 -> 201
+POST show 77 -> 201
+
+# 19:14:14 JST
+$ kubectl -n sba-bench get pods -l app=pu
+NAME                  READY   STATUS    RESTARTS   AGE
+pu-857fc57796-cz8zr   1/1     Running   0          61s
+pu-857fc57796-nmhxr   1/1     Running   0          16m
+
+# 19:14:15 JST
+$ bash /tmp/sba-gridcount.sh   # right after scaling 4 -> 2 at once
+grid: members=2 shows_in_grid=62 (DB has 100)
+POST show 1 -> 201
+POST show 2 -> 503
+POST show 3 -> 201
+POST show 50 -> 503
+POST show 77 -> 201
+
+# 19:14:15 JST
+$ bash /tmp/sba-gridcount.sh   # after POST /admin/reload (data reader re-run)
+grid: members=2 shows_in_grid=100 (DB has 100)
+POST show 1 -> 201
+POST show 2 -> 201
+POST show 3 -> 201
+POST show 50 -> 201
+POST show 77 -> 201
+

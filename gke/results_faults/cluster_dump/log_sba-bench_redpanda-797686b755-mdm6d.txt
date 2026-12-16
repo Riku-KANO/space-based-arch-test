@@ -1,0 +1,59 @@
++ '[' '' = true ']'
++ exec /usr/bin/rpk redpanda start --mode dev-container --smp 1 --memory 1G --reserve-memory 0M --overprovisioned --default-log-level=warn --kafka-addr internal://0.0.0.0:9092 --advertise-kafka-addr internal://redpanda.sba-bench.svc.cluster.local:9092
+WARNING: This is a setup for development purposes only; in this mode your clusters may run unrealistically fast and data can be corrupted any time your computer shuts down uncleanly.
+Skipping cloud provider and VM detection in developer mode
+We'd love to hear about your experience with Redpanda:
+https://redpanda.com/feedback
+Starting redpanda...
+Running:
+/opt/redpanda/bin/redpanda redpanda --redpanda-cfg /etc/redpanda/redpanda.yaml --memory=1G --reserve-memory=0M --smp=1 --default-log-level=warn --lock-memory=false --overprovisioned --unsafe-bypass-fsync=true
+
+
+Welcome to the Redpanda community!
+
+Documentation: https://docs.redpanda.com - Product documentation site
+GitHub Discussion: https://github.com/redpanda-data/redpanda/discussions - Longer, more involved discussions
+GitHub Issues: https://github.com/redpanda-data/redpanda/issues - Report and track issues with the codebase
+Support: https://support.redpanda.com - Contact the support team privately
+Product Feedback: https://redpanda.com/feedback - Let us know how we can improve your experience
+Slack: https://redpanda.com/slack - Chat about all things Redpanda. Join the conversation!
+Twitter: https://twitter.com/redpandadata - All the latest Redpanda news!
+
+
+WARN  2026-12-15 20:26:00,742 [shard 0:main] config - config_store.h:110 - Unknown property auto_create_topics_enabled for node config store
+WARN  2026-12-15 20:26:00,742 [shard 0:main] config - config_store.h:110 - Unknown property fetch_reads_debounce_timeout for node config store
+WARN  2026-12-15 20:26:00,742 [shard 0:main] config - config_store.h:110 - Unknown property group_initial_rebalance_delay for node config store
+WARN  2026-12-15 20:26:00,742 [shard 0:main] config - config_store.h:110 - Unknown property group_topic_partitions for node config store
+WARN  2026-12-15 20:26:00,742 [shard 0:main] config - config_store.h:110 - Unknown property log_segment_size_min for node config store
+WARN  2026-12-15 20:26:00,742 [shard 0:main] config - config_store.h:110 - Unknown property storage_min_free_bytes for node config store
+WARN  2026-12-15 20:26:00,742 [shard 0:main] config - config_store.h:110 - Unknown property topic_partitions_per_shard for node config store
+WARN  2026-12-15 20:26:00,742 [shard 0:main] config - config_store.h:110 - Unknown property write_caching_default for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property auto_create_topics_enabled for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property fetch_reads_debounce_timeout for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property group_initial_rebalance_delay for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property group_topic_partitions for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property log_segment_size_min for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property storage_min_free_bytes for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property topic_partitions_per_shard for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property write_caching_default for node config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property data_directory for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property seed_servers for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property rpc_server for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property kafka_api for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property admin for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property advertised_rpc_api for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property advertised_kafka_api for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property developer_mode for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property data_directory for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property seed_servers for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property rpc_server for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property kafka_api for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property admin for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property advertised_rpc_api for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property advertised_kafka_api for cluster config store
+WARN  2026-12-15 20:26:00,743 [shard 0:main] config - config_store.h:110 - Unknown property developer_mode for cluster config store
+WARN  2026-12-15 20:26:00,749 [shard 0:main] syschecks - Path: `/var/lib/redpanda/data' is on ext4, not XFS. This will probably work, but Redpanda is only tested on XFS and XFS is recommended for best performance.
+WARN  2026-12-15 20:26:00,878 [shard 0:clus] cluster - metrics_reporter.cc:728 - Failed to initialize cluster_id: cluster::errc:9
+WARN  2026-12-15 20:26:00,878 [shard 0:main] cluster - topic_table_probe.cc:229 - leadership change for unknown topic {redpanda/controller}
+WARN  2026-12-15 20:26:00,879 [shard 0:main] admin_api_server - server.cc:866 - Insecure Admin API listener on 0.0.0.0:9644, consider enabling `admin_api_require_auth`
+WARN  2026-12-15 20:27:14,265 [shard 0:kafk] cluster - id_allocator_frontend.cc:300 - can't find {kafka_internal/id_allocator} in the metadata cache

@@ -1,0 +1,24 @@
+
+  █ TOTAL RESULTS 
+
+    CUSTOM
+    res_failed...........: 37     0.92495/s
+    res_ok...............: 39707  992.621573/s
+    reserved_qty.........: 98940  2473.366873/s
+
+    HTTP
+    http_req_duration....: avg=58.85ms min=255µs   med=710.31µs p(90)=67.69ms p(95)=578.77ms p(99)=897.39ms max=1.15s
+    http_req_failed......: 0.09%  37 out of 39744
+    http_reqs............: 39744  993.546523/s
+
+    EXECUTION
+    dropped_iterations...: 257    6.424654/s
+    iteration_duration...: avg=58.97ms min=342.2µs med=821.26µs p(90)=67.85ms p(95)=578.88ms p(99)=897.5ms  max=1.15s
+    iterations...........: 39744  993.546523/s
+    vus..................: 1      min=0           max=406
+    vus_max..............: 490    min=300         max=490
+
+    NETWORK
+    data_received........: 6.0 MB 151 kB/s
+    data_sent............: 7.0 MB 176 kB/s
+

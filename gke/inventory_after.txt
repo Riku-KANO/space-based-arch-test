@@ -1,0 +1,68 @@
+# inventory_after 2026-12-16 03:16:31 JST project=space-based-arch-test
+## clusters
+## instances
+Listed 0 items.
+## disks
+Listed 0 items.
+## forwarding-rules
+Listed 0 items.
+## addresses
+Listed 0 items.
+## firewall-rules
+NAME                    NETWORK  CREATION_TIMESTAMP
+default-allow-icmp      default  2026-12-15T06:45:11.618-08:00
+default-allow-internal  default  2026-12-15T06:45:11.618-08:00
+default-allow-rdp       default  2026-12-15T06:45:11.618-08:00
+default-allow-ssh       default  2026-12-15T06:45:11.618-08:00
+## target-pools / backend-services / health-checks / instance-groups / routers / routes
+Listed 0 items.
+Listed 0 items.
+Listed 0 items.
+Listed 0 items.
+Listed 0 items.
+NAME                              NETWORK
+default-route-321069e7c9305494    default
+default-route-r-01ac362925477172  default
+default-route-r-067ea1448e36f0dc  default
+default-route-r-12f622c8a5f8253e  default
+default-route-r-16d69694454483b7  default
+default-route-r-225083722d4c4078  default
+default-route-r-26b250128f6be90a  default
+default-route-r-2a433faf818b5826  default
+default-route-r-2bde40c54f361404  default
+default-route-r-31a6c15598960c6b  default
+default-route-r-32c98acdb483fd64  default
+default-route-r-3fe3d92e869b5e9a  default
+default-route-r-479972e79926c917  default
+default-route-r-4c8e3da5e452f13b  default
+default-route-r-4de5be92aa5c93b2  default
+default-route-r-4fd64076786d35fd  default
+default-route-r-538198c332d9a8c6  default
+default-route-r-63711e7d7c773493  default
+default-route-r-7aed7cc5f939908e  default
+default-route-r-93672570f0b2fd9c  default
+default-route-r-9a4ade5c500a36d6  default
+default-route-r-a13e93b51c14bfb1  default
+default-route-r-a66e075c00a8d6c0  default
+default-route-r-a99b7c837e821aee  default
+default-route-r-af76f62695790f35  default
+default-route-r-b506686a74cffa5f  default
+default-route-r-b51072960b906f02  default
+default-route-r-bdbcd55de8cdba9c  default
+default-route-r-c44ada29928ae0ae  default
+default-route-r-c4d045a55e205d3a  default
+default-route-r-cc99a7d29f6312d5  default
+default-route-r-d106c985bb7b768c  default
+default-route-r-d1a3fd9c75399cba  default
+default-route-r-d44f94cf328d2809  default
+default-route-r-d9990e18f15bffc7  default
+default-route-r-dc82efb776a4d1f6  default
+default-route-r-deb770ae6cf2e2a5  default
+default-route-r-df8a9c18f899d0aa  default
+default-route-r-dfa08055e0d20f8e  default
+default-route-r-e3b9258a958aff43  default
+default-route-r-eba54cb6af3c3c6a  default
+default-route-r-f68215f497565774  default
+default-route-r-fdf9f253d6b40f0f  default
+VERDICT clusters=0 instances=0 disks=0 fwd=0 addr=0 gke-firewall=0
+VERIFIED_CLEAN

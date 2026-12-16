@@ -1,0 +1,1477 @@
+{
+ "tables": {
+  "scaleB": [],
+  "hotB": [],
+  "scaleA": [],
+  "hotA": [],
+  "shows1000": []
+ },
+ "failures": [
+  {
+   "rid": "A-r4-nodecrash-rate1000-rep1",
+   "group": "crash",
+   "system": "A",
+   "fault_t": 30.000703811645508,
+   "recovery_s": 0,
+   "errors": 3,
+   "err_window": [
+    6,
+    6
+   ],
+   "lost_qty": 0,
+   "grid_vs_db_qty": null,
+   "oversell_shows": 0,
+   "oversell_qty": 0,
+   "capacity": 1000000000,
+   "db_sold": 374420,
+   "client_ok_qty": 374420,
+   "dup": null,
+   "p99": 2.58058,
+   "max_ms": 5000.407369,
+   "grid_members": null,
+   "grid_missing_keys": null,
+   "events": [
+    {
+     "t": 30.000703811645508,
+     "event": "node hard reboot (sysrq b) gke-sba-gke-pu-1da943cc-q2px hosting api-a-64bd64699-tl2hf"
+    }
+   ],
+   "members": [],
+   "dir": "/workspace/sba-ticket/gke/results_faults/crash/A-r4-nodecrash-rate1000-rep1/"
+  },
+  {
+   "rid": "B-r4-nodecrash-rate1000-rep1",
+   "group": "crash",
+   "system": "B",
+   "fault_t": 30.000667810440063,
+   "recovery_s": 72,
+   "errors": 29033,
+   "err_window": [
+    6,
+    71
+   ],
+   "lost_qty": -72458,
+   "grid_vs_db_qty": 20103,
+   "oversell_shows": 0,
+   "oversell_qty": 0,
+   "capacity": 1000000000,
+   "db_sold": 367400,
+   "client_ok_qty": 294942,
+   "dup": 0,
+   "p99": 5000.921155,
+   "max_ms": 5016.882512,
+   "grid_members": 4,
+   "grid_missing_keys": 0,
+   "events": [
+    {
+     "t": 30.000667810440063,
+     "event": "node hard reboot (sysrq b) gke-sba-gke-pu-1da943cc-q2px hosting pu-69ffd44dc8-tkmsp"
+    }
+   ],
+   "members": [
+    {
+     "t": 3.7,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 7.8,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 11.9,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 16.0,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 20.4,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 24.5,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 28.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 34.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 40.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 46.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 52.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 58.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 64.5,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 70.5,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 76.5,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 82.5,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": null
+     }
+    },
+    {
+     "t": 86.5,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4
+     }
+    },
+    {
+     "t": 90.4,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4
+     }
+    },
+    {
+     "t": 94.7,
+     "event": "members",
+     "members": {
+      "7ms5d": 3,
+      "nsftl": 3,
+      "r9zfh": 3
+     }
+    },
+    {
+     "t": 98.7,
+     "event": "members",
+     "members": {
+      "7ms5d": 3,
+      "nsftl": 3,
+      "r9zfh": 3
+     }
+    },
+    {
+     "t": 102.7,
+     "event": "members",
+     "members": {
+      "7ms5d": 3,
+      "nsftl": 3,
+      "r9zfh": 3
+     }
+    },
+    {
+     "t": 106.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 3,
+      "nsftl": 3,
+      "r9zfh": 3
+     }
+    },
+    {
+     "t": 110.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 3,
+      "nsftl": 3,
+      "r9zfh": 3
+     }
+    },
+    {
+     "t": 114.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 3,
+      "nsftl": 3,
+      "r9zfh": 3
+     }
+    },
+    {
+     "t": 118.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4
+     }
+    },
+    {
+     "t": 122.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4
+     }
+    },
+    {
+     "t": 126.7,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 130.8,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 134.9,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 139.3,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 143.4,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 147.5,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 151.6,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    },
+    {
+     "t": 155.8,
+     "event": "members",
+     "members": {
+      "7ms5d": 4,
+      "nsftl": 4,
+      "r9zfh": 4,
+      "tkmsp": 4
+     }
+    }
+   ],
+   "dir": "/workspace/sba-ticket/gke/results_faults/crash/B-r4-nodecrash-rate1000-rep1/"
+  },
+  {
+   "rid": "B-r4-nodecrash-rate1000-rep2",
+   "group": "crash",
+   "system": "B",
+   "fault_t": 30.000654458999634,
+   "recovery_s": 75,
+   "errors": 27961,
+   "err_window": [
+    6,
+    74
+   ],
+   "lost_qty": -69786,
+   "grid_vs_db_qty": 11323,
+   "oversell_shows": 0,
+   "oversell_qty": 0,
+   "capacity": 1000000000,
+   "db_sold": 365802,
+   "client_ok_qty": 296016,
+   "dup": 0,
+   "p99": 5000.9228934,
+   "max_ms": 5019.169749,
+   "grid_members": 4,
+   "grid_missing_keys": 0,
+   "events": [
+    {
+     "t": 30.000654458999634,
+     "event": "node hard reboot (sysrq b) gke-sba-gke-pu-1da943cc-sd3g hosting pu-69ffd44dc8-w597j"
+    }
+   ],
+   "members": [
+    {
+     "t": 4.1,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 8.2,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 12.3,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 16.4,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 20.4,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 24.5,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 28.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 34.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 40.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 46.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 52.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 58.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 64.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 70.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 76.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 82.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": null,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 86.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 90.5,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 94.6,
+     "event": "members",
+     "members": {
+      "hl646": 3,
+      "v4bxl": 3,
+      "w97hv": 3
+     }
+    },
+    {
+     "t": 98.6,
+     "event": "members",
+     "members": {
+      "hl646": 3,
+      "v4bxl": 3,
+      "w97hv": 3
+     }
+    },
+    {
+     "t": 102.6,
+     "event": "members",
+     "members": {
+      "hl646": 3,
+      "v4bxl": 3,
+      "w97hv": 3
+     }
+    },
+    {
+     "t": 106.7,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 110.8,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 115.3,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 119.3,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 123.8,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 127.9,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 132.0,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 136.1,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 140.3,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 144.5,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 148.6,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 152.7,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    },
+    {
+     "t": 156.9,
+     "event": "members",
+     "members": {
+      "hl646": 4,
+      "v4bxl": 4,
+      "w597j": 4,
+      "w97hv": 4
+     }
+    }
+   ],
+   "dir": "/workspace/sba-ticket/gke/results_faults/crash/B-r4-nodecrash-rate1000-rep2/"
+  },
+  {
+   "rid": "B-r4-partition60s-rate200-rep1",
+   "group": "part",
+   "system": "B",
+   "fault_t": 10.879097938537598,
+   "recovery_s": 0,
+   "errors": 2202,
+   "err_window": [
+    7,
+    69
+   ],
+   "lost_qty": -2256,
+   "grid_vs_db_qty": -7906,
+   "oversell_shows": 8,
+   "oversell_qty": 7906,
+   "capacity": 15000,
+   "db_sold": 22906,
+   "client_ok_qty": 20650,
+   "dup": 0,
+   "p99": 5000.5577395,
+   "max_ms": 5007.791708,
+   "grid_members": 4,
+   "grid_missing_keys": 0,
+   "events": [
+    {
+     "t": 10.879097938537598,
+     "event": "partition ['pu-74f48b758-5tn78', 'pu-74f48b758-6rzkg'] | ['pu-74f48b758-grqpd', 'pu-74f48b758-n2sdb'] for 60s"
+    },
+    {
+     "t": 70.87910532951355,
+     "event": "partition healed (scheduled iptables -F)"
+    }
+   ],
+   "members": [
+    {
+     "t": 3.8,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 7.9,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 11.9,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 16.0,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 20.1,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 24.2,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 28.3,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 32.5,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 36.6,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 40.5,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 44.6,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 48.7,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 52.8,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 57.0,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 61.2,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 65.4,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 69.3,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 73.3,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 77.3,
+     "event": "members",
+     "members": {
+      "5tn78": 2,
+      "6rzkg": 2,
+      "grqpd": 2,
+      "n2sdb": 2
+     }
+    },
+    {
+     "t": 81.4,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 85.5,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 89.7,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 93.7,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 97.8,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 101.9,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 106.1,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 110.2,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    },
+    {
+     "t": 114.6,
+     "event": "members",
+     "members": {
+      "5tn78": 4,
+      "6rzkg": 4,
+      "grqpd": 4,
+      "n2sdb": 4
+     }
+    }
+   ],
+   "dir": "/workspace/sba-ticket/gke/results_faults/part/B-r4-partition60s-rate200-rep1/"
+  },
+  {
+   "rid": "B-r4-partition60s-rate200-rep2",
+   "group": "part",
+   "system": "B",
+   "fault_t": 10.931565284729004,
+   "recovery_s": 15,
+   "errors": 775,
+   "err_window": [
+    8,
+    14
+   ],
+   "lost_qty": -1924,
+   "grid_vs_db_qty": -9506,
+   "oversell_shows": 10,
+   "oversell_qty": 9506,
+   "capacity": 15000,
+   "db_sold": 24506,
+   "client_ok_qty": 22582,
+   "dup": 0,
+   "p99": 5000.40487812,
+   "max_ms": 5008.051915,
+   "grid_members": 4,
+   "grid_missing_keys": 0,
+   "events": [
+    {
+     "t": 10.931565284729004,
+     "event": "partition ['pu-74f48b758-fcqs8', 'pu-74f48b758-jmhfd'] | ['pu-74f48b758-qdt7n', 'pu-74f48b758-xvpnc'] for 60s"
+    },
+    {
+     "t": 70.93159103393555,
+     "event": "partition healed (scheduled iptables -F)"
+    }
+   ],
+   "members": [
+    {
+     "t": 4.4,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 8.6,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 12.8,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 16.9,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 21.1,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 25.2,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 29.4,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 33.6,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 37.9,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 42.1,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 46.2,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 50.2,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 54.2,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 58.3,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 62.4,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 66.6,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 70.7,
+     "event": "members",
+     "members": {
+      "fcqs8": 2,
+      "jmhfd": 2,
+      "qdt7n": 2,
+      "xvpnc": 2
+     }
+    },
+    {
+     "t": 74.8,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 78.9,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 82.8,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 87.0,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 91.2,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 95.3,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 99.4,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 103.5,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 107.7,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 111.8,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 115.9,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 120.1,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 124.1,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 128.3,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 132.6,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 136.8,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 141.7,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    },
+    {
+     "t": 237.4,
+     "event": "members",
+     "members": {
+      "fcqs8": 4,
+      "jmhfd": 4,
+      "qdt7n": 4,
+      "xvpnc": 4
+     }
+    }
+   ],
+   "dir": "/workspace/sba-ticket/gke/results_faults/part/B-r4-partition60s-rate200-rep2/"
+  }
+ ]
+}

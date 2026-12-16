@@ -1,0 +1,54 @@
+{
+ "k6": {
+  "reqs": 49612,
+  "rps": 1563.3794192890089,
+  "p50": 1855.3378200000002,
+  "p95": 3272.3559107,
+  "p99": 3447.48755098,
+  "avg": 1736.0623282489007,
+  "max": 3594.240291,
+  "ok": 49612,
+  "sold_out": 0,
+  "failed": 0,
+  "client_ok_qty": 124648,
+  "ok_rps": 1563.3794192890089,
+  "err_rate": 0.0
+ },
+ "db_sold_qty": 124648,
+ "db_rows": 49612,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "dup_ids": 0,
+ "grid_sold_qty": 124648,
+ "grid_negative": 0,
+ "grid_vs_db_qty": 0,
+ "oversell_grid_shows": 0,
+ "duplicates": 0,
+ "writer_db_errors": 0,
+ "pump": {
+  "sent": 49612,
+  "acked": 49612,
+  "failed": 0
+ },
+ "lost_qty": 0,
+ "sold_out_exact": null,
+ "group": "s1lat",
+ "rid": "B-r2-rate3000-rep3",
+ "system": "B",
+ "replicas": 2,
+ "profile": "uniform",
+ "k6env": {
+  "MODE": "rate",
+  "RATE": "3000",
+  "DURATION": "30s"
+ },
+ "t0": 1797321990.817335,
+ "load_seconds": 32.58721208572388,
+ "drain_after_load_s": 3.3,
+ "events": [],
+ "lag": {
+  "max_ms": 254.0,
+  "p50_ms": 5.0,
+  "p99_ms": 71.0
+ }
+}

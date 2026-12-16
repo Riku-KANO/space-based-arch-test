@@ -1,0 +1,41 @@
+# System B: processing units (API + embedded Hazelcast member)
+apiVersion: v1
+kind: Service
+metadata: { name: pu-hz, namespace: sba-bench }
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true   # members must find each other before they are Ready
+  selector: { app: pu }
+  ports: [{ name: hz, port: 5701, targetPort: 5701 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pu, namespace: sba-bench }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: pu } }
+  template:
+    metadata: { labels: { app: pu } }
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: pu
+        image: eclipse-temurin:21-jre
+        command: ["/app/bin/sba-ticket"]
+        env:
+        - { name: ROLE, value: pu }
+        - { name: HZ_SERVICE_DNS, value: "pu-hz.sba-bench.svc.cluster.local" }
+        - { name: DB_URL, value: "jdbc:postgresql://pg.sba-bench.svc.cluster.local:5432/sba_b" }
+        - { name: KAFKA_BOOTSTRAP, value: "redpanda.sba-bench.svc.cluster.local:9092" }
+        - name: POD_NAME
+          valueFrom: { fieldRef: { fieldPath: metadata.name } }
+        - name: JAVA_OPTS
+          value: "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms512m -Xmx512m -Dsba.pod=$(POD_NAME)"
+        ports: [{ containerPort: 8080 }, { containerPort: 5701 }]
+        readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 1, failureThreshold: 1 }
+        resources: { requests: { cpu: 500m, memory: 1Gi }, limits: { cpu: "1", memory: 1Gi } }
+        volumeMounts:
+        - { name: app, mountPath: /app, readOnly: true }
+      volumes:
+      - name: app
+        hostPath: { path: /workspace/sba-ticket/app/build/install/sba-ticket, type: Directory }

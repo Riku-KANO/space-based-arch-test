@@ -1,0 +1,72 @@
+{
+ "k6": {
+  "instances": 1,
+  "reqs": 25508,
+  "rps": 1679.852670798805,
+  "p50": 127.09674150000001,
+  "p95": 388.89206149999995,
+  "p99": 409.5175313,
+  "avg": 150.67874234840136,
+  "max": 475.228953,
+  "ok": 25508,
+  "sold_out": 0,
+  "failed": 0,
+  "client_ok_qty": 63900,
+  "ok_rps": 1679.852670798805,
+  "per_instance_rps": [
+   1679.9
+  ],
+  "err_rate": 0.0
+ },
+ "db_sold_qty": 63900,
+ "db_rows": 25508,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "capacity_total": 1000000000,
+ "dup_ids": 0,
+ "grid_members": 2,
+ "grid_sold_qty": 63900,
+ "grid_missing_keys": 0,
+ "grid_negative": 0,
+ "grid_vs_db_qty": 0,
+ "duplicates": 0,
+ "writer_db_errors": 0,
+ "pump": {
+  "sent": 25508,
+  "acked": 25508,
+  "failed": 0
+ },
+ "lost_qty": 0,
+ "ghost_qty": 0,
+ "lost_qty_pos": 0,
+ "group": "smoke",
+ "rid": "B-r2-vus256-smoke",
+ "system": "B",
+ "replicas": 2,
+ "profile": "uniform",
+ "k6env": {
+  "MODE": "vus",
+  "VUS": "256",
+  "DURATION": "15s"
+ },
+ "t0": 1797347952.8707397,
+ "load_seconds": 22.312357902526855,
+ "drain_after_load_s": 8.9,
+ "drained": true,
+ "events": [],
+ "cpu": {
+  "k6": {
+   "pods": 1,
+   "avg_per_pod": 0.246,
+   "max_pod": 0.246,
+   "sum": 0.246
+  }
+ },
+ "fault_info": null,
+ "monitoring_rw": false,
+ "lag": {
+  "max_ms": 64.0,
+  "p50_ms": 4.0,
+  "p99_ms": 54.0
+ }
+}

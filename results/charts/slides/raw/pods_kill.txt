@@ -1,0 +1,36 @@
+# 19:12:43 JST
+$ kubectl -n sba-bench get pods -l app=pu -o wide
+NAME                  READY   STATUS    RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+pu-857fc57796-ks6v5   1/1     Running   0          15m   10.42.0.65   grok-bot-vm-199896848   <none>           <none>
+pu-857fc57796-nmhxr   1/1     Running   0          15m   10.42.0.64   grok-bot-vm-199896848   <none>           <none>
+
+# 19:12:43 JST  (kill -9 the JVM of pu-857fc57796-ks6v5)
+
+# 19:12:44 JST
+$ kubectl -n sba-bench get pods -l app=pu -o wide
+NAME                  READY   STATUS    RESTARTS     AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+pu-857fc57796-ks6v5   0/1     Running   1 (1s ago)   15m   10.42.0.65   grok-bot-vm-199896848   <none>           <none>
+pu-857fc57796-nmhxr   1/1     Running   0            15m   10.42.0.64   grok-bot-vm-199896848   <none>           <none>
+
+# 19:12:50 JST
+$ kubectl -n sba-bench get pods -l app=pu -o wide
+NAME                  READY   STATUS    RESTARTS     AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+pu-857fc57796-ks6v5   1/1     Running   1 (8s ago)   15m   10.42.0.65   grok-bot-vm-199896848   <none>           <none>
+pu-857fc57796-nmhxr   1/1     Running   0            15m   10.42.0.64   grok-bot-vm-199896848   <none>           <none>
+
+# 19:13:06 JST
+$ kubectl -n sba-bench get pods -l app=pu -o wide
+NAME                  READY   STATUS    RESTARTS      AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+pu-857fc57796-ks6v5   1/1     Running   1 (23s ago)   15m   10.42.0.65   grok-bot-vm-199896848   <none>           <none>
+pu-857fc57796-nmhxr   1/1     Running   0             15m   10.42.0.64   grok-bot-vm-199896848   <none>           <none>
+
+# 19:13:06 JST
+$ kubectl -n sba-bench logs pu-857fc57796-ks6v5 --previous --tail=3 2>/dev/null | cut -c1-150; kubectl -n sba-bench logs pu-857fc57796-ks6v5 --tail=4 | cut -c1-150
+10:11:17.683 WARN  c.h.i.p.InternalPartitionService - [10.42.0.65]:5701 [sba-ticket] [5.7.0] Following unknown addresses are found in partition table 
+	[10.42.0.67]:5701 - 5e7bf84e-ca2a-40af-a113-7960b80b27c2
+}
+10:12:49.067 INFO  pu - PU ready, members=2, shows=100
+10:12:49.596 INFO  i.k.s.Application - Autoreload is disabled because the development mode is off.
+10:12:49.712 INFO  i.k.s.Application - Application started in 0.547 seconds.
+10:12:50.009 INFO  i.k.s.Application - Responding at http://0.0.0.0:8080
+

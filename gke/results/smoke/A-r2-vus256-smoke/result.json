@@ -1,0 +1,57 @@
+{
+ "k6": {
+  "instances": 1,
+  "reqs": 69190,
+  "rps": 4603.15717702648,
+  "p50": 32.211127000000005,
+  "p95": 157.19044945000002,
+  "p99": 224.75603299000045,
+  "avg": 55.208199640801055,
+  "max": 902.778412,
+  "ok": 69190,
+  "sold_out": 0,
+  "failed": 0,
+  "client_ok_qty": 172987,
+  "ok_rps": 4603.15717702648,
+  "per_instance_rps": [
+   4603.2
+  ],
+  "err_rate": 0.0
+ },
+ "db_sold_qty": 172987,
+ "db_rows": 69190,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "capacity_total": 1000000000,
+ "dup_ids": 0,
+ "db_remaining_mismatch": 0,
+ "negative_remaining": 0,
+ "lost_qty": 0,
+ "ghost_qty": 0,
+ "lost_qty_pos": 0,
+ "group": "smoke",
+ "rid": "A-r2-vus256-smoke",
+ "system": "A",
+ "replicas": 2,
+ "profile": "uniform",
+ "k6env": {
+  "MODE": "vus",
+  "VUS": "256",
+  "DURATION": "15s"
+ },
+ "t0": 1797348086.2327003,
+ "load_seconds": 22.081589221954346,
+ "drain_after_load_s": 0.0,
+ "drained": true,
+ "events": [],
+ "cpu": {
+  "redpanda": {
+   "pods": 1,
+   "avg_per_pod": 0.003,
+   "max_pod": 0.003,
+   "sum": 0.003
+  }
+ },
+ "fault_info": null,
+ "monitoring_rw": false
+}

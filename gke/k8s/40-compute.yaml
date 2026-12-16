@@ -1,0 +1,87 @@
+apiVersion: v1
+kind: Service
+metadata: { name: pu-hz, namespace: sba-bench }
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true
+  selector: { app: pu }
+  ports: [{ name: hz, port: 5701, targetPort: 5701 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pu, namespace: sba-bench }
+spec:
+  replicas: 0
+  selector: { matchLabels: { app: pu } }
+  template:
+    metadata: { labels: { app: pu, tier: compute } }
+    spec:
+      terminationGracePeriodSeconds: 10
+      nodeSelector: { role: pu }
+      tolerations: [{ key: cloud.google.com/gke-spot, operator: Exists }]
+      affinity:
+        podAntiAffinity:   # one PU / API pod per node
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - { labelSelector: { matchLabels: { tier: compute } }, topologyKey: kubernetes.io/hostname }
+      initContainers:
+      - name: fetch-app
+        image: mirror.gcr.io/library/busybox:1.37
+        command: ["sh", "-c", "until wget -q -O /tmp/a.tgz http://artifact.sba-bench.svc.cluster.local/sba-ticket.tgz; do sleep 2; done; tar xzf /tmp/a.tgz -C /app"]
+        volumeMounts: [{ name: app, mountPath: /app }]
+      containers:
+      - name: pu
+        image: mirror.gcr.io/library/eclipse-temurin:21-jre
+        command: ["/app/bin/sba-ticket"]
+        env:
+        - { name: ROLE, value: pu }
+        - { name: HZ_SERVICE_DNS, value: "pu-hz.sba-bench.svc.cluster.local" }
+        - { name: DB_URL, value: "jdbc:postgresql://pg.sba-bench.svc.cluster.local:5432/sba_b" }
+        - { name: KAFKA_BOOTSTRAP, value: "redpanda.sba-bench.svc.cluster.local:9092" }
+        - name: POD_NAME
+          valueFrom: { fieldRef: { fieldPath: metadata.name } }
+        - name: JAVA_OPTS
+          value: "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms512m -Xmx512m -Dsba.pod=$(POD_NAME)"
+        ports: [{ containerPort: 8080 }, { containerPort: 5701 }]
+        readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 1, failureThreshold: 1 }
+        resources: { requests: { cpu: 500m, memory: 1Gi }, limits: { cpu: "1", memory: 1Gi } }
+        volumeMounts: [{ name: app, mountPath: /app, readOnly: true }]
+      volumes: [{ name: app, emptyDir: {} }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api-a, namespace: sba-bench }
+spec:
+  replicas: 0
+  selector: { matchLabels: { app: api-a } }
+  template:
+    metadata: { labels: { app: api-a, tier: compute } }
+    spec:
+      terminationGracePeriodSeconds: 10
+      nodeSelector: { role: pu }
+      tolerations: [{ key: cloud.google.com/gke-spot, operator: Exists }]
+      affinity:
+        podAntiAffinity:   # one PU / API pod per node
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - { labelSelector: { matchLabels: { tier: compute } }, topologyKey: kubernetes.io/hostname }
+      initContainers:
+      - name: fetch-app
+        image: mirror.gcr.io/library/busybox:1.37
+        command: ["sh", "-c", "until wget -q -O /tmp/a.tgz http://artifact.sba-bench.svc.cluster.local/sba-ticket.tgz; do sleep 2; done; tar xzf /tmp/a.tgz -C /app"]
+        volumeMounts: [{ name: app, mountPath: /app }]
+      containers:
+      - name: api
+        image: mirror.gcr.io/library/eclipse-temurin:21-jre
+        command: ["/app/bin/sba-ticket"]
+        env:
+        - { name: ROLE, value: baseline }
+        - { name: DB_POOL, value: "16" }
+        - { name: DB_URL, value: "jdbc:postgresql://pg.sba-bench.svc.cluster.local:5432/sba_a" }
+        - name: POD_NAME
+          valueFrom: { fieldRef: { fieldPath: metadata.name } }
+        - name: JAVA_OPTS
+          value: "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms512m -Xmx512m -Dsba.pod=$(POD_NAME)"
+        ports: [{ containerPort: 8080 }]
+        readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 1, failureThreshold: 1 }
+        resources: { requests: { cpu: 500m, memory: 1Gi }, limits: { cpu: "1", memory: 1Gi } }
+        volumeMounts: [{ name: app, mountPath: /app, readOnly: true }]
+      volumes: [{ name: app, emptyDir: {} }]

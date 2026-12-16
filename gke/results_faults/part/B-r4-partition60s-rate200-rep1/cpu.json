@@ -1,0 +1,90 @@
+{
+ "cpu": {
+  "router-54d969df5b-ts9nj": {
+   "avg": 0.01,
+   "max": 0.01
+  },
+  "router-54d969df5b-t2phg": {
+   "avg": 0.009,
+   "max": 0.009
+  },
+  "k6-86f44b5f49-xj46b": {
+   "avg": 0.051,
+   "max": 0.051
+  },
+  "pu-74f48b758-n2sdb": {
+   "avg": 0.066,
+   "max": 0.066
+  },
+  "pu-74f48b758-6rzkg": {
+   "avg": 0.054,
+   "max": 0.054
+  },
+  "pu-74f48b758-5tn78": {
+   "avg": 0.067,
+   "max": 0.067
+  },
+  "pu-74f48b758-grqpd": {
+   "avg": 0.063,
+   "max": 0.063
+  },
+  "artifact-65c8d95694-vfdxl": {
+   "avg": 0.001,
+   "max": 0.001
+  },
+  "pg-74f4c9c7fd-mnmwb": {
+   "avg": 0.061,
+   "max": 0.061
+  },
+  "redpanda-797686b755-mdm6d": {
+   "avg": 0.011,
+   "max": 0.011
+  },
+  "writer-54bdfd85db-h9v7f": {
+   "avg": 0.009,
+   "max": 0.009
+  }
+ },
+ "throttled_s_per_s": {
+  "router-54d969df5b-ts9nj": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "router-54d969df5b-t2phg": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "k6-86f44b5f49-xj46b": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pg-74f4c9c7fd-mnmwb": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pu-74f48b758-n2sdb": {
+   "avg": 0.007,
+   "max": 0.007
+  },
+  "pu-74f48b758-6rzkg": {
+   "avg": 0.005,
+   "max": 0.005
+  },
+  "pu-74f48b758-5tn78": {
+   "avg": 0.004,
+   "max": 0.004
+  },
+  "pu-74f48b758-grqpd": {
+   "avg": 0.006,
+   "max": 0.006
+  },
+  "redpanda-797686b755-mdm6d": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "writer-54bdfd85db-h9v7f": {
+   "avg": 0.0,
+   "max": 0.0
+  }
+ }
+}

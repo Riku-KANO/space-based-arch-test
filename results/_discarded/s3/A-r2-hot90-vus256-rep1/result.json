@@ -1,0 +1,42 @@
+{
+ "k6": {
+  "reqs": 60409,
+  "rps": 2007.3044817553794,
+  "p50": 99.114215,
+  "p95": 332.28584699999993,
+  "p99": 478.64289623999986,
+  "avg": 127.05984989372527,
+  "max": 1196.076042,
+  "ok": 60409,
+  "sold_out": 0,
+  "failed": 0,
+  "client_ok_qty": 151151,
+  "ok_rps": 2007.3044817553794,
+  "err_rate": 0.0
+ },
+ "db_sold_qty": 151151,
+ "db_rows": 60409,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "dup_ids": 0,
+ "db_remaining_mismatch": 0,
+ "negative_remaining": 0,
+ "grid_sold_qty": null,
+ "lost_qty": 0,
+ "sold_out_exact": null,
+ "group": "s3",
+ "rid": "A-r2-hot90-vus256-rep1",
+ "system": "A",
+ "replicas": 2,
+ "profile": "uniform",
+ "k6env": {
+  "MODE": "vus",
+  "VUS": "256",
+  "DURATION": "30s",
+  "HOT_RATIO": "0.9"
+ },
+ "t0": 1797318665.6473613,
+ "load_seconds": 30.866904973983765,
+ "drain_after_load_s": 0.0,
+ "events": []
+}

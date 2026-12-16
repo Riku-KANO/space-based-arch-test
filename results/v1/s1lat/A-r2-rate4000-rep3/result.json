@@ -1,0 +1,41 @@
+{
+ "k6": {
+  "reqs": 110353,
+  "rps": 3677.62976007528,
+  "p50": 15.111421,
+  "p95": 777.8559833999999,
+  "p99": 1429.5577576399994,
+  "avg": 177.3975879330941,
+  "max": 2403.281777,
+  "ok": 109470,
+  "sold_out": 0,
+  "failed": 883,
+  "client_ok_qty": 273749,
+  "ok_rps": 3648.2028566096155,
+  "err_rate": 0.00800159488187906
+ },
+ "db_sold_qty": 273749,
+ "db_rows": 109470,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "dup_ids": 0,
+ "db_remaining_mismatch": 0,
+ "negative_remaining": 0,
+ "grid_sold_qty": null,
+ "lost_qty": 0,
+ "sold_out_exact": null,
+ "group": "s1lat",
+ "rid": "A-r2-rate4000-rep3",
+ "system": "A",
+ "replicas": 2,
+ "profile": "uniform",
+ "k6env": {
+  "MODE": "rate",
+  "RATE": "4000",
+  "DURATION": "30s"
+ },
+ "t0": 1797322035.494804,
+ "load_seconds": 31.321064710617065,
+ "drain_after_load_s": 0.0,
+ "events": []
+}

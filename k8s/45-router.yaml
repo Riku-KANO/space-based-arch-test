@@ -1,0 +1,98 @@
+# Router (HAProxy) in front of A and B.
+# Why: on this box kube-proxy cannot program Services with 2+ endpoints (iptables-restore fails,
+# probably the 'statistic' match is missing), so load balancing is done by HAProxy, which resolves
+# headless Services (pod IPs) via CoreDNS and health-checks each pod. The router Service itself has
+# a single endpoint, which kube-proxy handles fine.
+# Health check: fall 2 + 'timeout check 2s'. (v1 used fall 1 with the default 500ms check timeout; under
+# saturation one slow /health marked the only server DOWN and HAProxy answered 503 for everything.)
+apiVersion: v1
+kind: Service
+metadata: { name: pu-web, namespace: sba-bench }
+spec:
+  clusterIP: None
+  selector: { app: pu }
+  ports: [{ name: http, port: 8080, targetPort: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api-a-web, namespace: sba-bench }
+spec:
+  clusterIP: None
+  selector: { app: api-a }
+  ports: [{ name: http, port: 8080, targetPort: 8080 }]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: router-cfg, namespace: sba-bench }
+data:
+  haproxy.cfg: |
+    global
+      nbthread 2
+      maxconn 20000
+    resolvers kdns
+      nameserver dns1 10.43.0.10:53
+      resolve_retries 3
+      timeout resolve 1s
+      timeout retry 1s
+      hold valid 1s
+      hold obsolete 0s
+      accepted_payload_size 8192
+    defaults
+      mode http
+      timeout connect 1s
+      timeout client 30s
+      timeout server 10s
+      timeout check 2s
+      retries 1
+      option redispatch
+      option http-keep-alive
+      default-server check inter 500ms fall 2 rise 1 resolvers kdns init-addr none
+    frontend fe_b
+      bind :8080
+      default_backend be_b
+    frontend fe_a
+      bind :8081
+      default_backend be_a
+    backend be_b
+      balance roundrobin
+      option httpchk GET /health
+      server-template pu 8 pu-web.sba-bench.svc.cluster.local:8080
+    backend be_a
+      balance roundrobin
+      option httpchk GET /health
+      server-template a 8 api-a-web.sba-bench.svc.cluster.local:8080
+    frontend stats
+      bind :8404
+      stats enable
+      stats uri /stats
+    frontend prom
+      bind :8405
+      http-request use-service prometheus-exporter if { path /metrics }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: router, namespace: sba-bench }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: router } }
+  template:
+    metadata: { labels: { app: router } }
+    spec:
+      containers:
+      - name: haproxy
+        image: haproxy:lts
+        ports: [{ containerPort: 8080 }, { containerPort: 8081 }, { containerPort: 8404 }, { containerPort: 8405 }]
+        resources: { requests: { cpu: "1", memory: 256Mi }, limits: { cpu: "2", memory: 512Mi } }
+        volumeMounts: [{ name: cfg, mountPath: /usr/local/etc/haproxy }]
+      volumes: [{ name: cfg, configMap: { name: router-cfg } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: router, namespace: sba-bench }
+spec:
+  type: NodePort
+  selector: { app: router }
+  ports:
+  - { name: b, port: 8080, targetPort: 8080, nodePort: 30081 }
+  - { name: a, port: 8081, targetPort: 8081, nodePort: 30080 }
+  - { name: stats, port: 8404, targetPort: 8404, nodePort: 30404 }

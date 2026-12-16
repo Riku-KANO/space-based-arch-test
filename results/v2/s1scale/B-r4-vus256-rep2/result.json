@@ -1,0 +1,56 @@
+{
+ "k6": {
+  "reqs": 212754,
+  "rps": 7076.665063068189,
+  "p50": 25.202962499999998,
+  "p95": 101.39144314999994,
+  "p99": 195.8674747,
+  "avg": 35.91057565929702,
+  "max": 411.166777,
+  "ok": 212754,
+  "sold_out": 0,
+  "failed": 0,
+  "client_ok_qty": 532299,
+  "ok_rps": 7076.665063068189,
+  "err_rate": 0.0
+ },
+ "db_sold_qty": 532299,
+ "db_rows": 212754,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "dup_ids": 0,
+ "grid_sold_qty": 532299,
+ "grid_negative": 0,
+ "grid_vs_db_qty": 0,
+ "oversell_grid_shows": 0,
+ "duplicates": 0,
+ "writer_db_errors": 0,
+ "pump": {
+  "sent": 212754,
+  "acked": 212754,
+  "failed": 0
+ },
+ "lost_qty": 0,
+ "ghost_qty": 0,
+ "lost_qty_pos": 0,
+ "sold_out_exact": null,
+ "group": "s1scale",
+ "rid": "B-r4-vus256-rep2",
+ "system": "B",
+ "replicas": 4,
+ "profile": "uniform",
+ "k6env": {
+  "MODE": "vus",
+  "VUS": "256",
+  "DURATION": "30s"
+ },
+ "t0": 1797324966.9642894,
+ "load_seconds": 31.109742879867554,
+ "drain_after_load_s": 3.3,
+ "events": [],
+ "lag": {
+  "max_ms": 54.0,
+  "p50_ms": 6.0,
+  "p99_ms": 26.0
+ }
+}

@@ -1,0 +1,18 @@
+# 19:11:44 JST
+$ rpk group describe writer | head -n 14
+TOTAL-LAG              0
+# 19:11:45 JST  (PostgreSQL scaled to 0)
+# 19:11:55 JST
+# 19:11:55 JST
+$ rpk group describe writer | head -n 14
+TOTAL-LAG              10256
+# 19:12:05 JST
+$ rpk group describe writer | head -n 14
+TOTAL-LAG              20420
+# 19:12:05 JST  (PostgreSQL scaled to 1)
+# 19:12:08 JST
+$ rpk group describe writer | head -n 14
+TOTAL-LAG              23772
+# 19:12:16 JST
+$ rpk group describe writer | head -n 14
+TOTAL-LAG              0

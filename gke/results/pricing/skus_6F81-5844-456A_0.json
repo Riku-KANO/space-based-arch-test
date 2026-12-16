@@ -1,0 +1,35 @@
+{
+  "error": {
+    "code": 403,
+    "message": "Cloud Billing API has not been used in project 977379088049 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/cloudbilling.googleapis.com/overview?project=977379088049 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.",
+    "status": "PERMISSION_DENIED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "SERVICE_DISABLED",
+        "domain": "googleapis.com",
+        "metadata": {
+          "containerInfo": "977379088049",
+          "consumer": "projects/977379088049",
+          "activationUrl": "https://console.developers.google.com/apis/api/cloudbilling.googleapis.com/overview?project=977379088049",
+          "service": "cloudbilling.googleapis.com",
+          "serviceTitle": "Cloud Billing API"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+        "locale": "en-US",
+        "message": "Cloud Billing API has not been used in project 977379088049 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/cloudbilling.googleapis.com/overview?project=977379088049 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry."
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Google developers console API activation",
+            "url": "https://console.developers.google.com/apis/api/cloudbilling.googleapis.com/overview?project=977379088049"
+          }
+        ]
+      }
+    ]
+  }
+}

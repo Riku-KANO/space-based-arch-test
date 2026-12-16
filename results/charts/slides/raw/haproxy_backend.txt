@@ -1,0 +1,6 @@
+# 19:13:14 JST
+$ curl -s 'http://172.30.0.2:30404/stats;csv' | awk -F, '$1 ~ /be_b/ && $18 != "MAINT (resolution)" {print $1,$2,$18,"2xx="$40,"5xx="$44}'
+be_b pu1 UP 2xx=0 5xx=90276
+be_b pu2 UP 2xx=0 5xx=87774
+be_b BACKEND UP 2xx=0 5xx=217378
+

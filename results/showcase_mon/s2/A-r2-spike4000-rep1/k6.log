@@ -1,0 +1,1 @@
+time="2026-12-15T19:17:56+09:00" level=warning msg="experimental-prometheus-rw output has been deprecated and is planned for removal in k6 v3. We recommend using opentelemetry for all your metrics output."

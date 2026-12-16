@@ -1,0 +1,147 @@
+{
+ "k6": {
+  "instances": 2,
+  "reqs": 117638,
+  "rps": 2933.1337745484334,
+  "p50": 76.30121550000001,
+  "p95": 209.13571599999997,
+  "p99": 307.8746483000001,
+  "avg": 86.96100230043409,
+  "max": 454.746507,
+  "ok": 117638,
+  "sold_out": 0,
+  "failed": 0,
+  "client_ok_qty": 294349,
+  "ok_rps": 2933.1337745484334,
+  "per_instance_rps": [
+   1471.8,
+   1461.3
+  ],
+  "err_rate": 0.0
+ },
+ "db_sold_qty": 294349,
+ "db_rows": 117638,
+ "oversell_shows": 0,
+ "oversell_qty": 0,
+ "capacity_total": 1000000000,
+ "dup_ids": 0,
+ "grid_members": 2,
+ "grid_sold_qty": 294349,
+ "grid_missing_keys": 0,
+ "grid_negative": 0,
+ "grid_vs_db_qty": 0,
+ "duplicates": 0,
+ "writer_db_errors": 0,
+ "pump": {
+  "sent": 117638,
+  "acked": 117638,
+  "failed": 0
+ },
+ "lost_qty": 0,
+ "ghost_qty": 0,
+ "lost_qty_pos": 0,
+ "group": "scaleB",
+ "rid": "B-r2-vus256-rep1",
+ "system": "B",
+ "replicas": 2,
+ "profile": "uniform",
+ "k6env": {
+  "MODE": "vus",
+  "VUS": "256",
+  "DURATION": "40s"
+ },
+ "t0": 1797348643.022599,
+ "load_seconds": 49.65446758270264,
+ "drain_after_load_s": 8.9,
+ "drained": true,
+ "events": [],
+ "cpu": {
+  "router": {
+   "pods": 2,
+   "avg_per_pod": 0.09,
+   "max_pod": 0.091,
+   "sum": 0.18
+  },
+  "k6": {
+   "pods": 2,
+   "avg_per_pod": 0.26,
+   "max_pod": 0.275,
+   "sum": 0.52
+  },
+  "artifact": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "pg": {
+   "pods": 1,
+   "avg_per_pod": 0.089,
+   "max_pod": 0.089,
+   "sum": 0.089
+  },
+  "pu": {
+   "pods": 2,
+   "avg_per_pod": 0.755,
+   "max_pod": 0.789,
+   "sum": 1.51
+  },
+  "redpanda": {
+   "pods": 1,
+   "avg_per_pod": 0.071,
+   "max_pod": 0.071,
+   "sum": 0.071
+  },
+  "writer": {
+   "pods": 1,
+   "avg_per_pod": 0.038,
+   "max_pod": 0.038,
+   "sum": 0.038
+  }
+ },
+ "throttle": {
+  "router": {
+   "pods": 2,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "k6": {
+   "pods": 2,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "pg": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "pu": {
+   "pods": 2,
+   "avg_per_pod": 0.374,
+   "max_pod": 0.378,
+   "sum": 0.749
+  },
+  "redpanda": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  },
+  "writer": {
+   "pods": 1,
+   "avg_per_pod": 0.0,
+   "max_pod": 0.0,
+   "sum": 0.0
+  }
+ },
+ "fault_info": null,
+ "monitoring_rw": false,
+ "lag": {
+  "max_ms": 59.0,
+  "p50_ms": 4.0,
+  "p99_ms": 50.0
+ }
+}

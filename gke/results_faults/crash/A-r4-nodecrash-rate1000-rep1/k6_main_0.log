@@ -1,0 +1,4 @@
+# detached k6 rc=0
+time="2026-12-15T20:43:05Z" level=warning msg="Request Failed" error="Post \"http://router.sba-bench.svc.cluster.local:8081/reservations\": request timeout"
+time="2026-12-15T20:43:05Z" level=warning msg="Request Failed" error="Post \"http://router.sba-bench.svc.cluster.local:8081/reservations\": request timeout"
+time="2026-12-15T20:43:05Z" level=warning msg="Request Failed" error="Post \"http://router.sba-bench.svc.cluster.local:8081/reservations\": request timeout"

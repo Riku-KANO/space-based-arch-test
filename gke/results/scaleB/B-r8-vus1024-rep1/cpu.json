@@ -1,0 +1,130 @@
+{
+ "cpu": {
+  "router-54d969df5b-b5wd4": {
+   "avg": 0.227,
+   "max": 0.227
+  },
+  "router-54d969df5b-mshf8": {
+   "avg": 0.229,
+   "max": 0.229
+  },
+  "k6-86f44b5f49-gbqjk": {
+   "avg": 0.63,
+   "max": 0.63
+  },
+  "k6-86f44b5f49-jlcjj": {
+   "avg": 0.616,
+   "max": 0.616
+  },
+  "artifact-65c8d95694-mvzrc": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pg-74f4c9c7fd-ptfnv": {
+   "avg": 0.143,
+   "max": 0.143
+  },
+  "pu-69ffd44dc8-fpv7x": {
+   "avg": 0.671,
+   "max": 0.671
+  },
+  "pu-69ffd44dc8-xfp66": {
+   "avg": 0.591,
+   "max": 0.591
+  },
+  "pu-69ffd44dc8-qk4s7": {
+   "avg": 0.698,
+   "max": 0.698
+  },
+  "pu-69ffd44dc8-z99zx": {
+   "avg": 0.714,
+   "max": 0.714
+  },
+  "pu-69ffd44dc8-d7nbk": {
+   "avg": 0.532,
+   "max": 0.532
+  },
+  "pu-69ffd44dc8-4mvv2": {
+   "avg": 0.835,
+   "max": 0.835
+  },
+  "pu-69ffd44dc8-j2f2g": {
+   "avg": 0.587,
+   "max": 0.587
+  },
+  "pu-69ffd44dc8-m2srj": {
+   "avg": 0.54,
+   "max": 0.54
+  },
+  "redpanda-797686b755-xwnxn": {
+   "avg": 0.141,
+   "max": 0.141
+  },
+  "writer-54bdfd85db-b9z7h": {
+   "avg": 0.085,
+   "max": 0.085
+  }
+ },
+ "throttled_s_per_s": {
+  "router-54d969df5b-b5wd4": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "router-54d969df5b-mshf8": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "k6-86f44b5f49-gbqjk": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "k6-86f44b5f49-jlcjj": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pg-74f4c9c7fd-ptfnv": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pu-69ffd44dc8-fpv7x": {
+   "avg": 0.02,
+   "max": 0.02
+  },
+  "pu-69ffd44dc8-xfp66": {
+   "avg": 0.014,
+   "max": 0.014
+  },
+  "pu-69ffd44dc8-qk4s7": {
+   "avg": 0.205,
+   "max": 0.205
+  },
+  "pu-69ffd44dc8-z99zx": {
+   "avg": 0.022,
+   "max": 0.022
+  },
+  "pu-69ffd44dc8-d7nbk": {
+   "avg": 0.01,
+   "max": 0.01
+  },
+  "pu-69ffd44dc8-4mvv2": {
+   "avg": 0.65,
+   "max": 0.65
+  },
+  "pu-69ffd44dc8-j2f2g": {
+   "avg": 0.012,
+   "max": 0.012
+  },
+  "pu-69ffd44dc8-m2srj": {
+   "avg": 0.006,
+   "max": 0.006
+  },
+  "redpanda-797686b755-xwnxn": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "writer-54bdfd85db-b9z7h": {
+   "avg": 0.0,
+   "max": 0.0
+  }
+ }
+}

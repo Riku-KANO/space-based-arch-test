@@ -1,0 +1,98 @@
+00:29:15 run scaleB B-r2-vus256-rep1
+00:29:26   warm-up 2 new pods
+00:32:16   done B-r2-vus256-rep1: rps=2933 p50=76.3 p99=307.9 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.09, "max_pod": 0.091, "sum": 0.18}, "k6": {"pods": 2, "avg_per_pod": 0.26, "max_pod": 0.275, "sum": 0.52}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.089, "max_pod": 0.089, "sum": 0.089}, "pu": {
+00:32:16 run scaleB B-r4-vus512-rep1
+00:32:46   warm-up 2 new pods
+00:35:42   done B-r4-vus512-rep1: rps=3873 p50=4.8 p99=999.9 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.115, "max_pod": 0.119, "sum": 0.23}, "k6": {"pods": 2, "avg_per_pod": 0.313, "max_pod": 0.33, "sum": 0.626}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.124, "max_pod": 0.124, "sum": 0.124}, "pu":
+00:35:42 run scaleB B-r6-vus768-rep1
+00:36:12   warm-up 2 new pods
+00:39:12   done B-r6-vus768-rep1: rps=5905 p50=4.4 p99=1005.9 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.152, "max_pod": 0.162, "sum": 0.305}, "k6": {"pods": 2, "avg_per_pod": 0.555, "max_pod": 0.601, "sum": 1.11}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.141, "max_pod": 0.141, "sum": 0.141}, "pu"
+00:39:12 run scaleB B-r8-vus1024-rep1
+00:39:42   warm-up 2 new pods
+00:42:48   done B-r8-vus1024-rep1: rps=7094 p50=1.9 p99=1621.9 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.228, "max_pod": 0.229, "sum": 0.456}, "k6": {"pods": 2, "avg_per_pod": 0.623, "max_pod": 0.63, "sum": 1.246}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.143, "max_pod": 0.143, "sum": 0.143}, "pu"
+00:42:48 run scaleB B-r12-vus1536-rep1
+00:43:19   warm-up 4 new pods
+00:46:34   done B-r12-vus1536-rep1: rps=10027 p50=1.8 p99=2729.8 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.278, "max_pod": 0.298, "sum": 0.556}, "k6": {"pods": 2, "avg_per_pod": 0.841, "max_pod": 0.981, "sum": 1.681}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.173, "max_pod": 0.173, "sum": 0.173}, "pu
+00:46:34 run scaleB B-r16-vus2048-rep1
+00:47:03   warm-up 4 new pods
+00:50:27   done B-r16-vus2048-rep1: rps=13130 p50=1.8 p99=2192.8 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.467, "max_pod": 0.47, "sum": 0.934}, "k6": {"pods": 2, "avg_per_pod": 1.067, "max_pod": 1.111, "sum": 2.134}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.183, "max_pod": 0.183, "sum": 0.183}, "pu"
+00:50:27 run scaleB B-r2-vus256-rep2
+00:52:31   done B-r2-vus256-rep2: rps=2868 p50=30.5 p99=322.3 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.081, "max_pod": 0.087, "sum": 0.162}, "k6": {"pods": 2, "avg_per_pod": 0.258, "max_pod": 0.259, "sum": 0.515}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.097, "max_pod": 0.097, "sum": 0.097}, "pu
+00:52:31 run scaleB B-r4-vus512-rep2
+00:52:53   warm-up 2 new pods
+00:55:49   done B-r4-vus512-rep2: rps=3616 p50=2.5 p99=1086.7 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.121, "max_pod": 0.125, "sum": 0.242}, "k6": {"pods": 2, "avg_per_pod": 0.343, "max_pod": 0.371, "sum": 0.685}, "artifact": {"pods": 1, "avg_per_pod": 0.001, "max_pod": 0.001, "sum": 0.001}, "pg": {"pods": 1, "avg_per_pod": 0.113, "max_pod": 0.113, "sum": 0.113
+00:55:49 run scaleB B-r6-vus768-rep2
+00:56:11   warm-up 2 new pods
+00:59:11   done B-r6-vus768-rep2: rps=5279 p50=2.2 p99=1338.3 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.137, "max_pod": 0.139, "sum": 0.274}, "k6": {"pods": 2, "avg_per_pod": 0.418, "max_pod": 0.422, "sum": 0.837}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.133, "max_pod": 0.133, "sum": 0.133}, "pu
+00:59:11 run scaleB B-r8-vus1024-rep2
+00:59:34   warm-up 2 new pods
+01:01:38 RUN FAILED B-r8-vus1024-rep2 attempt 1 RuntimeError('k6 exec failed (transient): Unable to connect to the server: dial tcp 136.110.74.218:443: i/o timeout\n')
+01:01:48 run scaleB B-r8-vus1024-rep2
+01:03:55   done B-r8-vus1024-rep2: rps=10621 p50=31.1 p99=1036.8 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.324, "max_pod": 0.345, "sum": 0.647}, "k6": {"pods": 2, "avg_per_pod": 0.827, "max_pod": 0.875, "sum": 1.653}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.163, "max_pod": 0.163, "sum": 0.163}, "pu
+01:03:55 run scaleB B-r12-vus1536-rep2
+01:04:27   warm-up 4 new pods
+01:07:44   done B-r12-vus1536-rep2: rps=10521 p50=1.9 p99=1770.6 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.341, "max_pod": 0.353, "sum": 0.682}, "k6": {"pods": 2, "avg_per_pod": 0.851, "max_pod": 0.912, "sum": 1.702}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.175, "max_pod": 0.175, "sum": 0.175}, "pu
+01:07:44 run scaleB B-r16-vus2048-rep2
+01:08:05   warm-up 4 new pods
+01:11:29   done B-r16-vus2048-rep2: rps=15000 p50=2.2 p99=2193.4 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.489, "max_pod": 0.535, "sum": 0.978}, "k6": {"pods": 2, "avg_per_pod": 1.23, "max_pod": 1.301, "sum": 2.46}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.214, "max_pod": 0.214, "sum": 0.214}, "pu":
+01:11:29 run hotB B-r2-hot90-vus256-rep1
+01:13:32   done B-r2-hot90-vus256-rep1: rps=3074 p50=89.2 p99=162.6 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.093, "max_pod": 0.096, "sum": 0.187}, "k6": {"pods": 2, "avg_per_pod": 0.265, "max_pod": 0.277, "sum": 0.529}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.101, "max_pod": 0.101, "sum": 0.101}, "pu
+01:13:32 run hotB B-r4-hot90-vus512-rep1
+01:13:54   warm-up 2 new pods
+01:16:50   done B-r4-hot90-vus512-rep1: rps=3631 p50=5.7 p99=986.4 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.101, "max_pod": 0.107, "sum": 0.201}, "k6": {"pods": 2, "avg_per_pod": 0.306, "max_pod": 0.321, "sum": 0.613}, "artifact": {"pods": 1, "avg_per_pod": 0.001, "max_pod": 0.001, "sum": 0.001}, "pg": {"pods": 1, "avg_per_pod": 0.119, "max_pod": 0.119, "sum": 0.119
+01:16:50 run hotB B-r8-hot90-vus1024-rep1
+01:17:13   warm-up 4 new pods
+01:20:25   done B-r8-hot90-vus1024-rep1: rps=7626 p50=3.7 p99=1964.2 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.208, "max_pod": 0.219, "sum": 0.416}, "k6": {"pods": 2, "avg_per_pod": 0.589, "max_pod": 0.618, "sum": 1.178}, "artifact": {"pods": 1, "avg_per_pod": 0.001, "max_pod": 0.001, "sum": 0.001}, "pg": {"pods": 1, "avg_per_pod": 0.145, "max_pod": 0.145, "sum": 0.145
+01:20:25 run hotB B-r16-hot90-vus2048-rep1
+01:20:47   warm-up 8 new pods
+01:24:11   done B-r16-hot90-vus2048-rep1: rps=11186 p50=3.5 p99=4613.9 err=0.0052 oversell=0/0 lost=-5959 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.38, "max_pod": 0.414, "sum": 0.761}, "k6": {"pods": 2, "avg_per_pod": 0.883, "max_pod": 0.982, "sum": 1.765}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.171, "max_pod": 0.171, "sum": 0.171}, "pu"
+01:24:11 run hotB B-r2-hot90-vus256-rep2
+01:26:14   done B-r2-hot90-vus256-rep2: rps=3083 p50=89.1 p99=185.5 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.098, "max_pod": 0.112, "sum": 0.196}, "k6": {"pods": 2, "avg_per_pod": 0.254, "max_pod": 0.267, "sum": 0.507}, "artifact": {"pods": 1, "avg_per_pod": 0.001, "max_pod": 0.001, "sum": 0.001}, "pg": {"pods": 1, "avg_per_pod": 0.096, "max_pod": 0.096, "sum": 0.096
+01:26:14 run hotB B-r4-hot90-vus512-rep2
+01:26:37   warm-up 2 new pods
+01:30:08   done B-r4-hot90-vus512-rep2: rps=3260 p50=27.3 p99=726.9 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.108, "max_pod": 0.122, "sum": 0.216}, "k6": {"pods": 2, "avg_per_pod": 0.318, "max_pod": 0.33, "sum": 0.636}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.112, "max_pod": 0.112, "sum": 0.112}, "pu"
+01:30:08 run hotB B-r8-hot90-vus1024-rep2
+01:32:16   warm-up 6 new pods
+01:35:22   done B-r8-hot90-vus1024-rep2: rps=6359 p50=3.3 p99=2312.1 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.169, "max_pod": 0.17, "sum": 0.337}, "k6": {"pods": 2, "avg_per_pod": 0.54, "max_pod": 0.54, "sum": 1.079}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.127, "max_pod": 0.127, "sum": 0.127}, "pu": 
+01:35:22 run hotB B-r16-hot90-vus2048-rep2
+01:35:55   warm-up 8 new pods
+01:39:20   done B-r16-hot90-vus2048-rep2: rps=12161 p50=5.5 p99=3697.6 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.367, "max_pod": 0.387, "sum": 0.735}, "k6": {"pods": 2, "avg_per_pod": 0.944, "max_pod": 1.057, "sum": 1.888}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "pg": {"pods": 1, "avg_per_pod": 0.177, "max_pod": 0.177, "sum": 0.177}, "pu
+01:39:21 run scaleA A-r2-vus256-rep1
+01:39:37   warm-up 2 new pods
+01:42:01   done A-r2-vus256-rep1: rps=4776 p50=32.2 p99=301.6 err=0.0000 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 2, "avg_per_pod": 0.692, "max_pod": 0.723, "sum": 1.383}, "router": {"pods": 2, "avg_per_pod": 0.128, "max_pod": 0.128, "sum": 0.255}, "k6": {"pods": 2, "avg_per_pod": 0.362, "max_pod": 0.366, "sum": 0.724}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, 
+01:42:01 run scaleA A-r4-vus512-rep1
+01:42:18   warm-up 2 new pods
+01:44:41   done A-r4-vus512-rep1: rps=4917 p50=65.3 p99=583.9 err=0.0000 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 4, "avg_per_pod": 0.426, "max_pod": 0.494, "sum": 1.705}, "router": {"pods": 2, "avg_per_pod": 0.154, "max_pod": 0.163, "sum": 0.308}, "k6": {"pods": 2, "avg_per_pod": 0.425, "max_pod": 0.453, "sum": 0.85}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "
+01:44:41 run scaleA A-r8-vus1024-rep1
+01:44:58   warm-up 4 new pods
+01:47:22   done A-r8-vus1024-rep1: rps=3366 p50=203.1 p99=1695.8 err=0.0028 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 8, "avg_per_pod": 0.128, "max_pod": 0.154, "sum": 1.024}, "router": {"pods": 2, "avg_per_pod": 0.105, "max_pod": 0.108, "sum": 0.21}, "k6": {"pods": 2, "avg_per_pod": 0.283, "max_pod": 0.303, "sum": 0.566}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "
+01:47:22 run scaleA A-r16-vus2048-rep1
+01:47:39   warm-up 8 new pods
+01:50:04   done A-r16-vus2048-rep1: rps=1974 p50=729.8 p99=3098.5 err=0.1228 oversell=0/0 lost=-1 drain=0s cpu={"api-a": {"pods": 16, "avg_per_pod": 0.05, "max_pod": 0.082, "sum": 0.805}, "router": {"pods": 2, "avg_per_pod": 0.077, "max_pod": 0.086, "sum": 0.155}, "k6": {"pods": 2, "avg_per_pod": 0.191, "max_pod": 0.194, "sum": 0.381}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, 
+01:50:04 run scaleA A-r2-vus256-rep2
+01:51:52   done A-r2-vus256-rep2: rps=5873 p50=22.7 p99=237.7 err=0.0000 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 2, "avg_per_pod": 0.774, "max_pod": 0.812, "sum": 1.548}, "router": {"pods": 2, "avg_per_pod": 0.176, "max_pod": 0.183, "sum": 0.353}, "k6": {"pods": 2, "avg_per_pod": 0.502, "max_pod": 0.524, "sum": 1.003}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, 
+01:51:52 run scaleA A-r4-vus512-rep2
+01:52:09   warm-up 2 new pods
+01:54:32   done A-r4-vus512-rep2: rps=4295 p50=75.6 p99=605.0 err=0.0000 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 4, "avg_per_pod": 0.328, "max_pod": 0.361, "sum": 1.31}, "router": {"pods": 2, "avg_per_pod": 0.138, "max_pod": 0.141, "sum": 0.276}, "k6": {"pods": 2, "avg_per_pod": 0.368, "max_pod": 0.377, "sum": 0.736}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "
+01:54:32 run scaleA A-r8-vus1024-rep2
+01:54:49   warm-up 4 new pods
+01:57:13   done A-r8-vus1024-rep2: rps=3061 p50=202.6 p99=1817.7 err=0.0033 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 8, "avg_per_pod": 0.116, "max_pod": 0.147, "sum": 0.929}, "router": {"pods": 2, "avg_per_pod": 0.105, "max_pod": 0.122, "sum": 0.211}, "k6": {"pods": 2, "avg_per_pod": 0.282, "max_pod": 0.326, "sum": 0.564}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, 
+01:57:13 run scaleA A-r16-vus2048-rep2
+01:57:30   warm-up 8 new pods
+01:59:54   done A-r16-vus2048-rep2: rps=4112 p50=320.9 p99=2320.7 err=0.0234 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 16, "avg_per_pod": 0.096, "max_pod": 0.134, "sum": 1.534}, "router": {"pods": 2, "avg_per_pod": 0.165, "max_pod": 0.171, "sum": 0.33}, "k6": {"pods": 2, "avg_per_pod": 0.355, "max_pod": 0.379, "sum": 0.71}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "
+01:59:54 run hotA A-r2-hot90-vus256-rep1
+02:01:41   done A-r2-hot90-vus256-rep1: rps=1066 p50=175.6 p99=1465.2 err=0.0016 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 2, "avg_per_pod": 0.142, "max_pod": 0.145, "sum": 0.283}, "router": {"pods": 2, "avg_per_pod": 0.036, "max_pod": 0.038, "sum": 0.071}, "k6": {"pods": 2, "avg_per_pod": 0.103, "max_pod": 0.106, "sum": 0.206}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, 
+02:01:41 run hotA A-r8-hot90-vus1024-rep1
+02:01:58   warm-up 6 new pods
+02:04:23   done A-r8-hot90-vus1024-rep1: rps=853 p50=955.2 p99=3338.9 err=0.1539 oversell=0/0 lost=0 drain=0s cpu={"api-a": {"pods": 8, "avg_per_pod": 0.042, "max_pod": 0.063, "sum": 0.334}, "router": {"pods": 2, "avg_per_pod": 0.035, "max_pod": 0.036, "sum": 0.07}, "k6": {"pods": 2, "avg_per_pod": 0.097, "max_pod": 0.103, "sum": 0.193}, "artifact": {"pods": 1, "avg_per_pod": 0.0, "max_pod": 0.0, "sum": 0.0}, "
+02:04:23 run shows1000 B-r16-shows1000-vus2048-rep1
+02:04:53   warm-up 16 new pods
+02:08:16   done B-r16-shows1000-vus2048-rep1: rps=13303 p50=6.2 p99=2775.5 err=0.0000 oversell=0/0 lost=0 drain=9s cpu={"router": {"pods": 2, "avg_per_pod": 0.423, "max_pod": 0.441, "sum": 0.846}, "k6": {"pods": 2, "avg_per_pod": 1.057, "max_pod": 1.081, "sum": 2.114}, "artifact": {"pods": 1, "avg_per_pod": 0.001, "max_pod": 0.001, "sum": 0.001}, "pg": {"pods": 1, "avg_per_pod": 0.193, "max_pod": 0.193, "sum": 0.193
+02:08:16 run crash B-r4-nodecrash-rate1000-rep1
+02:10:22 RUN FAILED B-r4-nodecrash-rate1000-rep1 attempt 1 RuntimeError('k6 exec failed (transient): .0.2:38110->136.110.74.218:443: i/o timeout"\nE1216 02:10:22.437883 1593260 v2.go:168] "Copying stderr failed" err="next reader: read tcp 172.30.0.2:38110->136.110.74.218:443: i/o timeout"\nerror: error reading from error stream: next reader: read tcp 172.30.0.2:38110->136.110.74.218:443: i/o timeout\n')
+02:10:32 run crash B-r4-nodecrash-rate1000-rep1
+02:22:33 RUN FAILED B-r4-nodecrash-rate1000-rep1 attempt 2 RuntimeError('k6 exec failed (transient): .0.2:50986->136.110.74.218:443: i/o timeout"\nE1216 02:22:33.312853 1596531 v2.go:151] "Copying stdout failed" err="next reader: read tcp 172.30.0.2:50986->136.110.74.218:443: i/o timeout"\nerror: error reading from error stream: next reader: read tcp 172.30.0.2:50986->136.110.74.218:443: i/o timeout\n')
+02:22:55 run crash B-r4-nodecrash-rate1000-rep2
+02:23:26   warm-up 4 new pods
+02:30:22 RUN FAILED B-r4-nodecrash-rate1000-rep2 attempt 1 RuntimeError('k6 exec failed (transient): .0.2:42290->136.110.74.218:443: i/o timeout"\nE1216 02:30:22.061740 1599950 v2.go:151] "Copying stdout failed" err="next reader: read tcp 172.30.0.2:42290->136.110.74.218:443: i/o timeout"\nerror: error reading from error stream: next reader: read tcp 172.30.0.2:42290->136.110.74.218:443: i/o timeout\n')
+02:30:32 run crash B-r4-nodecrash-rate1000-rep2

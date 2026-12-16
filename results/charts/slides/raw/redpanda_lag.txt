@@ -1,0 +1,96 @@
+# 19:11:44 JST
+$ kubectl -n sba-bench exec deploy/redpanda -- rpk group describe writer | head -n 14
+GROUP                  writer
+COORDINATOR-NODE       0
+COORDINATOR-PARTITION  __consumer_offsets/2
+STATE                  Stable
+BALANCER               range
+MEMBERS                1
+TOTAL-LAG              0
+
+TOPIC         PARTITION  CURRENT-OFFSET  LOG-START-OFFSET  LOG-END-OFFSET  LAG   MEMBER-ID                                               CLIENT-ID          HOST
+reservations  0          2055527         0                 2055527         0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  1          1396047         0                 1396047         0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  2          743620          0                 743620          0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  3          2983021         0                 2983021         0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  4          1324211         0                 1324211         0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+
+# 19:11:45 JST  (PostgreSQL scaled to 0)
+
+# 19:11:55 JST
+$ kubectl -n sba-bench get pods -l 'app in (pg,writer,pu)'
+NAME                     READY   STATUS    RESTARTS   AGE
+pu-857fc57796-ks6v5      1/1     Running   0          14m
+pu-857fc57796-nmhxr      1/1     Running   0          14m
+writer-649655dc7-pw7sz   1/1     Running   0          3h26m
+
+# 19:11:55 JST
+$ kubectl -n sba-bench exec deploy/redpanda -- rpk group describe writer | head -n 14
+GROUP                  writer
+COORDINATOR-NODE       0
+COORDINATOR-PARTITION  __consumer_offsets/2
+STATE                  Stable
+BALANCER               range
+MEMBERS                1
+TOTAL-LAG              10256
+
+TOPIC         PARTITION  CURRENT-OFFSET  LOG-START-OFFSET  LOG-END-OFFSET  LAG   MEMBER-ID                                               CLIENT-ID          HOST
+reservations  0          2055556         0                 2058119         2563  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  1          1396070         0                 1397790         1720  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  2          743630          0                 744561          931   consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  3          2983048         0                 2985203         2155  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  4          1324229         0                 1325865         1636  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+
+# 19:12:05 JST
+$ kubectl -n sba-bench exec deploy/redpanda -- rpk group describe writer | head -n 14
+GROUP                  writer
+COORDINATOR-NODE       0
+COORDINATOR-PARTITION  __consumer_offsets/2
+STATE                  Stable
+BALANCER               range
+MEMBERS                1
+TOTAL-LAG              20420
+
+TOPIC         PARTITION  CURRENT-OFFSET  LOG-START-OFFSET  LOG-END-OFFSET  LAG   MEMBER-ID                                               CLIENT-ID          HOST
+reservations  0          2055556         0                 2060631         5075  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  1          1396070         0                 1399559         3489  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  2          743630          0                 745465          1835  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  3          2983048         0                 2987320         4272  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  4          1324229         0                 1327509         3280  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+
+# 19:12:05 JST  (PostgreSQL scaled to 1)
+
+# 19:12:08 JST
+$ kubectl -n sba-bench exec deploy/redpanda -- rpk group describe writer | head -n 14
+GROUP                  writer
+COORDINATOR-NODE       0
+COORDINATOR-PARTITION  __consumer_offsets/2
+STATE                  Stable
+BALANCER               range
+MEMBERS                1
+TOTAL-LAG              23772
+
+TOPIC         PARTITION  CURRENT-OFFSET  LOG-START-OFFSET  LOG-END-OFFSET  LAG   MEMBER-ID                                               CLIENT-ID          HOST
+reservations  0          2055556         0                 2061460         5904  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  1          1396070         0                 1400118         4048  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  2          743630          0                 745765          2135  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  3          2983048         0                 2988011         4963  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  4          1324229         0                 1328072         3843  consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+
+# 19:12:16 JST
+$ kubectl -n sba-bench exec deploy/redpanda -- rpk group describe writer | head -n 14
+GROUP                  writer
+COORDINATOR-NODE       0
+COORDINATOR-PARTITION  __consumer_offsets/2
+STATE                  Stable
+BALANCER               range
+MEMBERS                1
+TOTAL-LAG              0
+
+TOPIC         PARTITION  CURRENT-OFFSET  LOG-START-OFFSET  LOG-END-OFFSET  LAG   MEMBER-ID                                               CLIENT-ID          HOST
+reservations  0          2063435         0                 2063435         0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  1          1401575         0                 1401575         0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  2          746532          0                 746532          0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  3          2989732         0                 2989732         0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+reservations  4          1329375         0                 1329375         0     consumer-writer-1-cc2ee72b-2d9b-4584-a171-b0192b38c180  consumer-writer-1  /10.42.0.10
+

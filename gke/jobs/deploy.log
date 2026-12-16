@@ -1,0 +1,62 @@
+namespace/sba-bench unchanged
+deployment.apps/artifact unchanged
+service/artifact unchanged
+configmap/pg-init unchanged
+deployment.apps/pg unchanged
+service/pg unchanged
+deployment.apps/redpanda unchanged
+service/redpanda unchanged
+deployment.apps/writer unchanged
+service/writer unchanged
+configmap/k6-scripts unchanged
+service/pu-hz created
+deployment.apps/pu created
+deployment.apps/api-a created
+service/pu-web created
+service/api-a-web created
+configmap/router-cfg created
+deployment.apps/router created
+service/router created
+deployment.apps/k6 created
+deployment "artifact" successfully rolled out
+total 68688
+drwxr-xr-x    1 root     root          4096 Dec 15 15:08 .
+drwxr-xr-x    1 root     root          4096 Apr 15  2026 ..
+-rw-r--r--    1 root     root           497 Apr  7  2026 50x.html
+-rw-r--r--    1 root     root           896 Apr  7  2026 index.html
+-rw-r--r--    1 1000     1000      70314885 Dec 15 15:09 sba-ticket.tgz
+namespace/monitoring created
+serviceaccount/prometheus created
+clusterrole.rbac.authorization.k8s.io/sba-prometheus created
+clusterrolebinding.rbac.authorization.k8s.io/sba-prometheus created
+configmap/prometheus-cfg created
+deployment.apps/prometheus created
+service/prometheus created
+deployment.apps/postgres-exporter created
+service/postgres-exporter created
+configmap/grafana-prov created
+configmap/grafana-dash created
+deployment.apps/grafana created
+service/grafana created
+configmap/grafana-dash configured
+deployment "pg" successfully rolled out
+deployment "redpanda" successfully rolled out
+deployment "writer" successfully rolled out
+Waiting for deployment "router" rollout to finish: 0 of 1 updated replicas are available...
+deployment "router" successfully rolled out
+deployment "k6" successfully rolled out
+Successfully updated configuration. New configuration version is 3.
+deployment "prometheus" successfully rolled out
+deployment "grafana" successfully rolled out
+deployment "postgres-exporter" successfully rolled out
+NAMESPACE     NAME                                                READY   STATUS    RESTARTS   AGE     IP            NODE                                     NOMINATED NODE   READINESS GATES
+monitoring    grafana-644b8547fd-rcxwd                            1/1     Running   0          108s    10.80.0.17    gke-sba-gke-default-pool-90affb01-9xw7   <none>           <none>
+monitoring    postgres-exporter-9f6dcbd48-vf57f                   1/1     Running   0          110s    10.80.0.16    gke-sba-gke-default-pool-90affb01-9xw7   <none>           <none>
+monitoring    prometheus-7cc55d59dd-s4kkd                         1/1     Running   0          111s    10.80.0.15    gke-sba-gke-default-pool-90affb01-9xw7   <none>           <none>
+sba-bench     artifact-65c8d95694-mvzrc                           1/1     Running   0          6m8s    10.80.0.10    gke-sba-gke-default-pool-90affb01-9xw7   <none>           <none>
+sba-bench     k6-86f44b5f49-gbqjk                                 1/1     Running   0          2m9s    10.80.0.67    gke-sba-gke-load-d85d4c47-w037           <none>           <none>
+sba-bench     pg-74f4c9c7fd-ptfnv                                 1/1     Running   0          6m6s    10.80.0.12    gke-sba-gke-default-pool-90affb01-9xw7   <none>           <none>
+sba-bench     redpanda-797686b755-xwnxn                           1/1     Running   0          6m5s    10.80.0.13    gke-sba-gke-default-pool-90affb01-9xw7   <none>           <none>
+sba-bench     router-54d969df5b-mshf8                             1/1     Running   0          2m10s   10.80.1.99    gke-sba-gke-load-d85d4c47-zm2x           <none>           <none>
+sba-bench     writer-54bdfd85db-b9z7h                             1/1     Running   0          6m4s    10.80.0.14    gke-sba-gke-default-pool-90affb01-9xw7   <none>           <none>
+DEPLOYED

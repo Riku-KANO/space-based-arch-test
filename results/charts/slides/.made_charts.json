@@ -1,0 +1,34 @@
+[
+ [
+  "ts_spike.png",
+  "シナリオ2: 発売開始スパイク（0→4,000 RPS / 2 秒, 10 公演 × 3,000 席）（A-r2-spike4000-rep1 と B-r2-spike4000-rep1）"
+ ],
+ [
+  "ts_kill.png",
+  "シナリオ4: 負荷中にインスタンスを 1 台 kill -9（1,000 RPS）（A-r2-kill-rate1000-rep1 と B-r2-kill-rate1000-rep1）"
+ ],
+ [
+  "ts_dbstop.png",
+  "シナリオ5: PostgreSQL 停止（灰色 = DB 停止〜復帰, 1,000 RPS）（A-r2-dbstop-rate1000-rep1 と B-r2-dbstop-rate1000-rep1）"
+ ],
+ [
+  "ts_dbstop_A_ghost.png",
+  "A の DB 停止中に待たされたリクエストが復帰後にコミットされる様子（A-r2-dbstop-rate1000-rep1）"
+ ],
+ [
+  "res_scale_r4.png",
+  "Pod ごとの CPU / メモリ: 4 レプリカ・最大負荷（256 VU）（A-r4-vus256-rep1 と B-r4-vus256-rep1）"
+ ],
+ [
+  "res_hotkey_r4.png",
+  "Pod ごとの CPU / メモリ: ホットキー（90% が 1 公演, 4 レプリカ）（A-r4-hot90-vus256-rep1 と B-r4-hot90-vus256-rep1）"
+ ],
+ [
+  "res_dbstop.png",
+  "Pod ごとの CPU / メモリ: PostgreSQL 停止シナリオ（A-r2-dbstop-rate1000-rep1 と B-r2-dbstop-rate1000-rep1）"
+ ],
+ [
+  "res_kill.png",
+  "Pod ごとの CPU / メモリ: インスタンス kill シナリオ（A-r2-kill-rate1000-rep1 と B-r2-kill-rate1000-rep1）"
+ ]
+]

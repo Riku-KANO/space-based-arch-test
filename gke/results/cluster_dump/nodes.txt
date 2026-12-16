@@ -1,0 +1,22 @@
+NAME                                     STATUS   ROLES    AGE    VERSION               INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME
+gke-sba-gke-default-pool-90affb01-9xw7   Ready    <none>   161m   v1.36.6-gke.1146000   10.10.0.3     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-load-d85d4c47-0s2j           Ready    <none>   140m   v1.36.6-gke.1146000   10.10.0.24    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-load-d85d4c47-w037           Ready    <none>   155m   v1.36.6-gke.1146000   10.10.0.13    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-load-d85d4c47-zlfq           Ready    <none>   140m   v1.36.6-gke.1146000   10.10.0.23    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-load-d85d4c47-zm2x           Ready    <none>   74m    v1.36.6-gke.1146000   10.10.0.30    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-2n0z             Ready    <none>   140m   v1.36.6-gke.1146000   10.10.0.16    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-3zw2             Ready    <none>   76m    v1.36.6-gke.1146000   10.10.0.27    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-6fl6             Ready    <none>   43m    v1.36.6-gke.1146000   10.10.0.34    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-bccg             Ready    <none>   76m    v1.36.6-gke.1146000   10.10.0.28    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-kc25             Ready    <none>   13m    v1.36.6-gke.1146000   10.10.0.36    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-lv5q             Ready    <none>   140m   v1.36.6-gke.1146000   10.10.0.21    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-n4bg             Ready    <none>   73m    v1.36.6-gke.1146000   10.10.0.29    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-n7q2             Ready    <none>   157m   v1.36.6-gke.1146000   10.10.0.10    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-qxb0             Ready    <none>   13m    v1.36.6-gke.1146000   10.10.0.35    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-rfsp             Ready    <none>   157m   v1.36.6-gke.1146000   10.10.0.5     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-t20s             Ready    <none>   73m    v1.36.6-gke.1146000   10.10.0.33    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-tbb0             Ready    <none>   157m   v1.36.6-gke.1146000   10.10.0.11    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-vr5p             Ready    <none>   76m    v1.36.6-gke.1146000   10.10.0.26    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-w00m             Ready    <none>   140m   v1.36.6-gke.1146000   10.10.0.22    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-xz60             Ready    <none>   73m    v1.36.6-gke.1146000   10.10.0.31    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-4b28469f-zc15             Ready    <none>   73m    v1.36.6-gke.1146000   10.10.0.32    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7

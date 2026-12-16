@@ -1,0 +1,99 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data/pgdata ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data/pgdata -l logfile start
+
+waiting for server to start....2026-12-15 20:25:59.811 UTC [61] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-15 20:25:59.812 UTC [61] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-15 20:25:59.817 UTC [64] LOG:  database system was shut down at 2026-12-15 20:25:59 UTC
+2026-12-15 20:25:59.822 UTC [61] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/01-dbs.sql
+CREATE DATABASE
+CREATE DATABASE
+
+
+waiting for server to shut down...2026-12-15 20:26:00.148 UTC [61] LOG:  received fast shutdown request
+.2026-12-15 20:26:00.149 UTC [61] LOG:  aborting any active transactions
+2026-12-15 20:26:00.151 UTC [61] LOG:  background worker "logical replication launcher" (PID 67) exited with exit code 1
+2026-12-15 20:26:00.152 UTC [62] LOG:  shutting down
+2026-12-15 20:26:00.173 UTC [62] LOG:  checkpoint starting: shutdown immediate
+2026-12-15 20:26:00.306 UTC [62] LOG:  checkpoint complete: wrote 2790 buffers (8.5%); 0 WAL file(s) added, 0 removed, 1 recycled; write=0.063 s, sync=0.045 s, total=0.155 s; sync files=893, longest=0.009 s, average=0.001 s; distance=12987 kB, estimate=12987 kB; lsn=0/21B03F0, redo lsn=0/21B03F0
+2026-12-15 20:26:00.322 UTC [61] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-15 20:26:00.418 UTC [1] LOG:  starting PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-15 20:26:00.418 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-15 20:26:00.418 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-15 20:26:00.420 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-15 20:26:00.425 UTC [85] LOG:  database system was shut down at 2026-12-15 20:26:00 UTC
+2026-12-15 20:26:00.429 UTC [1] LOG:  database system is ready to accept connections
+2026-12-15 20:31:00.524 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 20:32:36.098 UTC [83] LOG:  checkpoint complete: wrote 334 buffers (1.0%); 0 WAL file(s) added, 0 removed, 2 recycled; write=95.554 s, sync=0.013 s, total=95.575 s; sync files=118, longest=0.003 s, average=0.001 s; distance=43510 kB, estimate=43510 kB; lsn=0/692D888, redo lsn=0/4C2DE20
+2026-12-15 20:36:00.184 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 20:40:01.586 UTC [83] LOG:  checkpoint complete: wrote 95 buffers (0.3%); 0 WAL file(s) added, 0 removed, 4 recycled; write=241.385 s, sync=0.009 s, total=241.402 s; sync files=25, longest=0.004 s, average=0.001 s; distance=66863 kB, estimate=66863 kB; lsn=0/DE6C8D0, redo lsn=0/8D79AA8
+2026-12-15 20:40:56.959 UTC [723] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:41:00.630 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 20:41:01.055 UTC [711] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:45:04.875 UTC [83] LOG:  checkpoint complete: wrote 2447 buffers (7.5%); 0 WAL file(s) added, 2 removed, 3 recycled; write=244.220 s, sync=0.012 s, total=244.245 s; sync files=32, longest=0.005 s, average=0.001 s; distance=82916 kB, estimate=82916 kB; lsn=0/16F4B910, redo lsn=0/DE72CA0
+2026-12-15 20:46:00.931 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 20:47:34.271 UTC [5529] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:47:50.655 UTC [5519] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:50:08.991 UTC [83] LOG:  checkpoint complete: wrote 2498 buffers (7.6%); 0 WAL file(s) added, 0 removed, 9 recycled; write=248.047 s, sync=0.003 s, total=248.060 s; sync files=34, longest=0.001 s, average=0.001 s; distance=148361 kB, estimate=148361 kB; lsn=0/192DE9B0, redo lsn=0/16F550A0
+2026-12-15 20:52:20.991 UTC [8707] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:20.991 UTC [8704] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:20.991 UTC [8733] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:20.991 UTC [8738] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:20.991 UTC [8700] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:20.991 UTC [8728] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:20.991 UTC [8720] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:41.471 UTC [8726] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:41.471 UTC [8665] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:41.471 UTC [8677] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:52:41.471 UTC [8659] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:53:06.047 UTC [8739] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:53:06.047 UTC [8697] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:53:10.143 UTC [8713] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:56:01.114 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 20:58:50.111 UTC [8686] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:58:54.207 UTC [8693] LOG:  could not receive data from client: Connection timed out
+2026-12-15 20:59:06.857 UTC [83] LOG:  checkpoint complete: wrote 830 buffers (2.5%); 0 WAL file(s) added, 0 removed, 5 recycled; write=185.732 s, sync=0.001 s, total=185.743 s; sync files=20, longest=0.001 s, average=0.001 s; distance=72513 kB, estimate=140776 kB; lsn=0/1B631ED8, redo lsn=0/1B625850
+2026-12-15 21:06:01.968 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 21:06:20.409 UTC [83] LOG:  checkpoint complete: wrote 188 buffers (0.6%); 0 WAL file(s) added, 0 removed, 0 recycled; write=18.434 s, sync=0.002 s, total=18.441 s; sync files=17, longest=0.001 s, average=0.001 s; distance=3411 kB, estimate=127039 kB; lsn=0/1B97A8D0, redo lsn=0/1B97A840
+2026-12-15 21:11:01.508 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 21:11:04.321 UTC [83] LOG:  checkpoint complete: wrote 29 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=2.808 s, sync=0.002 s, total=2.814 s; sync files=5, longest=0.001 s, average=0.001 s; distance=27 kB, estimate=114338 kB; lsn=0/1B9817A8, redo lsn=0/1B981718
+2026-12-15 21:16:01.382 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 21:18:11.273 UTC [83] LOG:  checkpoint complete: wrote 1186 buffers (3.6%); 0 WAL file(s) added, 0 removed, 2 recycled; write=129.879 s, sync=0.008 s, total=129.892 s; sync files=19, longest=0.002 s, average=0.001 s; distance=24783 kB, estimate=105383 kB; lsn=0/1DBD42C8, redo lsn=0/1D1B5550
+2026-12-15 21:21:01.373 UTC [83] LOG:  checkpoint starting: time
+2026-12-15 21:24:54.903 UTC [83] LOG:  checkpoint complete: wrote 2340 buffers (7.1%); 0 WAL file(s) added, 0 removed, 3 recycled; write=233.520 s, sync=0.002 s, total=233.530 s; sync files=17, longest=0.001 s, average=0.001 s; distance=56021 kB, estimate=100446 kB; lsn=0/23F7E618, redo lsn=0/2086A9E0
+2026-12-15 21:30:38.847 UTC [27447] LOG:  could not receive data from client: Connection timed out
+2026-12-15 21:31:03.423 UTC [27436] LOG:  could not receive data from client: Connection timed out

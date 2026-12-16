@@ -1,0 +1,120 @@
+Dec 15, 2026 5:22:49 PM com.hazelcast.instance.impl.HazelcastInstanceFactory
+WARNING: Hazelcast is starting in a Java modular environment (Java 9 and newer) but without proper access to required Java packages. Use additional Java arguments to provide Hazelcast access to Java internal API. The internal API access is used to get the best performance results. Arguments to be used:
+ --add-modules java.se --add-exports java.base/jdk.internal.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.management/sun.management=ALL-UNNAMED --add-opens jdk.management/com.sun.management.internal=ALL-UNNAMED
+17:22:49.445 INFO  c.h.system.logo - [10.80.2.73]:5701 [sba-ticket] [5.7.0] 
+    o    o     o     o---o   o--o o      o---o     o     o----o o--o--o
+    |    |    / \       /         |     /         / \    |         |
+    o----o       o     o   o----o |    o             o   o----o    |
+    |    |  *     \   /           |     \       *     \       |    |
+    o    o *       o o---o   o--o o----o o---o *       o o----o    o
+
+17:22:49.446 INFO  c.hazelcast.system - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Copyright (c) 2008-2026, Hazelcast, Inc. All Rights Reserved.
+17:22:49.449 INFO  c.hazelcast.system - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Hazelcast Platform 5.7.0 (20260512 - b9df48a) starting at [10.80.2.73]:5701
+17:22:49.450 INFO  c.hazelcast.system - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Cluster name: sba-ticket
+17:22:49.451 INFO  c.hazelcast.system - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Integrity Checker is disabled. Fail-fast on corrupted executables will not be performed. For more information, see the documentation for Integrity Checker.
+17:22:49.452 INFO  c.hazelcast.system - [10.80.2.73]:5701 [sba-ticket] [5.7.0] The Jet engine is disabled.
+To enable the Jet engine on the members, do one of the following:
+  - Change member config using Java API: config.getJetConfig().setEnabled(true)
+  - Change XML/YAML configuration property: Set hazelcast.jet.enabled to true
+  - Add system property: -Dhz.jet.enabled=true (for Hazelcast embedded, works only when loading config via Config.load)
+  - Add environment variable: HZ_JET_ENABLED=true (recommended when running container image. For Hazelcast embedded, works only when loading config via Config.load)
+17:22:50.471 INFO  c.h.s.d.i.DiscoveryService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Kubernetes Discovery properties: { service-dns: pu-hz.sba-bench.svc.cluster.local, service-dns-timeout: 5, service-name: null, service-port: 0, service-label: null, service-label-value: true, namespace: null, pod-label: null, pod-label-value: null, resolve-not-ready-addresses: true, expose-externally-mode: AUTO, use-node-name-as-external-address: false, service-per-pod-label: null, service-per-pod-label-value: null, kubernetes-api-retries: 3, kubernetes-master: https://kubernetes.default.svc}
+17:22:50.523 INFO  c.h.s.d.i.DiscoveryService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Kubernetes Discovery activated with mode: DNS_LOOKUP
+17:22:50.524 INFO  c.h.system.security - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Enable DEBUG/FINE log level for log category com.hazelcast.system.security  or use -Dhazelcast.security.recommendations system property to see 🔒 security recommendations and the status of current config.
+17:22:50.575 INFO  c.h.i.impl.Node - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Using Discovery SPI
+17:22:51.125 INFO  c.h.i.d.Diagnostics - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Diagnostics service is disabled. You can enable it over Management Center or Operator dynamically.
+17:22:51.131 INFO  c.h.c.LifecycleService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] [10.80.2.73]:5701 is STARTING
+17:22:51.279 INFO  c.h.i.s.t.TcpServerConnection - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Initialized new cluster connection between /10.80.2.73:57279 and /10.80.2.105:5701
+17:22:51.328 INFO  c.h.i.s.t.TcpServerConnection - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Initialized new cluster connection between /10.80.2.73:52827 and /10.80.1.103:5701
+17:22:51.523 INFO  c.h.i.s.t.TcpServerConnection - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Initialized new cluster connection between /10.80.2.73:40273 and /10.80.0.167:5701
+17:22:51.541 INFO  c.h.i.s.t.TcpServerConnection - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Initialized new cluster connection between /10.80.2.73:5701 and /10.80.0.167:49275
+17:23:01.281 INFO  c.h.i.c.i.DiscoveryJoiner - [10.80.2.73]:5701 [sba-ticket] [5.7.0] [10.80.2.41]:5701 is added to the blacklist.
+17:23:12.361 INFO  c.h.i.c.ClusterService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] 
+
+Members {size:2, ver:2} [
+	Member [10.80.0.167]:5701 - 7499c5ef-8e13-47b7-91fc-38cd6281945b
+	Member [10.80.2.73]:5701 - e9f6a191-7a57-43be-97f3-82c5ad191905 this
+]
+
+17:23:12.374 INFO  c.h.i.c.ClusterService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] 
+
+Members {size:3, ver:3} [
+	Member [10.80.0.167]:5701 - 7499c5ef-8e13-47b7-91fc-38cd6281945b
+	Member [10.80.2.73]:5701 - e9f6a191-7a57-43be-97f3-82c5ad191905 this
+	Member [10.80.1.103]:5701 - 1474e4fe-4567-4220-bbd4-7c24709ba34c
+]
+
+17:23:12.380 INFO  c.h.c.LifecycleService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] [10.80.2.73]:5701 is STARTED
+17:23:13.347 INFO  c.h.i.c.ClusterService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] 
+
+Members {size:4, ver:4} [
+	Member [10.80.0.167]:5701 - 7499c5ef-8e13-47b7-91fc-38cd6281945b
+	Member [10.80.2.73]:5701 - e9f6a191-7a57-43be-97f3-82c5ad191905 this
+	Member [10.80.1.103]:5701 - 1474e4fe-4567-4220-bbd4-7c24709ba34c
+	Member [10.80.2.105]:5701 - 6ca4433b-fd5a-473a-9842-66862e43e472
+]
+
+17:23:14.721 INFO  pu - PU ready, members=4, shows=100
+17:23:15.260 INFO  i.k.s.Application - Autoreload is disabled because the development mode is off.
+17:23:15.368 INFO  i.k.s.Application - Application started in 0.54 seconds.
+17:23:15.659 INFO  i.k.s.Application - Responding at http://0.0.0.0:8080
+17:23:52.384 INFO  c.h.i.d.HealthMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] The HealthMonitor has detected a high load on the system. For more detailed information,
+enable Diagnostics by adding the property -Dhazelcast.diagnostics.enabled=true
+17:23:52.428 INFO  c.h.i.d.HealthMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] processors=2, physical.memory.total=1024.0M, physical.memory.free=692.8M, swap.space.total=0, swap.space.free=0, heap.memory.used=157.4M, heap.memory.free=353.9M, heap.memory.total=512.0M, heap.memory.max=512.0M, heap.memory.used/total=30.75%, heap.memory.used/max=30.75%, minor.gc.count=9, minor.gc.time=85ms, major.gc.count=0, major.gc.time=0ms, unknown.gc.count=6, unknown.gc.time=11ms, load.process=0.00%, load.system=100.00%, load.systemAverage=0.32, thread.count=56, thread.peakCount=66, cluster.timeDiff=-1, event.q.size=0, executor.q.async.size=0, executor.q.client.size=0, executor.q.client.query.size=0, executor.q.client.blocking.size=0, executor.q.query.size=0, executor.q.scheduled.size=0, executor.q.io.size=0, executor.q.system.size=0, executor.q.operations.size=0, executor.q.priorityOperation.size=0, operations.completed.count=5055, executor.q.mapLoad.size=0, executor.q.mapLoadAllKeys.size=0, executor.q.cluster.size=0, executor.q.response.size=0, operations.running.count=0, operations.pending.invocations.percentage=0.00%, operations.pending.invocations.count=48, proxy.count=1, clientEndpoint.count=0, connection.active.count=4, client.connection.count=0, connection.count=3
+17:24:12.433 INFO  c.h.i.d.HealthMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] processors=2, physical.memory.total=1024.0M, physical.memory.free=540.4M, swap.space.total=0, swap.space.free=0, heap.memory.used=154.3M, heap.memory.free=357.4M, heap.memory.total=512.0M, heap.memory.max=512.0M, heap.memory.used/total=30.14%, heap.memory.used/max=30.14%, minor.gc.count=23, minor.gc.time=459ms, major.gc.count=0, major.gc.time=0ms, unknown.gc.count=6, unknown.gc.time=11ms, load.process=0.00%, load.system=82.67%, load.systemAverage=0.76, thread.count=56, thread.peakCount=79, cluster.timeDiff=-38, event.q.size=0, executor.q.async.size=0, executor.q.client.size=0, executor.q.client.query.size=0, executor.q.client.blocking.size=0, executor.q.query.size=0, executor.q.scheduled.size=0, executor.q.io.size=0, executor.q.system.size=0, executor.q.operations.size=0, executor.q.priorityOperation.size=0, operations.completed.count=32266, executor.q.mapLoad.size=0, executor.q.mapLoadAllKeys.size=0, executor.q.cluster.size=0, executor.q.response.size=14, operations.running.count=0, operations.pending.invocations.percentage=0.00%, operations.pending.invocations.count=21, proxy.count=1, clientEndpoint.count=0, connection.active.count=4, client.connection.count=0, connection.count=3
+17:30:41.399 INFO  c.h.i.s.t.TcpServerConnection - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Connection[id=2, /10.80.2.73:52827->/10.80.1.103:5701, qualifier=null, endpoint=[10.80.1.103]:5701, remoteUuid=1474e4fe-4567-4220-bbd4-7c24709ba34c, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Member left event received from master
+17:30:41.401 INFO  c.h.i.p.i.PartitionStateManagerImpl - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Storing snapshot of partition assignments while removing UUID 1474e4fe-4567-4220-bbd4-7c24709ba34c
+17:30:41.403 INFO  c.h.t.TransactionManagerService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Committing/rolling-back live transactions of [10.80.1.103]:5701, UUID: 1474e4fe-4567-4220-bbd4-7c24709ba34c
+17:30:41.403 INFO  c.h.i.c.ClusterService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] 
+
+Members {size:3, ver:5} [
+	Member [10.80.0.167]:5701 - 7499c5ef-8e13-47b7-91fc-38cd6281945b
+	Member [10.80.2.73]:5701 - e9f6a191-7a57-43be-97f3-82c5ad191905 this
+	Member [10.80.2.105]:5701 - 6ca4433b-fd5a-473a-9842-66862e43e472
+]
+
+17:31:12.533 INFO  c.h.i.s.t.TcpServerConnection - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Initialized new cluster connection between /10.80.2.73:5701 and /10.80.1.105:43151
+17:31:12.630 INFO  c.h.i.c.ClusterService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] 
+
+Members {size:4, ver:6} [
+	Member [10.80.0.167]:5701 - 7499c5ef-8e13-47b7-91fc-38cd6281945b
+	Member [10.80.2.73]:5701 - e9f6a191-7a57-43be-97f3-82c5ad191905 this
+	Member [10.80.2.105]:5701 - 6ca4433b-fd5a-473a-9842-66862e43e472
+	Member [10.80.1.105]:5701 - 9203c27d-8785-4dfb-9dc5-7c0c22b6e84f
+]
+
+17:34:40.092 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:639 timeouts:0 backup-timeouts:21 member-left: 0
+17:34:41.092 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:754 timeouts:0 backup-timeouts:32 member-left: 0
+17:34:42.089 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:861 timeouts:0 backup-timeouts:43 member-left: 0
+17:34:43.089 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:902 timeouts:0 backup-timeouts:48 member-left: 0
+17:34:44.083 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:944 timeouts:0 backup-timeouts:32 member-left: 0
+17:34:45.090 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:1016 timeouts:0 backup-timeouts:48 member-left: 0
+17:34:46.094 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:1029 timeouts:0 backup-timeouts:52 member-left: 0
+17:34:47.089 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:977 timeouts:0 backup-timeouts:52 member-left: 0
+17:34:48.084 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:925 timeouts:0 backup-timeouts:29 member-left: 0
+17:34:49.082 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:896 timeouts:0 backup-timeouts:27 member-left: 0
+17:34:50.085 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:869 timeouts:0 backup-timeouts:36 member-left: 0
+17:34:51.080 INFO  c.h.s.i.o.i.InvocationMonitor - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Invocations:833 timeouts:0 backup-timeouts:20 member-left: 0
+17:35:36.071 WARN  c.h.i.c.i.ClusterHeartbeatManager - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Suspecting Member [10.80.1.105]:5701 - 9203c27d-8785-4dfb-9dc5-7c0c22b6e84f because it has not sent any heartbeats since 2026-12-15 17:34:32.416. Now: 2026-12-15 17:35:36.070, heartbeat timeout: 60000 ms, suspicion level: 1.00
+17:35:36.071 WARN  c.h.i.c.i.MembershipManager - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Member [10.80.1.105]:5701 - 9203c27d-8785-4dfb-9dc5-7c0c22b6e84f is suspected to be dead for reason: Suspecting Member [10.80.1.105]:5701 - 9203c27d-8785-4dfb-9dc5-7c0c22b6e84f because it has not sent any heartbeats since 2026-12-15 17:34:32.416. Now: 2026-12-15 17:35:36.070, heartbeat timeout: 60000 ms, suspicion level: 1.00
+17:35:36.071 INFO  c.h.i.s.t.TcpServerConnection - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Connection[id=5, /10.80.2.73:5701->/10.80.1.105:43151, qualifier=null, endpoint=[10.80.1.105]:5701, remoteUuid=9203c27d-8785-4dfb-9dc5-7c0c22b6e84f, alive=false, connectionType=MEMBER, planeIndex=0] closed. Reason: Suspecting Member [10.80.1.105]:5701 - 9203c27d-8785-4dfb-9dc5-7c0c22b6e84f because it has not sent any heartbeats since 2026-12-15 17:34:32.416. Now: 2026-12-15 17:35:36.070, heartbeat timeout: 60000 ms, suspicion level: 1.00
+17:35:36.387 INFO  c.h.i.p.i.PartitionStateManagerImpl - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Storing snapshot of partition assignments while removing UUID 9203c27d-8785-4dfb-9dc5-7c0c22b6e84f
+17:35:36.388 INFO  c.h.t.TransactionManagerService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Committing/rolling-back live transactions of [10.80.1.105]:5701, UUID: 9203c27d-8785-4dfb-9dc5-7c0c22b6e84f
+17:35:36.390 INFO  c.h.i.c.ClusterService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] 
+
+Members {size:3, ver:7} [
+	Member [10.80.0.167]:5701 - 7499c5ef-8e13-47b7-91fc-38cd6281945b
+	Member [10.80.2.73]:5701 - e9f6a191-7a57-43be-97f3-82c5ad191905 this
+	Member [10.80.2.105]:5701 - 6ca4433b-fd5a-473a-9842-66862e43e472
+]
+
+17:36:02.957 INFO  c.h.i.s.t.TcpServerConnection - [10.80.2.73]:5701 [sba-ticket] [5.7.0] Initialized new cluster connection between /10.80.2.73:5701 and /10.80.1.107:50291
+17:36:03.014 INFO  c.h.i.c.ClusterService - [10.80.2.73]:5701 [sba-ticket] [5.7.0] 
+
+Members {size:4, ver:8} [
+	Member [10.80.0.167]:5701 - 7499c5ef-8e13-47b7-91fc-38cd6281945b
+	Member [10.80.2.73]:5701 - e9f6a191-7a57-43be-97f3-82c5ad191905 this
+	Member [10.80.2.105]:5701 - 6ca4433b-fd5a-473a-9842-66862e43e472
+	Member [10.80.1.107]:5701 - bb0d970b-689e-424e-bfb2-9d4b836a5a73
+]
+

@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+for a in org.jetbrains.kotlin/kotlin-gradle-plugin io.ktor/ktor-server-core-jvm com.hazelcast/hazelcast org.apache.kafka/kafka-clients com.zaxxer/HikariCP org.postgresql/postgresql ch.qos.logback/logback-classic com.fasterxml.jackson.module/jackson-module-kotlin org.jetbrains.kotlinx/kotlinx-coroutines-core; do g=${a%/*}; n=${a#*/}; v=$(curl -s "https://repo1.maven.org/maven2/${g//.//}/$n/maven-metadata.xml" | grep -o '<release>[^<]*' | sed 's/<release>//'); echo "$a $v"; done

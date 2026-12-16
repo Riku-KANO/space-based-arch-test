@@ -1,0 +1,12 @@
+lowercaseOutputName: true
+lowercaseOutputLabelNames: true
+whitelistObjectNames:
+  - "java.lang:type=Memory"
+  - "java.lang:type=Threading"
+  - "java.lang:type=GarbageCollector,*"
+  - "com.hazelcast:type=Metrics,*"
+  - "com.hazelcast:instance=*,type=Map,name=stock"
+  - "com.hazelcast:instance=*,type=Node,*"
+  - "com.hazelcast:instance=*,type=HazelcastInstance.PartitionServiceMBean,*"
+rules:
+  - pattern: ".*"

@@ -1,0 +1,162 @@
+{
+ "cpu": {
+  "router-54d969df5b-b5wd4": {
+   "avg": 0.353,
+   "max": 0.353
+  },
+  "router-54d969df5b-mshf8": {
+   "avg": 0.329,
+   "max": 0.329
+  },
+  "k6-86f44b5f49-gbqjk": {
+   "avg": 0.79,
+   "max": 0.79
+  },
+  "k6-86f44b5f49-jlcjj": {
+   "avg": 0.912,
+   "max": 0.912
+  },
+  "artifact-65c8d95694-mvzrc": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pg-74f4c9c7fd-ptfnv": {
+   "avg": 0.175,
+   "max": 0.175
+  },
+  "pu-69ffd44dc8-429jx": {
+   "avg": 0.564,
+   "max": 0.564
+  },
+  "pu-69ffd44dc8-lsc4w": {
+   "avg": 0.69,
+   "max": 0.69
+  },
+  "pu-69ffd44dc8-qq6k6": {
+   "avg": 0.705,
+   "max": 0.705
+  },
+  "pu-69ffd44dc8-x8l9j": {
+   "avg": 0.532,
+   "max": 0.532
+  },
+  "pu-69ffd44dc8-xgmcx": {
+   "avg": 0.682,
+   "max": 0.682
+  },
+  "pu-69ffd44dc8-xfp66": {
+   "avg": 0.606,
+   "max": 0.606
+  },
+  "pu-69ffd44dc8-z58ng": {
+   "avg": 0.46,
+   "max": 0.46
+  },
+  "pu-69ffd44dc8-rf25d": {
+   "avg": 0.655,
+   "max": 0.655
+  },
+  "pu-69ffd44dc8-5mdh4": {
+   "avg": 0.667,
+   "max": 0.667
+  },
+  "pu-69ffd44dc8-8gxw7": {
+   "avg": 0.481,
+   "max": 0.481
+  },
+  "pu-69ffd44dc8-z4jts": {
+   "avg": 0.798,
+   "max": 0.798
+  },
+  "pu-69ffd44dc8-j2f2g": {
+   "avg": 0.524,
+   "max": 0.524
+  },
+  "redpanda-797686b755-xwnxn": {
+   "avg": 0.221,
+   "max": 0.221
+  },
+  "writer-54bdfd85db-b9z7h": {
+   "avg": 0.071,
+   "max": 0.071
+  }
+ },
+ "throttled_s_per_s": {
+  "router-54d969df5b-b5wd4": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "router-54d969df5b-mshf8": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "k6-86f44b5f49-gbqjk": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "k6-86f44b5f49-jlcjj": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pg-74f4c9c7fd-ptfnv": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pu-69ffd44dc8-429jx": {
+   "avg": 0.004,
+   "max": 0.004
+  },
+  "pu-69ffd44dc8-lsc4w": {
+   "avg": 0.528,
+   "max": 0.528
+  },
+  "pu-69ffd44dc8-qq6k6": {
+   "avg": 0.254,
+   "max": 0.254
+  },
+  "pu-69ffd44dc8-x8l9j": {
+   "avg": 0.056,
+   "max": 0.056
+  },
+  "pu-69ffd44dc8-xgmcx": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "pu-69ffd44dc8-xfp66": {
+   "avg": 0.002,
+   "max": 0.002
+  },
+  "pu-69ffd44dc8-z58ng": {
+   "avg": 0.012,
+   "max": 0.012
+  },
+  "pu-69ffd44dc8-rf25d": {
+   "avg": 0.023,
+   "max": 0.023
+  },
+  "pu-69ffd44dc8-5mdh4": {
+   "avg": 0.009,
+   "max": 0.009
+  },
+  "pu-69ffd44dc8-8gxw7": {
+   "avg": 0.005,
+   "max": 0.005
+  },
+  "pu-69ffd44dc8-z4jts": {
+   "avg": 0.591,
+   "max": 0.591
+  },
+  "pu-69ffd44dc8-j2f2g": {
+   "avg": 0.007,
+   "max": 0.007
+  },
+  "redpanda-797686b755-xwnxn": {
+   "avg": 0.0,
+   "max": 0.0
+  },
+  "writer-54bdfd85db-b9z7h": {
+   "avg": 0.0,
+   "max": 0.0
+  }
+ }
+}

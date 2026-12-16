@@ -1,0 +1,11 @@
+NAME                                     STATUS   ROLES    AGE   VERSION               INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                             KERNEL-VERSION      CONTAINER-RUNTIME
+gke-sba-gke-default-pool-7f00197d-xrcf   Ready    <none>   77m   v1.36.6-gke.1146000   10.10.0.3     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-load-0e2b59b3-2p4j           Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.10    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-load-0e2b59b3-541x           Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.11    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-load-0e2b59b3-6n81           Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.12    <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-1da943cc-g2n2             Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.4     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-1da943cc-m5tz             Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.9     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-1da943cc-m6cf             Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.8     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-1da943cc-q2px             Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.6     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-1da943cc-qn8j             Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.5     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
+gke-sba-gke-pu-1da943cc-sd3g             Ready    <none>   75m   v1.36.6-gke.1146000   10.10.0.7     <none>        Container-Optimized OS from Google   6.12.114+ (amd64)   containerd://2.2.7
