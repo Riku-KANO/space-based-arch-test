@@ -24,8 +24,27 @@
 | PG が emptyDir、Redpanda が dev-container（fsync なし） | どちらも pd-balanced 20GiB の PVC、dev-container をやめた |
 | `create_cluster.sh` の load ノードが費用計画と違う | c2d-highcpu-4 に合わせた |
 
+## ローカル（共有PCの k3s）で試す
+
+GCP を使わずに、直した点が効いているかを確かめる手順。性能の数字は 1 台の PC なので GKE とは比べない。
+
+```bash
+cd /workspace/sba-ticket
+git fetch && git checkout retest-fixes
+(cd app && JAVA_HOME=/workspace/tools/jdk-21 /workspace/tools/gradle-9.9.4/bin/gradle --no-daemon test installDist)   # 1. 埋め込み Hazelcast のテスト（20秒ほど）
+source /workspace/k8s-research/scripts/env.sh
+kubectl apply -f k8s/20-redpanda.yaml -f k8s/40-pu.yaml                 # 2. 変更したマニフェストを反映
+kubectl -n sba-bench rollout restart deploy/writer deploy/pu deploy/api-a   #    新しいジャーを読み込ませる
+export RES_DIR=/workspace/sba-ticket/results/retest_local
+/workspace/tools/pyenv/bin/python bench/run.py dedup     # 3. 同じ requestId を3回送り、DB 1行・席は1回だけ減ることを A/B で確認（数十秒）
+/workspace/tools/pyenv/bin/python bench/run.py verify    # 4. 負荷中に PU を1台 kill -9（B は3台）。売り越し・grid と DB の差を見る（数分、sudo が要る）
+/workspace/tools/pyenv/bin/python bench/run.py steps     # 5. 任意: 到着率を段階的に上げる開放モデル
+```
+
+`verify` の結果（`results/retest_local/verify/*/result.json`）で見るところ: `oversell_qty` が 0、`grid_vs_db_qty` が 0、`lost_qty` が 0 前後、`grid_counters.dedupHits` と `k6.replay`。
+
 ## 残っている制約
 
 - 重複を覚えておくのは公演ごとに直近30秒・最大1万件（`DEDUP_WINDOW_S`、`DEDUP_MAX`）。人気公演に集中する試験では1万件が数秒分にしかならないので、その場合は `DEDUP_MAX` を上げるか、`evictedEarly` を確認する。
 - 分断を 2対2 で起こすと、過半数（3）に届く側がないため両側とも販売を止める。売り越しは起きないが、その間は全部失敗になる。1対3 は `PART_MINORITY=1`。
-- A の重複確認と、PVC・Redpanda の起動はまだ実機で確かめていない。
+- A の重複確認、k6 スクリプト、PVC・Redpanda の起動はまだ実機で確かめていない（上の `dedup` と `verify` で確かめられる）。
