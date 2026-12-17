@@ -2,12 +2,12 @@
 """GKE follow-up benchmark orchestrator (adapted from bench/run.py for a remote cluster).
 Usage: run_gke.py <group> [...]   Results: $RES_DIR/<group>/<rid>/result.json (finished runs are skipped).
 All in-cluster access goes through kubectl exec (no NodePorts / external IPs)."""
-import csv, gzip, json, math, os, shlex, statistics, subprocess, sys, threading, time, urllib.parse
+import calendar, csv, gzip, json, math, os, shlex, statistics, subprocess, sys, threading, time, urllib.parse
 
-ROOT = "/workspace/sba-ticket"; G = f"{ROOT}/gke"
+ROOT = os.environ.get("SBA_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); G = f"{ROOT}/gke"
 RES = os.environ.get("RES_DIR", f"{G}/results")
 NS = "sba-bench"
-ENV = dict(os.environ, PATH="/home/box/google-cloud-sdk/bin:" + os.environ.get("PATH", ""))
+ENV = dict(os.environ, PATH=os.environ.get("GCLOUD_BIN", "/home/box/google-cloud-sdk/bin") + ":" + os.environ.get("PATH", ""))
 DEPLOY = {"A": "api-a", "B": "pu"}
 DB = {"A": "sba_a", "B": "sba_b"}
 URL = {"A": "http://router.sba-bench.svc.cluster.local:8081", "B": "http://router.sba-bench.svc.cluster.local:8080"}
@@ -73,21 +73,23 @@ def psql(db, sql, check=True):
 A_POOL_TOTAL = int(os.environ.get("A_POOL_TOTAL", "32"))   # A: total DB connections stay the same at every size
 QUORUM = os.environ.get("QUORUM", "on")                     # B: "on" = split-brain protection with a majority, "off" = none
 
-def size_env(system, replicas):
+OLD_DETECT = "hazelcast.heartbeat.interval.seconds=5,hazelcast.max.no.heartbeat.seconds=60,hazelcast.merge.first.run.delay.seconds=300,hazelcast.merge.next.run.delay.seconds=120"
+
+def size_env(system, replicas, hz_props=""):
     if system == "A":
         return {"DB_POOL": str(max(2, A_POOL_TOTAL // replicas))}
-    return {"HZ_MIN_CLUSTER": str(replicas // 2 + 1 if QUORUM == "on" and replicas >= 3 else 0)}
+    return {"HZ_MIN_CLUSTER": str(replicas // 2 + 1 if QUORUM == "on" and replicas >= 3 else 0), "HZ_PROPS": hz_props}
 
 def current_env(deploy, names):
     out = json.loads(kubectl("get", f"deploy/{deploy}", "-o", "json"))
     envs = {e["name"]: e.get("value") for e in out["spec"]["template"]["spec"]["containers"][0].get("env", [])}
     return {k: envs.get(k) for k in names}
 
-def scale(system, replicas):
+def scale(system, replicas, hz_props=""):
     other = "B" if system == "A" else "A"
     kubectl("scale", f"deploy/{DEPLOY[other]}", "--replicas=0")
-    want = size_env(system, replicas)
-    if current_env(DEPLOY[system], want) != want:
+    want = size_env(system, replicas, hz_props)
+    if {k: v or "" for k, v in current_env(DEPLOY[system], want).items()} != want:
         # change the env with no pods running, so a Hazelcast cluster never mixes two settings
         log(f"  {DEPLOY[system]} env -> {want}")
         kubectl("scale", f"deploy/{DEPLOY[system]}", "--replicas=0")
@@ -118,6 +120,7 @@ PROFILES = {
     "uniform1000": "INSERT INTO shows SELECT g, 10000000, 10000000 FROM generate_series(1,1000) g",
     "spike": "INSERT INTO shows SELECT g, 3000, 3000 FROM generate_series(1,10) g",
     "part": "INSERT INTO shows SELECT g, 1500, 1500 FROM generate_series(1,10) g",
+    "sellout": "INSERT INTO shows SELECT g, 1500, 1500 FROM generate_series(1,100) g",   # 150,000 seats: ~60 s at 1,000 req/s
 }
 
 def writer_stats():
@@ -205,7 +208,8 @@ def split_env(k6env, n):
 
 def _dur_s(k6env):
     if k6env.get("MODE") == "steps":
-        return len(k6env["STEPS"].split(",")) * (float(str(k6env.get("STEP_DUR", "60s")).rstrip("s")) + 10)
+        # the step scenarios run back to back (startTime i*STEP_DUR); 10 s gracefulStop after the last one
+        return len(k6env["STEPS"].split(",")) * float(str(k6env.get("STEP_DUR", "60s")).rstrip("s")) + 10
     try: return float(str(k6env.get("DURATION", "60s")).rstrip("s"))
     except Exception: return 300.0
 
@@ -378,6 +382,25 @@ def node_crash(info):
         events.append({"t": time.time() - t0, "event": f"node hard reboot (sysrq b) {info['node']} hosting {info['victim']}"})
     return f
 
+def prep_pg_kill(system):
+    """A privileged hostPID pod on the PG node, so kill -9 hits the postmaster itself (PID 1 in the pg container ignores it)."""
+    pg = [p for p in pods("pg") if p[3]][0]
+    node = pg[4]; name = "pgkill-" + node[-6:]
+    kubectl("delete", "pod", name, "--ignore-not-found", "--wait=true", check=False)
+    manifest = {"apiVersion": "v1", "kind": "Pod", "metadata": {"name": name, "namespace": NS, "labels": {"app": "crash"}},
+                "spec": {"nodeName": node, "hostPID": True, "restartPolicy": "Never", "tolerations": [{"operator": "Exists"}],
+                         "containers": [{"name": "c", "image": "mirror.gcr.io/library/busybox:1.37", "command": ["sleep", "3600"],
+                                         "securityContext": {"privileged": True}}]}}
+    subprocess.run(["kubectl", "apply", "-f", "-"], input=json.dumps(manifest), env=ENV, capture_output=True, text=True)
+    kubectl("wait", "--for=condition=Ready", f"pod/{name}", "--timeout=120s")
+    return {"pg_pod": pg[0], "node": node, "kill_pod": name}
+
+def pg_kill(info):
+    def f(events, t0):
+        out = sh(["kubectl", "-n", NS, "exec", info["kill_pod"], "--", "sh", "-c", "pkill -9 -x postgres; echo rc=$?"], check=False, timeout=60)
+        events.append({"t": time.time() - t0, "event": f"kill -9 postgres on {info['node']} ({out.strip()})"})
+    return f
+
 def partition(hold):
     def f(events, t0):
         live = sorted(p for p in pods("pu") if p[3])
@@ -436,14 +459,32 @@ def warmed():
     try: return set(json.load(open(WFILE)))
     except Exception: return set()
 
-def run_one(group, rid, system, replicas, profile, k6env, fault=None, prep=None, timeline_csv=False, warm=True, n_inst=None, probe=False):
+def node_ids():
+    out = json.loads(sh(["kubectl", "get", "nodes", "-o", "json"], timeout=60))
+    return {n["metadata"]["name"]: n["metadata"]["uid"] for n in out["items"]}
+
+def preempt_events(since):
+    """Node events that point to a Spot preemption or a re-created node since `since` (epoch)."""
+    out = json.loads(sh(["kubectl", "get", "events", "-A", "-o", "json", "--field-selector", "involvedObject.kind=Node"], check=False, timeout=60) or '{"items": []}')
+    hits = []
+    for e in out.get("items", []):
+        ts = e.get("lastTimestamp") or e.get("eventTime") or ""
+        try: t = calendar.timegm(time.strptime(ts[:19], "%Y-%m-%dT%H:%M:%S"))
+        except Exception: continue
+        txt = f"{e.get('reason', '')} {e.get('message', '')}"
+        if t >= since and any(k in txt for k in ("Preempt", "preempt", "Rebooted", "RegisteredNode", "NodeNotReady", "Deleting node")):
+            hits.append({"t": ts, "node": e.get("involvedObject", {}).get("name"), "reason": e.get("reason"), "message": (e.get("message") or "")[:160]})
+    return hits
+
+def run_one(group, rid, system, replicas, profile, k6env, fault=None, prep=None, timeline_csv=False, warm=True, n_inst=None, probe=False, hz_props=""):
     d = f"{RES}/{group}/{rid}"
     if os.path.exists(f"{d}/result.json"):
         log("skip", group, rid); return
     os.makedirs(d, exist_ok=True)
     log("run", group, rid)
     ensure_pg_up()
-    scale(system, replicas)
+    scale(system, replicas, hz_props)
+    nodes0, t_run = node_ids(), time.time()
     live_names = {p[0] for p in pods(DEPLOY[system]) if p[3]}
     W = warmed()
     if warm and not live_names <= W:
@@ -462,7 +503,7 @@ def run_one(group, rid, system, replicas, profile, k6env, fault=None, prep=None,
     threads = []
     if probe: threads.append(members_probe(events, t0, until=float(k6env.get("DURATION", "60s").rstrip("s")) + 5))
     for at, fn in (fault or []):
-        fn2 = fn(info) if info is not None and fn.__name__ == "node_crash" else fn
+        fn2 = fn(info) if info is not None and fn.__name__ in ("node_crash", "pg_kill") else fn
         def go(at=at, fn2=fn2):
             time.sleep(max(0, at - (time.time() - t0))); fn2(events, t0)
         th = threading.Thread(target=go, daemon=True); th.start(); threads.append(th)
@@ -480,7 +521,14 @@ def run_one(group, rid, system, replicas, profile, k6env, fault=None, prep=None,
     json.dump({"cpu": cpu, "throttled_s_per_s": thr}, open(f"{d}/cpu.json", "w"), indent=1)
     res.update({"group": group, "rid": rid, "system": system, "replicas": replicas, "profile": profile, "k6env": k6env,
                 "t0": t0, "load_seconds": t_end - t0, "drain_after_load_s": round(drain_s, 1), "drained": drained, "events": events,
-                "cpu": summarize_cpu(cpu), "throttle": summarize_cpu(thr), "fault_info": info, "monitoring_rw": bool(prom)})
+                "cpu": summarize_cpu(cpu), "throttle": summarize_cpu(thr), "fault_info": info, "monitoring_rw": bool(prom),
+                "hz_props": hz_props, "a_pool_total": A_POOL_TOTAL if system == "A" else None})
+    nodes1 = node_ids()
+    res["nodes_changed"] = sorted(n for n in set(nodes0) | set(nodes1) if nodes0.get(n) != nodes1.get(n))
+    res["node_events"] = preempt_events(t_run)
+    # a crash run reboots one node on purpose; anything else is a Spot preemption -> the run is not valid
+    expected = {info["node"]} if info and fault and any(f.__name__ == "node_crash" for _, f in fault) else set()
+    res["spot_suspect"] = sorted((set(res["nodes_changed"]) | {e["node"] for e in res["node_events"]}) - expected - {None})
     rows = psql(DB[system], f"SELECT floor(extract(epoch from created_at) - {t0:.3f})::int, COUNT(*), COALESCE(SUM(qty),0) FROM reservations GROUP BY 1 ORDER BY 1")
     with open(f"{d}/dbrows.csv", "w") as fh:
         fh.write("sec,rows,qty\n")
@@ -493,6 +541,7 @@ def run_one(group, rid, system, replicas, profile, k6env, fault=None, prep=None,
             if os.path.exists(f): os.remove(f)
     json.dump(res, open(f"{d}/result.json", "w"), indent=1)
     s = res["k6"]
+    if res["spot_suspect"]: log(f"  WARNING {rid}: node changes outside the planned fault {res['spot_suspect']} -> check for Spot preemption and rerun")
     log(f"  done {rid}: rps={s['rps']:.0f} p50={s['p50']:.1f} p99={s['p99']:.1f} err={s['err_rate']:.4f} oversell={res['oversell_shows']}/{res['oversell_qty']} lost={res.get('lost_qty')} drain={drain_s:.0f}s cpu={json.dumps(res['cpu'])[:300]}")
 
 def consistency(system, d, w0, k6s):
@@ -581,24 +630,43 @@ def plan(group):
                                  k6env={"MODE": "vus", "VUS": str(128 * n), "DURATION": DUR, "SHOWS": "1000"}))
     if group == "crash":
         rate = os.environ.get("CRASH_RATE", "1000")
+        prof = os.environ.get("CRASH_PROFILE", "uniform")      # "sellout": the fault lands before the shows sell out
+        old = os.environ.get("OLD_DETECT") == "1"              # one comparison run with the old 60 s failure detection
+        tag = ("-sellout" if prof == "sellout" else "") + ("-olddetect60" if old else "")
         for rep in range(1, REPS + 1):
             for s in os.environ.get("CRASH_SYS", "BA"):
-                runs.append(dict(rid=f"{s}-r4-nodecrash-rate{rate}-rep{rep}", system=s, replicas=4, profile="uniform", timeline_csv=True, n_inst=1,
+                runs.append(dict(rid=f"{s}-r4-nodecrash{tag}-rate{rate}-rep{rep}", system=s, replicas=4, profile=prof, timeline_csv=True, n_inst=1,
                                  k6env={"MODE": "rate", "RATE": rate, "DURATION": "150s"}, prep=prep_crash_pod, fault=[(30, node_crash)],
+                                 probe=(s == "B"), hz_props=OLD_DETECT if (old and s == "B") else ""))
+    if group == "pgkill":   # kill -9 of PostgreSQL 30 s into a sell-out run
+        rate = os.environ.get("CRASH_RATE", "1000")
+        for rep in range(1, REPS + 1):
+            for s in os.environ.get("CRASH_SYS", "BA"):
+                runs.append(dict(rid=f"{s}-r4-pgkill-sellout-rate{rate}-rep{rep}", system=s, replicas=4, profile="sellout", timeline_csv=True, n_inst=1,
+                                 k6env={"MODE": "rate", "RATE": rate, "DURATION": "150s"}, prep=prep_pg_kill, fault=[(30, pg_kill)],
                                  probe=(s == "B")))
+    if group == "sellout":   # no fault: 100 shows x 1,500 seats at 1,000 req/s for 120 s (sold out around 60 s)
+        for rep in range(1, REPS + 1):
+            for s in os.environ.get("SELLOUT_SYS", "AB"):
+                runs.append(dict(rid=f"{s}-r4-sellout-rate1000-rep{rep}", system=s, replicas=4, profile="sellout", timeline_csv=True, n_inst=1,
+                                 k6env={"MODE": "rate", "RATE": "1000", "DURATION": "120s"}))
     if group == "part":
         rate = os.environ.get("PART_RATE", "200")
         hold = int(os.environ.get("PART_HOLD", "60"))
         for rep in range(1, REPS + 1):
-            runs.append(dict(rid=f"B-r4-partition{hold}s-rate{rate}-rep{rep}", system="B", replicas=4, profile="part", timeline_csv=True, n_inst=1,
+            split = os.environ.get("PART_MINORITY", "2")
+            runs.append(dict(rid=f"B-r4-partition{hold}s-split{split}v{4-int(split)}-rate{rate}-rep{rep}", system="B", replicas=4, profile="part", timeline_csv=True, n_inst=1,
                              k6env={"MODE": "rate", "RATE": rate, "DURATION": "150s", "SHOWS": "10"}, fault=[(10, partition(hold))], probe=True))
     if group in ("stepsA", "stepsB"):   # open model: fixed arrival rate per step, pooled percentiles
         s = group[-1]
         steps = os.environ.get("STEPS", "2000,4000,8000,12000,16000")
+        hot = os.environ.get("HOT_RATIO")
+        sfx = os.environ.get("RID_SUFFIX", "")
         for rep_ in range(1, REPS + 1):
             for n in ilist("NSTEP_" + s, "4,8,16"):
-                runs.append(dict(rid=f"{s}-r{n}-steps-rep{rep_}", system=s, replicas=n, profile="uniform",
-                                 k6env={"MODE": "steps", "STEPS": steps, "STEP_DUR": os.environ.get("STEP_DUR", "60s"), "WARM_S": "10"}))
+                env = {"MODE": "steps", "STEPS": steps, "STEP_DUR": os.environ.get("STEP_DUR", "60s"), "WARM_S": "10"}
+                if hot: env["HOT_RATIO"] = hot
+                runs.append(dict(rid=f"{s}-r{n}-steps{'-hot' + hot if hot else ''}{sfx}-rep{rep_}", system=s, replicas=n, profile="uniform", k6env=env))
     if group == "showcase":   # monitoring on (k6 remote write) for Grafana screenshots; NOT official numbers
         for s, ns_ in (("B", (2, 4, 8, 16)), ("A", (2, 8))):
             for n in ns_:
@@ -636,7 +704,7 @@ def main():
                     src = f"{RES}/{group}/{r['rid']}"
                     if os.path.isdir(src): os.replace(src, f"{src}.failed{attempt}.{int(time.time())}")
                     time.sleep(10)
-            if group in ("crash", "part"):
+            if group in ("crash", "part", "pgkill"):
                 kubectl("delete", "pod", "-l", "app=crash", "--wait=false", check=False)
                 sh(["kubectl", "uncordon", "-l", "role=pu"], check=False)
                 kubectl("delete", "pod", "-l", f"app={DEPLOY[r['system']]}", "--wait=false", check=False)
