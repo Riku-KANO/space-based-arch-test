@@ -9,7 +9,6 @@ import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.util.UUID
 
 /** System A: stateless API, every reservation locks the show row in PostgreSQL. */
 object Baseline {
@@ -53,11 +52,17 @@ object Baseline {
                     ps.executeQuery().use { rs -> if (rs.next()) rs.getLong(1) else null }
                 }
                 if (rem == null) { c.rollback(); return HttpStatusCode.NotFound to JSON_NOT_FOUND }
+                // Same requestId already sold (a retry): answer as before without taking seats again.
+                // The show row is locked, so a concurrent retry of the same id waits here and then sees the row.
+                val dup = c.prepareStatement("SELECT 1 FROM reservations WHERE id=?").use { ps ->
+                    ps.setObject(1, req.requestId); ps.executeQuery().use { rs -> rs.next() }
+                }
+                if (dup) { c.rollback(); return HttpStatusCode.Created to """{"reservationId":"${req.requestId}","remaining":$rem,"replay":true}""" }
                 if (rem < req.qty) { c.rollback(); return HttpStatusCode.Conflict to JSON_SOLD_OUT }
                 c.prepareStatement("UPDATE shows SET remaining = remaining - ? WHERE id=?").use { ps ->
                     ps.setInt(1, req.qty); ps.setLong(2, req.showId); ps.executeUpdate()
                 }
-                val id = UUID.randomUUID()
+                val id = req.requestId
                 c.prepareStatement("INSERT INTO reservations(id, show_id, user_id, qty, created_at) VALUES (?,?,?,?,clock_timestamp())").use { ps ->
                     ps.setObject(1, id); ps.setLong(2, req.showId); ps.setLong(3, req.userId); ps.setInt(4, req.qty); ps.executeUpdate()
                 }

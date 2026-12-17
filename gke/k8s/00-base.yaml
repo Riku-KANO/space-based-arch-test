@@ -62,8 +62,16 @@ spec:
         - { name: data, mountPath: /var/lib/postgresql/data }
         - { name: init, mountPath: /docker-entrypoint-initdb.d }
       volumes:
-      - { name: data, emptyDir: {} }
+      - { name: data, persistentVolumeClaim: { claimName: pg-data } }
       - { name: init, configMap: { name: pg-init } }
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: pg-data, namespace: sba-bench }
+spec:   # a disk, so a restart of the PG pod keeps the data (emptyDir did not)
+  accessModes: [ReadWriteOnce]
+  storageClassName: standard-rwo   # GKE pd-balanced
+  resources: { requests: { storage: 20Gi } }
 ---
 apiVersion: v1
 kind: Service
@@ -87,13 +95,24 @@ spec:
       containers:
       - name: redpanda
         image: mirror.gcr.io/redpandadata/redpanda:v26.3.2
-        args: ["redpanda", "start", "--mode", "dev-container", "--smp", "1", "--memory", "1G", "--reserve-memory", "0M",
+        # no dev-container mode: it turns off fsync, so acks=all did not mean "on disk"
+        args: ["redpanda", "start", "--smp", "1", "--memory", "1G", "--reserve-memory", "0M",
                "--overprovisioned", "--default-log-level=warn",
                "--kafka-addr", "internal://0.0.0.0:9092",
                "--advertise-kafka-addr", "internal://redpanda.sba-bench.svc.cluster.local:9092"]
         ports: [{ containerPort: 9092 }, { containerPort: 9644 }]
         readinessProbe: { tcpSocket: { port: 9092 }, periodSeconds: 2 }
         resources: { requests: { cpu: "1", memory: 1536Mi }, limits: { cpu: "1", memory: 1536Mi } }
+        volumeMounts: [{ name: data, mountPath: /var/lib/redpanda/data }]
+      volumes: [{ name: data, persistentVolumeClaim: { claimName: redpanda-data } }]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: redpanda-data, namespace: sba-bench }
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: standard-rwo
+  resources: { requests: { storage: 20Gi } }
 ---
 apiVersion: v1
 kind: Service

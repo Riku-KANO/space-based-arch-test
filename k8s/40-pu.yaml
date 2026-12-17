@@ -17,7 +17,7 @@ spec:
   template:
     metadata: { labels: { app: pu } }
     spec:
-      terminationGracePeriodSeconds: 10
+      terminationGracePeriodSeconds: 60   # GRACEFUL shutdown hands partitions over (max wait 50s)
       containers:
       - name: pu
         image: eclipse-temurin:21-jre
@@ -27,6 +27,7 @@ spec:
         - { name: HZ_SERVICE_DNS, value: "pu-hz.sba-bench.svc.cluster.local" }
         - { name: DB_URL, value: "jdbc:postgresql://pg.sba-bench.svc.cluster.local:5432/sba_b" }
         - { name: KAFKA_BOOTSTRAP, value: "redpanda.sba-bench.svc.cluster.local:9092" }
+        - { name: HZ_MIN_CLUSTER, value: "0" }   # bench/run.py sets the majority for each cluster size
         - name: POD_NAME
           valueFrom: { fieldRef: { fieldPath: metadata.name } }
         - name: JAVA_OPTS
@@ -39,3 +40,10 @@ spec:
       volumes:
       - name: app
         hostPath: { path: /workspace/sba-ticket/app/build/install/sba-ticket, type: Directory }
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: pu, namespace: sba-bench }
+spec:
+  maxUnavailable: 1   # voluntary evictions one PU at a time, so a backup copy always survives
+  selector: { matchLabels: { app: pu } }

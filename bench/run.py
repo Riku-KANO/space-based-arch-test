@@ -4,7 +4,7 @@
 Usage: run.py <group> [<group> ...]   groups: calib s1lat s1scale s2 s3 s4 s5
 Each run writes results/<group>/<run-id>/result.json; finished runs are skipped (resumable).
 """
-import csv, glob, gzip, json, os, statistics, subprocess, sys, threading, time, urllib.request
+import csv, glob, gzip, json, os, statistics, subprocess, sys, threading, time, urllib.error, urllib.request, uuid
 
 ROOT = "/workspace/sba-ticket"
 RES = os.environ.get("RES_DIR", f"{ROOT}/results")
@@ -45,9 +45,29 @@ def pods(app):
             for p in out["items"]]
 
 # ---------------------------------------------------------------- topology
+A_POOL_TOTAL = int(os.environ.get("A_POOL_TOTAL", "32"))   # A: total DB connections stay the same at every size
+QUORUM = os.environ.get("QUORUM", "on")                     # B: "on" = split-brain protection with a majority (3+ members)
+
+def size_env(system, replicas):
+    if system == "A":
+        return {"DB_POOL": str(max(2, A_POOL_TOTAL // replicas))}
+    return {"HZ_MIN_CLUSTER": str(replicas // 2 + 1 if QUORUM == "on" and replicas >= 3 else 0)}
+
+def current_env(deploy, names):
+    out = json.loads(kubectl("get", f"deploy/{deploy}", "-o", "json"))
+    envs = {e["name"]: e.get("value") for e in out["spec"]["template"]["spec"]["containers"][0].get("env", [])}
+    return {k: envs.get(k) for k in names}
+
 def scale(system, replicas):
     other = "B" if system == "A" else "A"
     kubectl("scale", f"deploy/{DEPLOY[other]}", "--replicas=0")
+    want = size_env(system, replicas)
+    if current_env(DEPLOY[system], want) != want:
+        # change the env with no pods running, so a Hazelcast cluster never mixes two settings
+        log(f"  {DEPLOY[system]} env -> {want}")
+        kubectl("scale", f"deploy/{DEPLOY[system]}", "--replicas=0")
+        while pods(DEPLOY[system]): time.sleep(2)
+        kubectl("set", "env", f"deploy/{DEPLOY[system]}", *[f"{k}={v}" for k, v in want.items()])
     kubectl("scale", f"deploy/{DEPLOY[system]}", f"--replicas={replicas}")
     t0 = time.time()
     while True:
@@ -269,7 +289,12 @@ def consistency(system, d, w0):
     k6s = {"reqs": m("http_reqs", "count"), "rps": m("http_reqs", "rate"), "p50": dur["med"], "p95": dur["p(95)"], "p99": dur["p(99)"],
            "avg": dur["avg"], "max": dur["max"], "ok": m("res_ok", "count"), "sold_out": m("res_sold_out", "count"),
            "failed": m("res_failed", "count"), "client_ok_qty": m("reserved_qty", "count"), "ok_rps": m("res_ok", "rate")}
-    k6s["err_rate"] = k6s["failed"] / k6s["reqs"] if k6s["reqs"] else 0
+    k6s.update({"replay": m("res_replay", "count"), "retried": m("res_retried", "count"), "indeterminate": m("res_indeterminate", "count"),
+                "no_quorum": m("res_no_quorum", "count"), "dropped_iterations": m("dropped_iterations", "count")})
+    k6s["logical"] = k6s["ok"] + k6s["replay"] + k6s["sold_out"] + k6s["failed"]
+    # failed = gave up after retries (outcome unknown to the client); dropped = never sent (k6 could not keep the rate)
+    k6s["err_rate"] = (k6s["failed"] + k6s["dropped_iterations"]) / (k6s["logical"] + k6s["dropped_iterations"]) if k6s["logical"] else 0
+    k6s["steps"] = pooled_steps([json.load(open(f"{d}/k6_summary.json"))])
     db = DB[system]
     rows = psql(db, "SELECT s.id, s.capacity, s.remaining, COALESCE(SUM(r.qty),0), COUNT(r.id) FROM shows s LEFT JOIN reservations r ON r.show_id=s.id GROUP BY s.id ORDER BY s.id")
     shows = {}
@@ -289,6 +314,7 @@ def consistency(system, d, w0):
         live = [p for p in pods("pu") if p[3]]
         g = http("GET", f"http://{live[0][1]}:8080/admin/grid", timeout=30)
         grid = {int(a): b for a, b in g["stock"].items()}
+        out["grid_counters"] = g.get("counters")   # applied / seats / dedupHits / evictedEarly, replicated with the data
         out["grid_sold_qty"] = sum(shows[i]["cap"] - grid.get(i, shows[i]["cap"]) for i in shows)
         out["grid_negative"] = sum(1 for v in grid.values() if v < 0)
         out["grid_vs_db_qty"] = out["grid_sold_qty"] - db_sold   # >0: sold in grid but never persisted
@@ -296,15 +322,67 @@ def consistency(system, d, w0):
         w1 = writer_stats()
         out["duplicates"] = w1["duplicates"] - w0["duplicates"]
         out["writer_db_errors"] = w1["dbErrors"] - w0["dbErrors"]
+        out["kafka_events"] = w1["consumed"] - w0["consumed"]   # events that reached Kafka and were read (survives PU crashes)
         st = []
         for p in live:
             try: st.append(http("GET", f"http://{p[1]}:8080/admin/stats"))
             except Exception: pass
-        out["pump"] = {"sent": sum(s["pumpSent"] for s in st), "acked": sum(s["pumpAcked"] for s in st), "failed": sum(s["pumpFailed"] for s in st)}
+        out["pump"] = {k: sum(s.get(k, 0) for s in st) for k in ("pumpSent", "pumpAcked", "pumpFailed", "dupReplies", "indeterminate", "noQuorum", "unavailable")}
     out["lost_qty"] = k6s["client_ok_qty"] - db_sold        # >0: client was told OK but DB has no record; <0: DB has sales the client never saw as 201 ("ghost" sales, e.g. client timed out)
     out["ghost_qty"] = max(0, -out["lost_qty"]); out["lost_qty_pos"] = max(0, out["lost_qty"])
     out["sold_out_exact"] = all(v["sold_db"] == v["cap"] for v in shows.values()) if shows and max(v["cap"] for v in shows.values()) < 100000 else None
     return out
+
+def hist_pct(counts, b0, f, q):
+    """Percentile from a log-bucket histogram (upper edge of the bucket that holds the q-th request)."""
+    tot = sum(counts)
+    if not tot: return None
+    need, acc = q * tot, 0
+    for i, c in enumerate(counts):
+        acc += c
+        if acc >= need: return round(b0 * f ** i, 2)
+    return round(b0 * f ** (len(counts) - 1), 2)
+
+def pooled_steps(sums):
+    """Per-step latency of logical requests (retries included) from the k6 histogram counters (see load.js)."""
+    h = next((s.get("sba_hist") for s in sums if s.get("sba_hist")), None)
+    if not h: return []
+    out = []
+    for si, rate in enumerate(h["steps"]):
+        counts = [sum(s["metrics"].get(f"lat_s{si}_b{b}", {}).get("values", {}).get("count", 0) for s in sums) for b in range(h["nb"])]
+        sc = f"s{si}" if h.get("mode") == "steps" else "load"
+        dropped = sum(s["metrics"].get(f"dropped_iterations{{scenario:{sc}}}", {}).get("values", {}).get("count", 0) for s in sums)
+        out.append({"step": si, "rate": rate, "measured": sum(counts), "dropped": dropped,
+                    "p50": hist_pct(counts, h["b0"], h["f"], 0.50), "p99": hist_pct(counts, h["b0"], h["f"], 0.99),
+                    "p999": hist_pct(counts, h["b0"], h["f"], 0.999)})
+    return out
+
+# ---------------------------------------------------------------- quick correctness check (no k6)
+def post(url, body, timeout=10):
+    req = urllib.request.Request(url, method="POST", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r: return r.status, json.loads(r.read() or b"null")
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read() or b"null")
+
+def dedup_check(system):
+    """Same requestId sent 3 times (also to different pods): one row in the DB, seats taken once."""
+    scale(system, 3 if system == "B" else 2)
+    reset(system, "spike")
+    rid = str(uuid.uuid4())
+    body = {"requestId": rid, "showId": 1, "userId": 7, "qty": 2}
+    live = [p for p in pods(DEPLOY[system]) if p[3]]
+    targets = [URL[system]] + [f"http://{p[1]}:8080" for p in live[:2]]
+    answers = [post(t + "/reservations", body) for t in targets]
+    if system == "B": wait_writer_idle(timeout=60)
+    rows = int(psql(DB[system], f"SELECT COUNT(*) FROM reservations WHERE id='{rid}'"))
+    if system == "B":
+        left = http("GET", f"http://{live[0][1]}:8080/admin/grid", timeout=30)["stock"]["1"]
+    else:
+        left = int(psql(DB[system], "SELECT remaining FROM shows WHERE id=1"))
+    ok = rows == 1 and left == 2998 and all(a[0] == 201 for a in answers) and sum(1 for a in answers if (a[1] or {}).get("replay")) == 2
+    log(f"  dedup {system}: answers={[a[0] for a in answers]} replays={sum(1 for a in answers if (a[1] or {}).get('replay'))} db_rows={rows} remaining={left} -> {'OK' if ok else 'NG'}")
+    return ok
 
 def lag_stats(d, t0):
     rows = psql("sba_b", f"""SELECT floor(extract(epoch from created_at) - {t0:.3f})::int AS s, COUNT(*),
@@ -372,6 +450,18 @@ def plan(group):
                 runs.append(dict(rid=f"{sysm}-r2-dbstop-rate{rate}-rep{rep}", system=sysm, replicas=2, profile="uniform", timeline_csv=True,
                                  k6env={"MODE": "rate", "RATE": rate, "DURATION": "90s"},
                                  fault=[(20, db_stop), (50, db_start)]))
+    if group == "verify":   # correctness after the fixes: kill -9 one of 3 PUs under load (needs sudo, like s4)
+        rate = os.environ.get("VERIFY_RATE", "1000")
+        for sysm in "BA":
+            n = 3 if sysm == "B" else 2
+            runs.append(dict(rid=f"{sysm}-r{n}-kill-rate{rate}", system=sysm, replicas=n, profile="spike", timeline_csv=True,
+                             k6env={"MODE": "rate", "RATE": rate, "DURATION": "40s", "SHOWS": "10"},
+                             fault=[(15, lambda ev, t0, s=sysm: kill_one(s, ev, t0))], after="delete_killed"))
+    if group == "steps":    # open model: fixed arrival rate per step, latency pooled from the k6 histogram
+        for sysm in "AB":
+            for rep in range(1, REPS + 1):
+                runs.append(dict(rid=f"{sysm}-r2-steps-rep{rep}", system=sysm, replicas=2, profile="uniform",
+                                 k6env={"MODE": "steps", "STEPS": os.environ.get("STEPS", "500,1000,2000,3000"), "STEP_DUR": "40s", "WARM_S": "10"}))
     flt = os.environ.get("RID_FILTER")
     if flt:
         import re as _re
@@ -379,6 +469,9 @@ def plan(group):
     return runs
 
 def main():
+    if sys.argv[1:] == ["dedup"]:
+        ok = all([dedup_check("A"), dedup_check("B")])
+        sys.exit(0 if ok else 1)
     for group in sys.argv[1:]:
         for r in plan(group):
             after = r.pop("after", None)

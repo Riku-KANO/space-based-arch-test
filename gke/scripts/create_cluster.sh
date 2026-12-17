@@ -13,7 +13,7 @@ date '+%F %T %Z cluster created'
 gcloud container node-pools create pu --cluster sba-gke --zone $Z --machine-type c2d-highcpu-2 --num-nodes 16 --spot \
   --disk-type pd-standard --disk-size 30 --max-pods-per-node 16 --node-labels role=pu --quiet
 date '+%F %T %Z pu pool'
-gcloud container node-pools create load --cluster sba-gke --zone $Z --machine-type c2d-highcpu-8 --num-nodes 4 --spot \
+gcloud container node-pools create load --cluster sba-gke --zone $Z --machine-type c2d-highcpu-4 --num-nodes 4 --spot \
   --disk-type pd-balanced --disk-size 30 --max-pods-per-node 16 --node-labels role=load --quiet
 date '+%F %T %Z load pool'
 gcloud container node-pools create mon --cluster sba-gke --zone $Z --machine-type c2d-standard-4 --num-nodes 1 --spot \

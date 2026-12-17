@@ -11,7 +11,8 @@ spec:
       containers:
       - name: redpanda
         image: docker.redpanda.com/redpandadata/redpanda:latest
-        args: ["redpanda", "start", "--mode", "dev-container", "--smp", "1", "--memory", "1G", "--reserve-memory", "0M",
+        # no dev-container mode: it turns off fsync, so acks=all did not mean "on disk"
+        args: ["redpanda", "start", "--smp", "1", "--memory", "1G", "--reserve-memory", "0M",
                "--overprovisioned", "--default-log-level=warn",
                "--kafka-addr", "internal://0.0.0.0:9092",
                "--advertise-kafka-addr", "internal://redpanda.sba-bench.svc.cluster.local:9092"]
