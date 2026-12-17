@@ -44,7 +44,7 @@ def agg(runs):
 S = {k: agg(load(k)) for k in ("scaleB", "hotB", "scaleA", "hotA", "shows1000")}
 f1 = lambda x, d=0: "-" if x is None else f"{x:,.{d}f}"
 lines = ["# GKE 追試 集計（自動生成: scripts/analyze_gke.py）", "",
-         "rps は k6 の http_reqs/s 合計（k6 2台）。p50 は k6 インスタンスの中央値の平均、p99 は各インスタンスの最大。CPU は cadvisor カウンタの区間平均（コア）。", ""]
+         "rps は k6 の http_reqs/s 合計（k6 2台）。p50・p99 は全 k6 インスタンスのヒストグラムを足し合わせて求める（旧形式の結果では p50 は中央値の平均、p99 は各インスタンスの最大）。CPU は cadvisor カウンタの区間平均（コア）。", ""]
 for k, title in (("scaleB", "B（SBA）一様負荷"), ("hotB", "B 人気公演 90%"), ("scaleA", "A（PostgreSQL 行ロック）一様負荷"), ("hotA", "A 人気公演 90%"), ("shows1000", "B 公演数 1000（一様）")):
     if not S[k]: continue
     lines += [f"## {title}", "", "| 台数 | 回数 | rps（中央値） | rps 範囲 | p50 ms | p99 ms | エラー率 | PU/API CPU 平均 | 最大 | 抑制 s/s | router 最大 | k6 最大 | PG | Redpanda | writer | 反映待ち s | DB lag p99 ms |",

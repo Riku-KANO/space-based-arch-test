@@ -16,6 +16,9 @@ dependencies {
     implementation("ch.qos.logback:logback-classic:1.6.8")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.23.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
+    testImplementation(kotlin("test"))
 }
+
+tasks.test { useJUnitPlatform(); testLogging { events("passed", "failed"); showStandardStreams = false } }
 
 application { mainClass.set("sba.CommonKt") }

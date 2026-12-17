@@ -70,9 +70,29 @@ def psql(db, sql, check=True):
     return kubectl("exec", "deploy/pg", "--", "psql", "-U", "bench", "-At", "-q", "-d", db, "-c", sql, check=check, timeout=300).strip()
 
 # ---------------------------------------------------------------- topology
+A_POOL_TOTAL = int(os.environ.get("A_POOL_TOTAL", "32"))   # A: total DB connections stay the same at every size
+QUORUM = os.environ.get("QUORUM", "on")                     # B: "on" = split-brain protection with a majority, "off" = none
+
+def size_env(system, replicas):
+    if system == "A":
+        return {"DB_POOL": str(max(2, A_POOL_TOTAL // replicas))}
+    return {"HZ_MIN_CLUSTER": str(replicas // 2 + 1 if QUORUM == "on" and replicas >= 3 else 0)}
+
+def current_env(deploy, names):
+    out = json.loads(kubectl("get", f"deploy/{deploy}", "-o", "json"))
+    envs = {e["name"]: e.get("value") for e in out["spec"]["template"]["spec"]["containers"][0].get("env", [])}
+    return {k: envs.get(k) for k in names}
+
 def scale(system, replicas):
     other = "B" if system == "A" else "A"
     kubectl("scale", f"deploy/{DEPLOY[other]}", "--replicas=0")
+    want = size_env(system, replicas)
+    if current_env(DEPLOY[system], want) != want:
+        # change the env with no pods running, so a Hazelcast cluster never mixes two settings
+        log(f"  {DEPLOY[system]} env -> {want}")
+        kubectl("scale", f"deploy/{DEPLOY[system]}", "--replicas=0")
+        while pods(DEPLOY[system]): time.sleep(2)
+        kubectl("set", "env", f"deploy/{DEPLOY[system]}", *[f"{k}={v}" for k, v in want.items()])
     kubectl("scale", f"deploy/{DEPLOY[system]}", f"--replicas={replicas}")
     t0 = time.time()
     while True:
@@ -180,9 +200,12 @@ def split_env(k6env, n):
     e = dict(k6env)
     if "VUS" in e: e["VUS"] = str(math.ceil(int(e["VUS"]) / n))
     if "RATE" in e: e["RATE"] = str(math.ceil(int(e["RATE"]) / n))
+    if "STEPS" in e: e["STEPS"] = ",".join(str(math.ceil(int(x) / n)) for x in e["STEPS"].split(","))
     return e
 
 def _dur_s(k6env):
+    if k6env.get("MODE") == "steps":
+        return len(k6env["STEPS"].split(",")) * (float(str(k6env.get("STEP_DUR", "60s")).rstrip("s")) + 10)
     try: return float(str(k6env.get("DURATION", "60s")).rstrip("s"))
     except Exception: return 300.0
 
@@ -254,6 +277,30 @@ def k6_collect(procs, d, timeline=False):
     if not sums: raise RuntimeError("no k6 summary could be fetched")
     return sums
 
+def hist_pct(counts, b0, f, q):
+    """Percentile from a log-bucket histogram (upper edge of the bucket that holds the q-th request)."""
+    tot = sum(counts)
+    if not tot: return None
+    need, acc = q * tot, 0
+    for i, c in enumerate(counts):
+        acc += c
+        if acc >= need: return round(b0 * f ** i, 2)
+    return round(b0 * f ** (len(counts) - 1), 2)
+
+def pooled_steps(sums):
+    """Add the per-step latency histograms of all k6 instances; percentiles of the pooled requests."""
+    h = next((s.get("sba_hist") for s in sums if s.get("sba_hist")), None)
+    if not h: return []
+    out = []
+    for si, rate in enumerate(h["steps"]):
+        counts = [sum(s["metrics"].get(f"lat_s{si}_b{b}", {}).get("values", {}).get("count", 0) for s in sums) for b in range(h["nb"])]
+        sc = f"s{si}" if h.get("mode") == "steps" else "load"
+        dropped = sum(s["metrics"].get(f"dropped_iterations{{scenario:{sc}}}", {}).get("values", {}).get("count", 0) for s in sums)
+        out.append({"step": si, "rate_per_instance": rate, "instances": len(sums), "measured": sum(counts), "dropped": dropped,
+                    "p50": hist_pct(counts, h["b0"], h["f"], 0.50), "p99": hist_pct(counts, h["b0"], h["f"], 0.99),
+                    "p999": hist_pct(counts, h["b0"], h["f"], 0.999)})
+    return out
+
 def agg_k6(sums):
     def m(k, name, key, default=0): return k.get(name, {}).get("values", {}).get(key, default)
     ks = [s["metrics"] for s in sums]
@@ -267,8 +314,18 @@ def agg_k6(sums):
            "ok": sum(m(k, "res_ok", "count") for k in ks), "sold_out": sum(m(k, "res_sold_out", "count") for k in ks),
            "failed": sum(m(k, "res_failed", "count") for k in ks), "client_ok_qty": sum(m(k, "reserved_qty", "count") for k in ks),
            "ok_rps": sum(m(k, "res_ok", "rate") for k in ks),
-           "per_instance_rps": [round(m(k, "http_reqs", "rate"), 1) for k in ks]}
-    out["err_rate"] = out["failed"] / out["reqs"] if out["reqs"] else 0
+           "per_instance_rps": [round(m(k, "http_reqs", "rate"), 1) for k in ks],
+           "replay": sum(m(k, "res_replay", "count") for k in ks), "retried": sum(m(k, "res_retried", "count") for k in ks),
+           "indeterminate": sum(m(k, "res_indeterminate", "count") for k in ks), "no_quorum": sum(m(k, "res_no_quorum", "count") for k in ks),
+           "dropped_iterations": sum(m(k, "dropped_iterations", "count") for k in ks)}
+    out["logical"] = out["ok"] + out["replay"] + out["sold_out"] + out["failed"]
+    # failed = gave up after retries (outcome unknown to the client); dropped = never sent (k6 could not keep the rate)
+    out["err_rate"] = (out["failed"] + out["dropped_iterations"]) / (out["logical"] + out["dropped_iterations"]) if out["logical"] else 0
+    out["steps"] = pooled_steps(sums)
+    # kept for comparison with the earlier report only: max over instances is NOT a pooled p99
+    out["p99_max_of_instances"] = out["p99"]
+    if out["steps"] and out["steps"][0]["p99"] is not None and len(out["steps"]) == 1:
+        out["p99"] = out["steps"][0]["p99"]; out["p50"] = out["steps"][0]["p50"]
     return out
 
 # ---------------------------------------------------------------- faults
@@ -324,7 +381,7 @@ def node_crash(info):
 def partition(hold):
     def f(events, t0):
         live = sorted(p for p in pods("pu") if p[3])
-        half = len(live) // 2
+        half = int(os.environ.get("PART_MINORITY", len(live) // 2))   # e.g. 1 for a 1 | 3 split of 4 members
         g1, g2 = live[:half], live[half:]
         for mine, other in ((g1, g2), (g2, g1)):
             rules = "; ".join(f"iptables -I INPUT -s {o[1]} -j DROP; iptables -I OUTPUT -d {o[1]} -j DROP" for o in other)
@@ -464,13 +521,16 @@ def consistency(system, d, w0, k6s):
             out["grid_missing_keys"] = sum(1 for i in shows if i not in grid)
             out["grid_negative"] = sum(1 for v in grid.values() if v < 0)
             out["grid_vs_db_qty"] = out["grid_sold_qty"] - db_sold
+            out["grid_counters"] = g.get("counters")   # applied / seats / dedupHits / evictedEarly, replicated with the data
         except Exception as e:
             out["grid_error"] = repr(e)[:200]
         w1 = writer_stats()
         out["duplicates"] = w1["duplicates"] - w0["duplicates"]
         out["writer_db_errors"] = w1["dbErrors"] - w0["dbErrors"]
+        out["kafka_events"] = w1["consumed"] - w0["consumed"]   # events that reached Kafka and were read (survives PU crashes)
         st = [s for s in http_multi([f"http://{p[1]}:8080/admin/stats" for p in live]) if isinstance(s, dict)]
-        out["pump"] = {"sent": sum(s["pumpSent"] for s in st), "acked": sum(s["pumpAcked"] for s in st), "failed": sum(s["pumpFailed"] for s in st)}
+        out["pump"] = {k: sum(s.get(k, 0) for s in st) for k in ("pumpSent", "pumpAcked", "pumpFailed", "dupReplies", "indeterminate", "noQuorum", "unavailable")}
+        out["pump_note"] = "per-PU counters reset on restart; use kafka_events for totals"
     out["lost_qty"] = k6s["client_ok_qty"] - db_sold
     out["ghost_qty"] = max(0, -out["lost_qty"]); out["lost_qty_pos"] = max(0, out["lost_qty"])
     return out
@@ -532,6 +592,13 @@ def plan(group):
         for rep in range(1, REPS + 1):
             runs.append(dict(rid=f"B-r4-partition{hold}s-rate{rate}-rep{rep}", system="B", replicas=4, profile="part", timeline_csv=True, n_inst=1,
                              k6env={"MODE": "rate", "RATE": rate, "DURATION": "150s", "SHOWS": "10"}, fault=[(10, partition(hold))], probe=True))
+    if group in ("stepsA", "stepsB"):   # open model: fixed arrival rate per step, pooled percentiles
+        s = group[-1]
+        steps = os.environ.get("STEPS", "2000,4000,8000,12000,16000")
+        for rep_ in range(1, REPS + 1):
+            for n in ilist("NSTEP_" + s, "4,8,16"):
+                runs.append(dict(rid=f"{s}-r{n}-steps-rep{rep_}", system=s, replicas=n, profile="uniform",
+                                 k6env={"MODE": "steps", "STEPS": steps, "STEP_DUR": os.environ.get("STEP_DUR", "60s"), "WARM_S": "10"}))
     if group == "showcase":   # monitoring on (k6 remote write) for Grafana screenshots; NOT official numbers
         for s, ns_ in (("B", (2, 4, 8, 16)), ("A", (2, 8))):
             for n in ns_:
@@ -543,8 +610,9 @@ def plan(group):
         runs = [r for r in runs if _re.search(flt, r["rid"])]
     return runs
 
+# Failure detection (heartbeat 1s, no-heartbeat 10s, merge 10s) is now the PU default for every test (Pu.hzConfig),
+# so crash and partition runs use the same settings. The partition variant only adds the iptables sidecar.
 PART_PATCH = {"spec": {"template": {"spec": {"containers": [
-    {"name": "pu", "env": [{"name": "JAVA_OPTS", "value": "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms512m -Xmx512m -Dsba.pod=$(POD_NAME) -Dhazelcast.heartbeat.interval.seconds=1 -Dhazelcast.max.no.heartbeat.seconds=10 -Dhazelcast.merge.first.run.delay.seconds=10 -Dhazelcast.merge.next.run.delay.seconds=10"}]},
     {"name": "net", "image": "mirror.gcr.io/nicolaka/netshoot:latest", "command": ["sleep", "infinity"],
      "securityContext": {"capabilities": {"add": ["NET_ADMIN"]}}, "resources": {"requests": {"cpu": "10m", "memory": "32Mi"}}}]}}}}
 
