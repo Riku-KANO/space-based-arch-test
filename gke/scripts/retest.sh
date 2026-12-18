@@ -9,7 +9,8 @@ export PATH=$GCLOUD_BIN:$PATH
 export PROJECT=${PROJECT:-space-based-arch-test} ZONE=${ZONE:-asia-northeast1-b} CLUSTER=${CLUSTER:-sba-gke}
 export RES_DIR=${RES_DIR:-$ROOT/gke/results_retest}
 PY=${PY:-python3}; R="$PY $HERE/run_gke.py"; S="$PY $HERE/retest_summary.py"
-USD_PER_H=0.582; JPY=161.87; TIMER_H=${TIMER_H:-6.5}
+# $0.582/h all Spot; on-demand load pool adds 4 x ($0.193 - $0.0292) (Tokyo on-demand price estimated, not read from the price list)
+USD_PER_H=${USD_PER_H:-1.237}; JPY=161.87; TIMER_H=${TIMER_H:-6.5}
 mkdir -p "$RES_DIR" "$ROOT/gke/timer"
 
 # 6 arrival-rate steps from 0.6x to 1.5x of the previous median rps (gke/results/summary.md), rounded to 100 req/s
@@ -85,7 +86,7 @@ summary() { $S table "$RES_DIR" | tee "$RES_DIR/summary.md"; }
 cost() {
   local t0=$(gcloud container clusters describe $CLUSTER --project $PROJECT --zone $ZONE --format='value(createTime)' 2>/dev/null)
   [ -z "$t0" ] && { echo "cluster $CLUSTER not found"; return; }
-  $PY -c "import sys,datetime as d;t=d.datetime.fromisoformat(sys.argv[1].replace('Z','+00:00'));h=(d.datetime.now(d.timezone.utc)-t).total_seconds()/3600;u=h*$USD_PER_H;print(f'cluster age {h:.2f} h -> estimate \${u:.2f} = JPY {u*$JPY:.0f} (x1.5: JPY {u*$JPY*1.5:.0f}); remaining budget about JPY 2,550')" "$t0"
+  $PY -c "import sys,datetime as d;t=d.datetime.fromisoformat(sys.argv[1].replace('Z','+00:00'));h=(d.datetime.now(d.timezone.utc)-t).total_seconds()/3600;u=h*$USD_PER_H;print(f'cluster age {h:.2f} h -> estimate \${u:.2f} = JPY {u*$JPY:.0f} (x1.5: JPY {u*$JPY*1.5:.0f}); December cap JPY 5,000, check the billing page for the actual spend')" "$t0"
 }
 
 delete() {
