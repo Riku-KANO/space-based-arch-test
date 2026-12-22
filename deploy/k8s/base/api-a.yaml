@@ -1,0 +1,34 @@
+# System A: stateless API; every order locks a row in PostgreSQL.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: api-a }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: api-a } }
+  template:
+    metadata: { labels: { app: api-a } }
+    spec:
+      terminationGracePeriodSeconds: 10
+      containers:
+      - name: api
+        image: sba-ticket
+        command: ["/app/bin/sba-ticket"]
+        env:
+        - { name: ROLE, value: baseline }
+        - { name: DB_POOL, value: "16" }
+        - { name: DB_URL, value: "jdbc:postgresql://pg:5432/sba_a" }
+        - name: POD_NAME
+          valueFrom: { fieldRef: { fieldPath: metadata.name } }
+        - name: JAVA_OPTS
+          value: "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms512m -Xmx512m -Dsba.pod=$(POD_NAME)"
+        ports: [{ containerPort: 8080 }]
+        readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 1, failureThreshold: 1 }
+        resources: { requests: { cpu: 500m, memory: 1Gi }, limits: { cpu: "1", memory: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: api-a-web }
+spec:
+  clusterIP: None   # the router resolves this name to the pod IPs
+  selector: { app: api-a }
+  ports: [{ name: http, port: 8080, targetPort: 8080 }]

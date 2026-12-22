@@ -1,0 +1,34 @@
+# System B: data writer (Kafka -> PostgreSQL).
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: writer }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: writer } }
+  template:
+    metadata: { labels: { app: writer } }
+    spec:
+      containers:
+      - name: writer
+        image: sba-ticket
+        command: ["/app/bin/sba-ticket"]
+        env:
+        - { name: ROLE, value: writer }
+        - { name: DB_URL, value: "jdbc:postgresql://pg:5432/sba_b" }
+        - { name: KAFKA_BOOTSTRAP, value: "redpanda.sba-bench.svc.cluster.local:9092" }
+        - name: POD_NAME
+          valueFrom: { fieldRef: { fieldPath: metadata.name } }
+        - name: JAVA_OPTS
+          value: "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms256m -Xmx256m -Dsba.pod=$(POD_NAME)"
+        ports: [{ containerPort: 8081 }]
+        readinessProbe: { httpGet: { path: /health, port: 8081 }, periodSeconds: 2 }
+        # /health fails when the consumer has not polled for a minute. It stays OK while only the database is down.
+        livenessProbe: { httpGet: { path: /health, port: 8081 }, periodSeconds: 10, failureThreshold: 3, initialDelaySeconds: 60 }
+        resources: { requests: { cpu: 500m, memory: 512Mi }, limits: { cpu: "1", memory: 512Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: writer }
+spec:
+  selector: { app: writer }
+  ports: [{ port: 8081, targetPort: 8081 }]

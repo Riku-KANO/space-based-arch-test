@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: any }
+spec:
+  template:
+    spec:
+      initContainers:
+      - name: fetch-app
+        image: busybox:1.37
+        command: ["sh", "-c", "until wget -q -O /tmp/a.tgz http://artifact.sba-bench.svc.cluster.local/sba-ticket.tgz; do sleep 2; done; tar xzf /tmp/a.tgz -C /app"]
+        volumeMounts: [{ name: app, mountPath: /app }]
+      volumes: [{ name: app, emptyDir: {} }]

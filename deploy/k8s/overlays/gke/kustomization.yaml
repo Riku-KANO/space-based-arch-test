@@ -1,0 +1,64 @@
+# The cluster of the GKE report (deploy/gke/create_cluster.sh): node pools data, pu and load, all Spot VMs.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../../base, artifact.yaml]
+components: [../../components/k6]
+images:   # mirror.gcr.io: the nodes are private and have no way to Docker Hub
+  - { name: sba-ticket, newName: mirror.gcr.io/library/eclipse-temurin, newTag: 21-jre }
+  - { name: postgres, newName: mirror.gcr.io/library/postgres }
+  - { name: redpandadata/redpanda, newName: mirror.gcr.io/redpandadata/redpanda }
+  - { name: haproxy, newName: mirror.gcr.io/library/haproxy }
+  - { name: grafana/k6, newName: mirror.gcr.io/grafana/k6 }
+  - { name: nginx, newName: mirror.gcr.io/library/nginx }
+  - { name: busybox, newName: mirror.gcr.io/library/busybox }
+patches:
+  # ---- the app
+  - { path: fetch-app.yaml, target: { kind: Deployment, name: api-a|pu|writer } }
+  - target: { kind: Deployment, name: api-a|pu|writer }
+    patch: '- { op: add, path: /spec/template/spec/containers/0/volumeMounts, value: [{ name: app, mountPath: /app, readOnly: true }] }'
+  # ---- placement
+  - target: { kind: Deployment }
+    patch: '- { op: add, path: /spec/template/spec/tolerations, value: [{ key: cloud.google.com/gke-spot, operator: Exists }] }'
+  - target: { kind: Deployment, name: pg|redpanda|writer|artifact }
+    patch: '- { op: add, path: /spec/template/spec/nodeSelector, value: { role: data } }'
+  - target: { kind: Deployment, name: api-a|pu }
+    patch: '- { op: add, path: /spec/template/spec/nodeSelector, value: { role: pu } }'
+  - target: { kind: Deployment, name: router|k6 }
+    patch: '- { op: add, path: /spec/template/spec/nodeSelector, value: { role: load } }'
+  - { path: one-per-node.yaml, target: { kind: Deployment, name: api-a|pu|router|k6 } }
+  # ---- size. A and B get the same; check the allocatable CPU of the nodes (kubectl describe node) before a run.
+  - target: { kind: Deployment, name: api-a|pu }
+    patch: '- { op: replace, path: /spec/template/spec/containers/0/resources, value: { requests: { cpu: 1500m, memory: 1536Mi }, limits: { cpu: 1500m, memory: 1536Mi } } }'
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: pu, namespace: sba-bench }
+      spec: { template: { spec: { containers: [{ name: pu, env: [{ name: JAVA_OPTS, value: "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms1g -Xmx1g -Dsba.pod=$(POD_NAME)" }] }] } } }
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: api-a, namespace: sba-bench }
+      spec: { template: { spec: { containers: [{ name: api, env: [{ name: JAVA_OPTS, value: "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms1g -Xmx1g -Dsba.pod=$(POD_NAME)" }] }] } } }
+  - target: { kind: Deployment, name: writer }
+    patch: '- { op: replace, path: /spec/template/spec/containers/0/resources/requests/cpu, value: "1" }'
+  - target: { kind: Deployment, name: pg }
+    patch: '- { op: replace, path: /spec/template/spec/containers/0/resources, value: { requests: { cpu: "2", memory: 2Gi }, limits: { cpu: "2", memory: 2Gi } } }'
+  - target: { kind: PersistentVolumeClaim }
+    patch: |
+      - { op: add, path: /spec/storageClassName, value: standard-rwo }   # pd-balanced
+      - { op: replace, path: /spec/resources/requests/storage, value: 20Gi }
+  - target: { kind: Deployment, name: router|k6 }
+    patch: '- { op: replace, path: /spec/replicas, value: 2 }'
+  - target: { kind: Deployment, name: k6 }
+    patch: '- { op: replace, path: /spec/template/spec/containers/0/resources, value: { requests: { cpu: "3", memory: 2Gi }, limits: { cpu: "4", memory: 5Gi } } }'
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: router, namespace: sba-bench }
+      spec:
+        template:
+          spec:
+            containers:
+            - name: haproxy
+              env: [{ name: ROUTER_THREADS, value: "4" }, { name: ROUTER_MAXCONN, value: "40000" }]
+              resources: { requests: { cpu: "3", memory: 512Mi }, limits: { cpu: "4", memory: 1Gi } }

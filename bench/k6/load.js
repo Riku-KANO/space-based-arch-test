@@ -1,4 +1,4 @@
-// k6 load script shared by system A and B. Parameters come from env vars (see README).
+// k6 load script for both systems. Parameters come from env vars; bench/sbabench/plans.py has the ones that were used.
 //
 // Each logical reservation has a requestId (UUID). On a timeout, connection error or 503 the same
 // requestId is sent again (up to RETRIES times), so the server can tell a retry from a new order.
@@ -86,6 +86,7 @@ export const options = {
   systemTags: ['status', 'error_code', 'scenario'],
 };
 
+const FINAL = [201, 400, 404, 409, 422];   // sending the same order again would not change these answers
 http.setResponseCallback(http.expectedStatuses(201, 409));
 const params = { headers: { 'Content-Type': 'application/json' }, timeout: TIMEOUT, responseType: 'text' };
 
@@ -112,7 +113,7 @@ export default function () {
   for (let attempt = 0; attempt <= RETRIES; attempt++) {
     if (attempt > 0) resRetried.add(1);
     res = http.post(BASE + '/reservations', body, params);
-    if (res.status === 201 || res.status === 409 || res.status === 404 || res.status === 400) break;
+    if (FINAL.includes(res.status)) break;
     if (res.status === 503 && res.body) {
       if (res.body.indexOf('indeterminate') >= 0) resIndeterminate.add(1);
       else if (res.body.indexOf('no_quorum') >= 0) resNoQuorum.add(1);

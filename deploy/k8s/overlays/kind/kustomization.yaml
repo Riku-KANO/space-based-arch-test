@@ -1,0 +1,34 @@
+# A throwaway cluster on one laptop, to try out the manifests and bench/run.py. Too small to measure anything.
+# deploy.sh loads the image sba-ticket:dev (built from app/Dockerfile) into the cluster.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../../base]
+components: [../../components/k6]
+images:
+  - { name: sba-ticket, newName: sba-ticket, newTag: dev }
+patches:
+  - target: { kind: Deployment, name: api-a|pu }
+    patch: '- { op: replace, path: /spec/template/spec/containers/0/resources, value: { requests: { cpu: 100m, memory: 320Mi }, limits: { memory: 512Mi } } }'
+  - target: { kind: Deployment, name: writer|router }
+    patch: '- { op: replace, path: /spec/template/spec/containers/0/resources, value: { requests: { cpu: 50m, memory: 128Mi }, limits: { memory: 256Mi } } }'
+  - target: { kind: Deployment, name: pg }
+    patch: '- { op: replace, path: /spec/template/spec/containers/0/resources, value: { requests: { cpu: 100m, memory: 256Mi }, limits: { memory: 512Mi } } }'
+  - target: { kind: Deployment, name: redpanda }
+    patch: |
+      - { op: replace, path: /spec/template/spec/containers/0/resources, value: { requests: { cpu: 100m, memory: 512Mi }, limits: { memory: 700Mi } } }
+      - { op: replace, path: /spec/template/spec/containers/0/args/5, value: 512M }
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: pu, namespace: sba-bench }
+      spec: { template: { spec: { containers: [{ name: pu, env: [{ name: JAVA_OPTS, value: "-XX:ActiveProcessorCount=2 -Xmx160m -Dsba.pod=$(POD_NAME)" }] }] } } }
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: api-a, namespace: sba-bench }
+      spec: { template: { spec: { containers: [{ name: api, env: [{ name: JAVA_OPTS, value: "-XX:ActiveProcessorCount=2 -Xmx128m -Dsba.pod=$(POD_NAME)" }] }] } } }
+  - patch: |
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata: { name: writer, namespace: sba-bench }
+      spec: { template: { spec: { containers: [{ name: writer, env: [{ name: JAVA_OPTS, value: "-XX:ActiveProcessorCount=2 -Xmx96m -Dsba.pod=$(POD_NAME)" }] }] } } }

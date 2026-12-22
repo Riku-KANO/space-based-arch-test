@@ -1,0 +1,29 @@
+# The single k3s host of the local report. The app is not an image: the pods mount app/build/install/sba-ticket of the host.
+# deploy.sh replaces /SBA_REPO with the path of this repository.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources: [../../base]
+images:
+  - { name: sba-ticket, newName: eclipse-temurin, newTag: 21-jre }
+patches:
+  - target: { kind: Deployment, name: api-a|pu|writer }
+    patch: |
+      - { op: add, path: /spec/template/spec/volumes, value: [{ name: app, hostPath: { path: /SBA_REPO/app/build/install/sba-ticket, type: Directory } }] }
+      - { op: add, path: /spec/template/spec/containers/0/volumeMounts, value: [{ name: app, mountPath: /app, readOnly: true }] }
+  - target: { kind: PersistentVolumeClaim }
+    patch: '- { op: add, path: /spec/storageClassName, value: local-path }'
+  # bench/run.py runs on the host and reaches everything through these ports.
+  - target: { kind: Service, name: pg }
+    patch: |
+      - { op: add, path: /spec/type, value: NodePort }
+      - { op: add, path: /spec/ports/0/nodePort, value: 30432 }
+  - target: { kind: Service, name: writer }
+    patch: |
+      - { op: add, path: /spec/type, value: NodePort }
+      - { op: add, path: /spec/ports/0/nodePort, value: 30082 }
+  - target: { kind: Service, name: router }
+    patch: |
+      - { op: add, path: /spec/type, value: NodePort }
+      - { op: add, path: /spec/ports/0/nodePort, value: 30081 }
+      - { op: add, path: /spec/ports/1/nodePort, value: 30080 }
+      - { op: add, path: /spec/ports/2/nodePort, value: 30404 }

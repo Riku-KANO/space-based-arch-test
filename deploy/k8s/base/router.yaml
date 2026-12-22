@@ -1,0 +1,32 @@
+# HAProxy in front of A and B. haproxy.cfg says why it is not a plain Service.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: router }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: router } }
+  template:
+    metadata: { labels: { app: router } }
+    spec:
+      containers:
+      - name: haproxy
+        image: haproxy:3.4.9
+        env:
+        - { name: ROUTER_THREADS, value: "2" }
+        - { name: ROUTER_MAXCONN, value: "20000" }
+        - { name: PU_ADDR, value: "pu-web.sba-bench.svc.cluster.local:8080" }
+        - { name: API_A_ADDR, value: "api-a-web.sba-bench.svc.cluster.local:8080" }
+        ports: [{ containerPort: 8080 }, { containerPort: 8081 }, { containerPort: 8404 }, { containerPort: 8405 }]
+        resources: { requests: { cpu: "1", memory: 256Mi }, limits: { cpu: "2", memory: 512Mi } }
+        volumeMounts: [{ name: cfg, mountPath: /usr/local/etc/haproxy }]
+      volumes: [{ name: cfg, configMap: { name: router-cfg } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: router }
+spec:
+  selector: { app: router }
+  ports:
+  - { name: b, port: 8080, targetPort: 8080 }
+  - { name: a, port: 8081, targetPort: 8081 }
+  - { name: stats, port: 8404, targetPort: 8404 }

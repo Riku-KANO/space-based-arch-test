@@ -1,0 +1,22 @@
+# Artifact server: deploy.sh copies the app into it, and the pods fetch it from there (no image registry needed).
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: artifact, namespace: sba-bench }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: artifact } }
+  template:
+    metadata: { labels: { app: artifact } }
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.29-alpine
+        ports: [{ containerPort: 80 }]
+        resources: { requests: { cpu: 50m, memory: 64Mi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: artifact, namespace: sba-bench }
+spec:
+  selector: { app: artifact }
+  ports: [{ port: 80, targetPort: 80 }]

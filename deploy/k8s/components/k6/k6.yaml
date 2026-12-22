@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: k6, namespace: sba-bench }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: k6 } }
+  template:
+    metadata: { labels: { app: k6 } }
+    spec:
+      containers:
+      - name: k6
+        image: grafana/k6:2.4.0
+        command: ["sleep", "infinity"]
+        resources: { requests: { cpu: 100m, memory: 128Mi } }
+        volumeMounts: [{ name: scripts, mountPath: /scripts }]
+      volumes: [{ name: scripts, configMap: { name: k6-scripts } }]

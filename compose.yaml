@@ -1,0 +1,87 @@
+# Both systems on one machine, for reading, trying out and `make verify`. Not for measurements: everything shares one CPU
+# budget and the heaps are small. Measurements run on Kubernetes (deploy/k8s, bench/).
+name: sba-ticket
+
+x-app: &app
+  image: ${SBA_IMAGE:-sba-ticket:dev}
+  build: ./app
+
+services:
+  # ---- shared
+  pg:
+    image: postgres:17.12-alpine
+    command: ["-c", "max_connections=100", "-c", "synchronous_commit=on"]
+    environment: { POSTGRES_USER: bench, POSTGRES_PASSWORD: bench }   # local only, not a real secret
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./deploy/k8s/base/init-db.sh:/docker-entrypoint-initdb.d/init-db.sh:ro
+      - ./deploy/k8s/base/schema.sql:/schema.sql:ro
+    healthcheck: { test: ["CMD", "psql", "-U", "bench", "-d", "sba_b", "-c", "select 1 from shows limit 1"], interval: 2s, retries: 30 }
+    mem_limit: 256m
+
+  router:
+    image: haproxy:3.4.9-alpine
+    environment: { ROUTER_THREADS: 2, ROUTER_MAXCONN: 4000, PU_ADDR: "pu:8080", API_A_ADDR: "api-a:8080" }
+    volumes: [./deploy/k8s/base/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro]
+    ports:
+      - "127.0.0.1:${PORT_A:-28080}:8081"
+      - "127.0.0.1:${PORT_B:-28081}:8080"
+    mem_limit: 128m
+
+  # ---- system A: PostgreSQL row locks
+  api-a:
+    <<: *app
+    environment:
+      ROLE: baseline
+      DB_URL: jdbc:postgresql://pg:5432/sba_a
+      DB_POOL: 8
+      JAVA_OPTS: -XX:ActiveProcessorCount=2 -Xmx128m
+    depends_on: { pg: { condition: service_healthy } }
+    mem_limit: 320m
+
+  # ---- system B: processing units, data pump, data writer
+  pu:
+    <<: *app
+    environment:
+      ROLE: pu
+      DB_URL: jdbc:postgresql://pg:5432/sba_b
+      KAFKA_BOOTSTRAP: redpanda:9092
+      PUMP_MODE: ${PUMP_MODE:-sync}
+      HZ_SERVICE_DNS: pu-grid
+      HZ_INTERFACE: ${GRID_NET:-10.231.47}.*
+      HZ_MIN_CLUSTER: ${HZ_MIN_CLUSTER:-2}   # majority of 3
+      JAVA_OPTS: -XX:ActiveProcessorCount=2 -Xmx160m
+    deploy: { replicas: 3 }
+    networks:
+      default: { gw_priority: 1 }
+      grid: { aliases: [pu-grid] }   # Hazelcast traffic only, so that a test can cut it while clients still reach every PU
+    ports: ["127.0.0.1:${PORT_PU_ADMIN:-28100-28105}:8080"]
+    depends_on: { pg: { condition: service_healthy }, redpanda: { condition: service_started } }
+    stop_grace_period: 60s
+    mem_limit: 420m
+
+  redpanda:
+    image: redpandadata/redpanda:v26.3.2
+    command: ["redpanda", "start", "--smp", "1", "--memory", "512M", "--reserve-memory", "0M", "--overprovisioned",
+              "--default-log-level=warn", "--kafka-addr", "internal://0.0.0.0:9092", "--advertise-kafka-addr", "internal://redpanda:9092"]
+    volumes: [redpanda-data:/var/lib/redpanda/data]
+    mem_limit: 700m
+
+  writer:
+    <<: *app
+    environment:
+      ROLE: writer
+      DB_URL: jdbc:postgresql://pg:5432/sba_b
+      KAFKA_BOOTSTRAP: redpanda:9092
+      JAVA_OPTS: -XX:ActiveProcessorCount=2 -Xmx96m
+    restart: on-failure
+    depends_on: { pg: { condition: service_healthy }, redpanda: { condition: service_started } }
+    mem_limit: 256m
+
+networks:
+  grid:
+    ipam: { config: [{ subnet: "${GRID_NET:-10.231.47}.0/24" }] }
+
+volumes:
+  pg-data:
+  redpanda-data:
