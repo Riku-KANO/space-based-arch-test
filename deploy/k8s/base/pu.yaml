@@ -1,0 +1,57 @@
+# System B: processing units (API + embedded Hazelcast member).
+#
+# If you change the number of replicas, set HZ_MIN_CLUSTER to the majority (replicas / 2 + 1). Without it, both sides of a
+# network partition go on selling the same seats. bench/run.py does this for every cluster size it measures.
+# There is no liveness probe on purpose: a restart throws away a copy of the stock.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: pu }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: pu } }
+  template:
+    metadata: { labels: { app: pu } }
+    spec:
+      terminationGracePeriodSeconds: 60   # GRACEFUL shutdown hands partitions over (max wait 50s)
+      containers:
+      - name: pu
+        image: sba-ticket
+        command: ["/app/bin/sba-ticket"]
+        env:
+        - { name: ROLE, value: pu }
+        - { name: HZ_SERVICE_DNS, value: "pu-hz.sba-bench.svc.cluster.local" }
+        - { name: DB_URL, value: "jdbc:postgresql://pg:5432/sba_b" }
+        - { name: KAFKA_BOOTSTRAP, value: "redpanda.sba-bench.svc.cluster.local:9092" }
+        - { name: HZ_MIN_CLUSTER, value: "2" }
+        - { name: PUMP_MODE, value: sync }   # "async" answers before the event is stored, as in the published measurements
+        - name: POD_NAME
+          valueFrom: { fieldRef: { fieldPath: metadata.name } }
+        - name: JAVA_OPTS
+          value: "-XX:+UseG1GC -XX:ActiveProcessorCount=2 -Xms512m -Xmx512m -Dsba.pod=$(POD_NAME)"
+        ports: [{ containerPort: 8080 }, { containerPort: 5701 }]
+        readinessProbe: { httpGet: { path: /health, port: 8080 }, periodSeconds: 1, failureThreshold: 1 }
+        resources: { requests: { cpu: 500m, memory: 1Gi }, limits: { cpu: "1", memory: 1Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: pu-hz }
+spec:
+  clusterIP: None
+  publishNotReadyAddresses: true   # members must find each other before they are Ready
+  selector: { app: pu }
+  ports: [{ name: hz, port: 5701, targetPort: 5701 }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: pu-web }
+spec:
+  clusterIP: None   # the router resolves this name to the pod IPs
+  selector: { app: pu }
+  ports: [{ name: http, port: 8080, targetPort: 8080 }]
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata: { name: pu }
+spec:
+  maxUnavailable: 1   # voluntary evictions one PU at a time, so a backup copy always survives
+  selector: { matchLabels: { app: pu } }

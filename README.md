@@ -1,80 +1,66 @@
-# sba-ticket: スペースベースアーキテクチャ（SBA）vs PostgreSQL 行ロック — チケット先着販売の実機検証
+# sba-ticket: チケットの先着販売を、行ロックとスペースベースアーキテクチャで比べる
 
-人気ライブのチケット先着販売（スパイク / ホットキー / 売り過ぎ禁止）を、Kotlin（Ktor 3）で 2 通りに実装して比べたものです。
+人気ライブのチケットのように、一瞬にアクセスが集中し、1 つの公演に注文が偏り、それでも売り過ぎてはいけない。そういう販売を 2 通りの方法で作り、速さと、障害が起きたときの正しさを測りました。
 
-- **A（基準）**: ステートレスな API。予約ごとに PostgreSQL の `SELECT ... FOR UPDATE`。
-- **B（SBA）**: 処理ユニット（PU）= API + 組み込み Hazelcast。残席は IMap（公演 ID で分割, backup 1）を EntryProcessor で原子的に減算。予約イベントは Redpanda（データポンプ）→ データライター → PostgreSQL。起動時にデータリーダーが DB から残席を読み込む。
+- **A: 行ロック** — どのサーバーも状態を持たず、注文のたびに PostgreSQL の行をロックする。よくある作り方です。
+- **B: スペースベースアーキテクチャ（SBA）** — 残席をサーバー群のメモリ（Hazelcast）に分けて持ち、DB にはあとから書く。
 
-結果と考察は **[REPORT_JA.md](REPORT_JA.md)**。集計表は `results/summary.md`、グラフは `charts/`、発表用の画像は `results/charts/slides/`（`index.md` に一覧）。
+Kotlin（Ktor）で書き、Kubernetes 上で k6 から負荷をかけています。
+
+## 結果
+
+![台数を増やしたときの処理数](docs/reports/gke/charts/gke_throughput_scaling.png)
+
+| 比べたこと | A: 行ロック | B: SBA |
+|---|---|---|
+| 1〜2 台での速さ（1 台のホスト） | **速い**（1 台で毎秒 6,700 件） | 1 台で毎秒 1,900 件 |
+| 台数を増やす（GKE、2 → 16 台） | 毎秒 5,300 → 3,000 件に**下がる** | 毎秒 2,900 → 14,100 件に伸びる |
+| 1 公演に 90% が集中（1 台のホスト、4 台構成） | 毎秒 1,800 件 | **毎秒 6,900 件** |
+| DB が 30 秒止まる | 販売が止まる | **売り続ける** |
+| サーバーが 1 台落ちる | 注文を失わない | 確定した注文を 5〜7 席分失った |
+| ネットワークが分断される（GKE） | 測っていない | 15,000 席に対して最大 9,506 席**売り越した** |
+
+B は規模と DB の障害に強く、その代わり、正しさを保つ仕組みを自分で作り込む必要があります。A は小さい規模なら速く、単純です。
+
+> **この表は修正前のコードの結果です。** 最後の 2 行のような問題は、その後のコードで直し、Docker 上で同じ種類の障害を起こして確かめました。**修正後の速さは測り直していません**。詳しくは [既知の問題と対応](docs/known-issues.md) にあります。
+
+## 動かしてみる
+
+Docker と Python 3.9 以上があれば動きます。
+
+```bash
+make up       # A が localhost:28080、B が localhost:28081 で動く（初回のビルドは数分）
+make verify   # 重複注文・売り切れ・サーバーの強制終了で、注文と席が 1 件も狂わないことを確かめる
+make down     # 片付け
+```
+
+## 読む順番
+
+1. [構成](docs/architecture.md) — 2 つの方式の仕組み、注文 1 件の流れ、API
+2. [ローカルのレポート](docs/reports/local/README.md) — 1 台のホストで 5 つのシナリオを測った結果
+3. [GKE のレポート](docs/reports/gke/README.md) と [障害テスト](docs/reports/gke/faults.md) — 16 台まで増やした結果、ノード障害とネットワーク分断
+4. [既知の問題と対応](docs/known-issues.md) — 見つかった問題、直し方、残っている制約
+5. [再現手順](docs/reproduce.md) — 手元の Docker から GKE まで
 
 ## ディレクトリ
 
 | パス | 内容 |
 |---|---|
-| `app/` | Kotlin ソース（1 つのジャー。`ROLE=baseline\|pu\|writer` で役割を選ぶ） |
-| `k8s/` | namespace `sba-bench` のマニフェスト（PostgreSQL, Redpanda, writer, PU, A の API, HAProxy ルーター） |
-| `sql/schema.sql` | DB `sba_a` / `sba_b` のスキーマ |
-| `bench/k6/load.js` | k6 スクリプト（`MODE=rate\|vus\|spike`, ホットキー比率） |
-| `bench/run.py` | オーケストレータ（スケール、ウォームアップ、初期化、k6、障害注入、CPU/メモリ採取、整合性検査） |
-| `bench/analyze.py` | `results/**/result.json` → `results/summary.md` と `charts/*.png` |
-| `bench/slides.py` | 発表用の 16:9 時系列グラフ |
-| `bench/showcase.sh`, `bench/termshot.py`, `bench/render_text_shots.sh` | ターミナル風スクリーンショットの採取と描画 |
-| `monitoring/` | Prometheus + Grafana（namespace `monitoring`）。ダッシュボード「SBA チケット販売」 |
-| `results/` | 生データ。`results/<group>/` = 1 回目の掃引（v1）、`results/v2/<group>/` = 再測定（公式値）、`results/showcase_mon/` = 監視あり（参考） |
-| `results/PROGRESS.md` | 作業ログ |
+| [app/](app/) | アプリ（Kotlin）。1 つのジャーが、環境変数で A・B・ライターになる |
+| [compose.yaml](compose.yaml) | 手元で動かす構成 |
+| [e2e/](e2e/) | 障害を起こして、注文と席の数を突き合わせる検査 |
+| [deploy/k8s/](deploy/k8s/) | Kubernetes のマニフェスト。共通の `base` と、k3s・GKE・kind ごとの差分 |
+| [deploy/monitoring/](deploy/monitoring/)、[deploy/gke/](deploy/gke/) | Prometheus と Grafana、GKE のクラスタ作成 |
+| [bench/](bench/) | 負荷試験（`run.py`）、集計（`analysis/`）、調査用の道具（`tools/`） |
+| [results/](results/) | 公開した測定の生データ |
+| [docs/](docs/) | 説明とレポート。設定の一覧は [configuration.md](docs/configuration.md) |
+| [archive/](archive/) | 古い版と作業記録。いまは使わない |
 
-## 再現手順
-
-前提: `/workspace/k8s-research` の k3s が起動していること（`/workspace/k8s-research/scripts/k3s-ctl.sh status`）。
+## テスト
 
 ```bash
-cd /workspace/sba-ticket
-bash scripts/install-tools.sh                      # JDK 21 / Gradle 9.9.4 / k6 を /workspace/tools に展開（apt 不使用）
-python3 -m venv /workspace/tools/pyenv && /workspace/tools/pyenv/bin/pip install matplotlib numpy pandas pillow
-
-# 1. ビルド（Pod は app/build/install/sba-ticket を hostPath でマウントするのでイメージのビルドは不要）
-(cd app && JAVA_HOME=/workspace/tools/jdk-21 /workspace/tools/gradle-9.9.4/bin/gradle --no-daemon installDist)
-
-# 2. デプロイ
-source /workspace/k8s-research/scripts/env.sh      # KUBECONFIG を検証クラスタへ
-kubectl apply -f k8s/00-namespace.yaml -f k8s/10-postgres.yaml -f k8s/20-redpanda.yaml
-kubectl -n sba-bench wait --for=condition=Ready pod --all --timeout=300s
-for db in sba_a sba_b; do PGPASSWORD=bench psql -h 172.30.0.2 -p 30432 -U bench -d $db -f sql/schema.sql; done
-kubectl apply -f k8s/30-writer.yaml -f k8s/40-pu.yaml -f k8s/50-api-a.yaml -f k8s/45-router.yaml
-
-# 3. 測定（長時間。detached で起動して out.log を見る。例: /workspace/jobs/sba-bench-*）
-export RES_DIR=/workspace/sba-ticket/results/v2 S2_RATE=4000 S4_RATE=1000 S5_RATE=1000
-/workspace/tools/pyenv/bin/python bench/run.py s1scale s3 s2 s5 s4 s1lat
-#   グループ: s1scale（1/2/4 レプリカ）, s3（ホットキー）, s2（スパイク）, s5（DB 停止）, s4（kill -9）, s1lat（固定 RPS の掃引）
-#   REPS=3（既定）。終わった run はスキップされるので再実行で再開できる。やり直すなら results/v2/<group>/<run> を消す。
-#   RID_FILTER='rep1' のように run id を正規表現で絞れる。
-
-# 4. 集計とグラフ
-/workspace/tools/pyenv/bin/python bench/analyze.py   # -> results/summary.md, charts/*.png
-/workspace/tools/pyenv/bin/python bench/slides.py    # -> results/charts/slides/*.png
-bash bench/showcase.sh && bash bench/render_text_shots.sh   # ターミナル風スクリーンショット
-
-# 5. 監視スタック（任意。測定中は動かさないこと）
-bash monitoring/enable.sh                            # Prometheus + Grafana + exporters（Grafana は NodePort 30300）
-bash monitoring/showcase_mon.sh && /workspace/tools/pyenv/bin/python monitoring/grafana_shots.py
-
-# 6. 後片付け（重いワークロードを 0 に。マニフェストは残る）
-kubectl -n sba-bench scale deploy --all --replicas=0
+make test        # アプリの単体テスト、測定スクリプトのテスト、マニフェストの展開
+make verify-all  # 起動した環境への検査をすべて（2 分ほど）
 ```
 
-エンドポイント（ノード IP 172.30.0.2）: A `:30080`、B `:30081`（どちらも HAProxy ルーター経由）、writer の統計 `:30082/stats`、PostgreSQL `:30432`（ベンチ専用の user/password `bench`）、HAProxy の統計 `:30404/stats`。
-
-API（A と B で共通）:
-
-```
-POST /reservations  {"showId":1,"userId":42,"qty":2}  -> 201 {"reservationId":..., "remaining":...} | 409 sold_out | 404 | 503
-GET  /shows/{id}                                       -> {"showId":1,"remaining":...}
-```
-
-B だけの管理用: `GET /admin/grid`, `GET /admin/stats`, `POST /admin/reload`（データリーダーを再実行）, `POST /admin/resetstats`。
-
-## この box 固有の注意
-
-- kube-proxy が「エンドポイント 2 つ以上の Service」を iptables に書けません（`iptables-restore` 失敗）。放置するとクラスタ全体の Service 更新が止まるため、複数 Pod は HAProxy（headless Service の DNS を解決）で振り分けています。Service は常にエンドポイント 1 つです。
-- 障害注入は `sudo kill -9`（JVM）と `kubectl scale deploy/pg --replicas=0/1`。
-- すべて 1 台の 8 vCPU / 16GB を共有（k6・HAProxy・PostgreSQL・Redpanda・他ボットの作業を含む）。絶対値ではなく A/B 比とスケーリングの傾向を見てください。
+`make test` には JDK 21（なければ Gradle が取得）、kubectl、`pip install -r bench/requirements.txt` が必要です。測定スクリプトのテストは、生データから計算した数字が公開した表と一致することも確かめます。

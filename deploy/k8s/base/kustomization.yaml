@@ -1,0 +1,9 @@
+# Everything both systems need, with safe defaults. Environments differ only by the patches in ../overlays.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: sba-bench
+resources: [namespace.yaml, postgres.yaml, redpanda.yaml, api-a.yaml, pu.yaml, writer.yaml, router.yaml]
+configMapGenerator:
+  - { name: pg-init, files: [init-db.sh] }
+  - { name: pg-schema, files: [schema.sql] }
+  - { name: router-cfg, files: [haproxy.cfg] }

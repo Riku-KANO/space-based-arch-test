@@ -1,0 +1,5 @@
+# bench/run.py needs only the standard library. These are for bench/analysis/, bench/tests/ and bench/tools/termshot.py.
+matplotlib
+pandas
+pillow
+pytest

@@ -1,0 +1,12 @@
+# Compute nodes hold one PU or API pod each, load nodes one router or k6 pod each.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: any }
+spec:
+  template:
+    metadata: { labels: { sba/exclusive: "true" } }
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - { labelSelector: { matchLabels: { sba/exclusive: "true" } }, topologyKey: kubernetes.io/hostname }

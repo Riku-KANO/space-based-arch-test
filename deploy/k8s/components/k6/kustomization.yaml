@@ -1,0 +1,5 @@
+# Pods that generate the load from inside the cluster. They sleep until bench/run.py starts k6 in them.
+# deploy.sh creates the ConfigMap k6-scripts from bench/k6/load.js.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources: [k6.yaml]

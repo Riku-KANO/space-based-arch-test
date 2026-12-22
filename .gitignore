@@ -1,25 +1,28 @@
 # Build output
 app/build/
-app/.gradle/
-app/.kotlin/
 .gradle/
+.kotlin/
 **/build/
 *.jar
-# (no gradle wrapper jar present; add !gradle/wrapper/gradle-wrapper.jar if one is added later)
+!app/gradle/wrapper/gradle-wrapper.jar
+
+# New measurements; the published ones are in results/local, results/gke and results/gke-faults
+results/runs/
 
 # Profiling / archives / big binaries
 *.jfr
 *.tgz
-gke/results/pricing/*.html
+results/gke/pricing/*.html
 
 # Runtime state
 runtime/
-gke/timer/
-gke/jobs/*.pid
+timer.log
+archive/gke/jobs/*.pid
 
 # Python caches / envs
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
 node_modules/
 
@@ -33,5 +36,4 @@ kubeconfig
 **/.grafana-admin-password
 
 # Logs that may contain Grafana credentials / sessions
-gke/results/cluster_dump/log_monitoring_grafana-*.txt
-gke/results_faults/cluster_dump/log_monitoring_grafana-*.txt
+results/*/cluster_dump/log_monitoring_grafana-*.txt
